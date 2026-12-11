@@ -574,7 +574,7 @@ export default function App() {
                 perView={{ base: 1, md: 2, lg: 3, xl: 3 }}
                 stepMode="page"
                 gap={24}
-                showSideArrows={true}
+                showSideArrows={false}
                 renderItem={(plan) => (
                   <PricingCard
                     key={plan.id}

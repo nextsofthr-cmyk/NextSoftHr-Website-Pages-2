@@ -142,14 +142,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           ? 'bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 dark:border-slate-800 py-2.5' 
           : 'bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 py-3.5'
       }`}>
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           
           {/* Brand Logo (Clicking opens Homepage) */}
           <Link
             to="/"
             aria-label="NextSoftHr Home"
             title="NextSoftHr Home"
-            className="flex items-center shrink-0 group xl:mr-6 2xl:mr-10"
+            className="flex items-center shrink-0 group xl:mr-2"
           >
             <img
               src="/next-soft-logo.png"
@@ -159,7 +159,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex flex-1 justify-center items-center gap-1.5 xl:gap-2 text-[13px] font-semibold min-w-0 whitespace-nowrap [&>a]:px-3! [&>div>button:first-child]:px-3!">
+          <nav className="hidden xl:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 text-[13px] font-semibold min-w-0 whitespace-nowrap [&>a]:px-2.5! [&>div>button:first-child]:px-2.5!">
             {/* 1. Prices */}
             <Link
               to="/pricing"
@@ -461,7 +461,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           </nav>
 
           {/* Action CTAs, Language Selector, Currency Selector & Theme Toggle */}
-          <div className="hidden xl:flex items-center gap-2 shrink-0">
+          <div className="hidden xl:flex items-center gap-1.5 shrink-0">
             {/* Country / Currency Selector Dropdown */}
             <CurrencySelector variant="compact" />
 
@@ -477,7 +477,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               href="https://demo.scriptmaster.store/login"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-2 text-[12.5px] font-bold text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="px-2.5 py-2 text-[12.5px] font-bold text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               Explore Demo
             </a>
@@ -487,7 +487,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               id="global-nav-book-demo-btn"
               type="button"
               onClick={handleDemoClick}
-              className="px-3 py-2 text-[12.5px] font-bold text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="px-2.5 py-2 text-[12.5px] font-bold text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               Book a Demo
             </button>
@@ -497,7 +497,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               id="global-nav-get-started-btn"
               type="button"
               onClick={handleGetStartedClick}
-              className="px-3.5 py-2 text-[12.5px] font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-1.5 group cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3 py-2 text-[12.5px] font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-1.5 group cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Get Started</span>
               <div className="w-1.5 h-1.5 rounded-full bg-lime-400 group-hover:scale-125 transition-transform" />
