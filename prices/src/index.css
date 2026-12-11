@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-blue: #0265DC;
+  --color-brand-blue-dark: #004DB3;
+  --color-brand-lemon: #A3E635;
+  --color-brand-lemon-light: #BEF264;
+  --color-brand-navy: #0B132B;
+}
+
+/* Custom scrollbar and subtle grid patterns */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(2, 101, 220, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 101, 220, 0.04) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(2, 101, 220, 0.08) 1px, transparent 1px);
+}
+
+@keyframes kenburns-zoom-in {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes kenburns-pan-right {
+  0% {
+    transform: scale(1.08) translate3d(-1.8%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1.4%, -0.5%, 0);
+  }
+}
+
+@keyframes kenburns-pan-left {
+  0% {
+    transform: scale(1.03) translate3d(1.4%, 0.4%, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.4%, -0.8%, 0);
+  }
+}
+
+@keyframes kenburns-zoom-out {
+  0% {
+    transform: scale(1.11) translate3d(0%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.8%, 0.4%, 0);
+  }
+}
+
+.cinema-kenburns-1 {
+  animation: kenburns-zoom-in 13s ease-out forwards;
+}
+
+.cinema-kenburns-2 {
+  animation: kenburns-pan-right 13s ease-out forwards;
+}
+
+.cinema-kenburns-3 {
+  animation: kenburns-pan-left 13s ease-out forwards;
+}
+
+.cinema-kenburns-4 {
+  animation: kenburns-zoom-out 13s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-kenburns-1,
+  .cinema-kenburns-2,
+  .cinema-kenburns-3,
+  .cinema-kenburns-4 {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+

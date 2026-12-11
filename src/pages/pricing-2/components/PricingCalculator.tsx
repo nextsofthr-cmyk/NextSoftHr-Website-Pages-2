@@ -31,22 +31,22 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
   let perEmpRate = 2.5;
 
   if (employeeCount <= 25) {
-    recommendedPlan = PRICING_PLANS[0]; // Starter
+    recommendedPlan = PRICING_PLANS.find((p) => p.id === 'starter') || PRICING_PLANS[0]; // Starter
     baseMonthly = 29;
     baseYearly = 24;
     perEmpRate = 1.8;
   } else if (employeeCount <= 120) {
-    recommendedPlan = PRICING_PLANS[1]; // Professional
+    recommendedPlan = PRICING_PLANS.find((p) => p.id === 'professional') || PRICING_PLANS[1]; // Professional
     baseMonthly = 79;
     baseYearly = 64;
     perEmpRate = 2.5;
   } else if (employeeCount <= 750) {
-    recommendedPlan = PRICING_PLANS[2]; // Business
+    recommendedPlan = PRICING_PLANS.find((p) => p.id === 'business') || PRICING_PLANS[2]; // Business
     baseMonthly = 179;
     baseYearly = 144;
     perEmpRate = 3.0;
   } else {
-    recommendedPlan = PRICING_PLANS[3]; // Enterprise
+    recommendedPlan = PRICING_PLANS.find((p) => p.id === 'enterprise') || PRICING_PLANS[PRICING_PLANS.length - 1]; // Enterprise
   }
 
   const isEnterpriseTier = employeeCount >= 1000;

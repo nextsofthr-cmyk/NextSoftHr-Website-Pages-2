@@ -144,8 +144,13 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
       }`}>
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           
-          {/* Brand Logo */}
-          <Link to="/" className="flex items-center shrink-0 group xl:mr-6 2xl:mr-10">
+          {/* Brand Logo (Clicking opens Homepage) */}
+          <Link
+            to="/"
+            aria-label="NextSoftHr Home"
+            title="NextSoftHr Home"
+            className="flex items-center shrink-0 group xl:mr-6 2xl:mr-10"
+          >
             <img
               src="/next-soft-logo.png"
               alt="NextSoftHr — Powering People. Driving Businesses"
@@ -154,20 +159,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex flex-1 justify-center items-center gap-1 xl:gap-1.5 text-[13px] font-semibold min-w-0 whitespace-nowrap [&>a]:px-2.5! [&>div>button:first-child]:px-2.5!">
-            {/* 1. Home */}
-            <Link
-              to="/"
-              className={`px-3 py-2 rounded-lg transition-colors ${
-                isActive('/') 
-                  ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-slate-900 font-bold' 
-                  : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900'
-              }`}
-            >
-              Home
-            </Link>
-
-            {/* 2. Prices */}
+          <nav className="hidden xl:flex flex-1 justify-center items-center gap-1.5 xl:gap-2 text-[13px] font-semibold min-w-0 whitespace-nowrap [&>a]:px-3! [&>div>button:first-child]:px-3!">
+            {/* 1. Prices */}
             <Link
               to="/pricing"
               className={`px-3 py-2 rounded-lg transition-colors ${
@@ -540,15 +533,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           <div className="xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-4 pb-6 space-y-3 animate-fadeIn max-h-[85vh] overflow-y-auto">
             {/* Primary Nav Links */}
             <div className="space-y-1">
-              <Link
-                to="/"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 text-sm font-semibold rounded-lg ${
-                  isActive('/') ? 'text-blue-600 bg-blue-50 dark:bg-slate-900 font-bold' : 'text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                Home
-              </Link>
               <Link
                 to="/pricing"
                 onClick={() => setMobileMenuOpen(false)}

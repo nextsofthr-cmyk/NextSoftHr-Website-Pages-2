@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, Sparkles, ArrowRight, Headphones, Zap, TrendingDown, Info, X, Plus, Minus, Users } from 'lucide-react';
 import { PricingPlan, BillingCycle, CurrencyCode } from '../types';
 import { CURRENCIES } from '../data/pricingData';
@@ -29,6 +30,18 @@ const INDUSTRY_COMPETITOR_BENCHMARKS: Record<string, CompetitorBenchmark> = {
     monthlyUSD: 389,
     competitors: ['ADP Workforce Now', 'Dayforce HCM', 'Workday Mid-Market'],
     benchmarkBasis: '100+ seats with multi-company branches, CRM, REST API & dedicated onboarding.',
+  },
+  scale: {
+    tierName: 'Flexible Per-Seat HR Platforms',
+    monthlyUSD: 49,
+    competitors: ['Deel HR', 'Remote HRIS', 'HiBob Core'],
+    benchmarkBasis: 'Per-active-employee HR & payroll licensing without fixed base platform retainers.',
+  },
+  outsourcing: {
+    tierName: 'Managed HR & Payroll BPO Providers',
+    monthlyUSD: 250,
+    competitors: ['ADP TotalSource', 'TriNet PEO', 'Velocity Global'],
+    benchmarkBasis: 'Full-service HR administration, managed payroll, and statutory compliance outsourcing.',
   },
   enterprise: {
     tierName: 'Legacy Enterprise ERPs',
@@ -68,6 +81,9 @@ export const PricingCard: React.FC<PricingCardProps> = ({
   const { t, tx, language } = useLanguage();
   const currencyConfig = CURRENCIES[selectedCurrency] || CURRENCIES['NGN'];
   const isEnterprise = plan.id === 'enterprise';
+  const isOutsourcing = plan.id === 'outsourcing';
+  const isScale = plan.id === 'scale';
+  const isCustomHeadline = isEnterprise || isOutsourcing;
   const isProfessional = plan.isPopular;
 
   // Localized plan fields if available
@@ -78,7 +94,9 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       ? t.plans.proName
       : plan.id === 'business'
       ? t.plans.bizName
-      : t.plans.entName;
+      : plan.id === 'enterprise'
+      ? t.plans.entName
+      : tx(plan.name);
 
   const planTagline =
     plan.id === 'starter'
@@ -87,7 +105,9 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       ? t.plans.proTagline
       : plan.id === 'business'
       ? t.plans.bizTagline
-      : t.plans.entTagline;
+      : plan.id === 'enterprise'
+      ? t.plans.entTagline
+      : tx(plan.tagline);
 
   const employeeAllowance =
     plan.id === 'starter'
@@ -96,7 +116,9 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       ? t.plans.proAllowance
       : plan.id === 'business'
       ? t.plans.bizAllowance
-      : t.plans.entAllowance;
+      : plan.id === 'enterprise'
+      ? t.plans.entAllowance
+      : tx(plan.employeeAllowanceText);
 
   const recommendedRange =
     plan.id === 'starter'
@@ -105,7 +127,9 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       ? t.plans.proRecommended
       : plan.id === 'business'
       ? t.plans.bizRecommended
-      : t.plans.entRecommended;
+      : plan.id === 'enterprise'
+      ? t.plans.entRecommended
+      : tx(plan.recommendedEmployeeRange);
 
   const supportLevel =
     plan.id === 'starter'
@@ -114,7 +138,9 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       ? t.plans.proSupport
       : plan.id === 'business'
       ? t.plans.bizSupport
-      : t.plans.entSupport;
+      : plan.id === 'enterprise'
+      ? t.plans.entSupport
+      : tx(plan.supportLevel);
 
   const customText =
     language === 'fr' ? 'Sur mesure' : language === 'pt' || language === 'es' ? 'Personalizado' : 'Custom';
@@ -128,7 +154,9 @@ export const PricingCard: React.FC<PricingCardProps> = ({
     : rawBasePriceInUSD;
 
   // Per-employee rate so clicking employees increases the amount dynamically
-  const basePerEmpUSD = plan.perEmployeeAfterLimit || (plan.id === 'starter' ? 2 : plan.id === 'professional' ? 3 : 4);
+  const basePerEmpUSD =
+    plan.perEmployeeAfterLimit ||
+    (plan.id === 'starter' ? 2 : plan.id === 'professional' ? 3 : plan.id === 'scale' ? 1.5 : plan.id === 'outsourcing' ? 2.5 : 4);
   const rawPerEmpUSD = isYearly ? Math.round(basePerEmpUSD * 0.8 * 100) / 100 : basePerEmpUSD;
   const effectivePerEmpUSD = isPPPActive
     ? Math.round(rawPerEmpUSD * pppFactor * 100) / 100
@@ -140,13 +168,13 @@ export const PricingCard: React.FC<PricingCardProps> = ({
     ? headcount * (isYearly ? 4 : 5) * pppFactor
     : effectiveBasePriceInUSD + headcount * effectivePerEmpUSD;
 
-  const formattedPrice = isEnterprise
+  const formattedPrice = isCustomHeadline
     ? customText
     : currencyConfig.format(effectiveTotalUSD);
 
-  const formattedBasePrice = !isEnterprise ? currencyConfig.format(effectiveBasePriceInUSD) : customText;
+  const formattedBasePrice = !isCustomHeadline ? currencyConfig.format(effectiveBasePriceInUSD) : customText;
   const formattedPerEmpPrice = currencyConfig.format(effectivePerEmpUSD);
-  const formattedOriginalPrice = !isEnterprise ? currencyConfig.format(rawTotalUSD) : '';
+  const formattedOriginalPrice = !isCustomHeadline ? currencyConfig.format(rawTotalUSD) : '';
   const formattedTotalMonthly = currencyConfig.format(effectiveTotalUSD);
 
   const handleIncreaseEmployees = () => {
@@ -269,17 +297,26 @@ export const PricingCard: React.FC<PricingCardProps> = ({
             <span className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white tracking-tight">
               {formattedPrice}
             </span>
-            {!isEnterprise && (
+            {!isCustomHeadline && (
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {t.common.perMonth}
               </span>
             )}
           </div>
 
-          {!isEnterprise && (
+          {!isCustomHeadline && (
             <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-              {tx('Base')}: <span className="font-semibold text-slate-700 dark:text-slate-300">{formattedBasePrice}</span> +{' '}
-              <span className="font-semibold text-slate-700 dark:text-slate-300">{formattedPerEmpPrice}</span>/{tx('emp')}
+              {isScale ? (
+                <>
+                  {tx('Flexible rate')}:{' '}
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">{formattedPerEmpPrice}</span>/{tx('emp')}
+                </>
+              ) : (
+                <>
+                  {tx('Base')}: <span className="font-semibold text-slate-700 dark:text-slate-300">{formattedBasePrice}</span> +{' '}
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">{formattedPerEmpPrice}</span>/{tx('emp')}
+                </>
+              )}
             </div>
           )}
 
@@ -413,7 +450,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({
         {/* Feature List */}
         <div className="mt-5 flex-1 flex flex-col">
           <div className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">
-            {isEnterprise ? tx('Enterprise Capabilities') : tx('Included in Plan')}
+            {isEnterprise ? tx('Enterprise Capabilities') : isOutsourcing ? tx('Outsourcing Services') : tx('Included in Plan')}
           </div>
           <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 flex-1">
             {plan.keyFeatures.map((feat, idx) => {
@@ -424,7 +461,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({
                     className={`mt-0.5 rounded-full p-0.5 shrink-0 ${
                       isProfessional
                         ? 'bg-blue-100 dark:bg-blue-950 text-[#0265DC] dark:text-blue-400'
-                        : isEnterprise
+                        : isEnterprise || isOutsourcing
                         ? 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
                         : 'bg-lime-100 dark:bg-lime-950 text-[#65A30D] dark:text-[#A3E635]'
                     }`}
@@ -442,22 +479,33 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       {/* Card Footer: CTA & Support Level */}
       <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col justify-end">
         <div className="flex flex-col gap-2">
-          {/* Main CTA: Subscribe & Checkout */}
-          <button
-            id={`plan-subscribe-${plan.id}`}
-            onClick={() => (onSubscribePlan ? onSubscribePlan(plan) : onSelectPlan(plan))}
-            className={`w-full py-3 px-4 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
-              isProfessional
-                ? 'bg-[#A3E635] text-slate-950 hover:bg-[#84CC16] shadow-md shadow-lime-500/20 hover:shadow-lg'
-                : 'bg-[#0265DC] text-white hover:bg-[#004DB3] shadow-sm'
-            }`}
-          >
-            <span>{isEnterprise ? tx('Contact Enterprise Sales') : tx('Subscribe & Checkout')}</span>
-            <ArrowRight className="w-4 h-4 shrink-0" />
-          </button>
+          {/* Main CTA */}
+          {isOutsourcing ? (
+            <Link
+              id="plan-cta-outsourcing-prices"
+              to="/outsourcing-pricing"
+              className="w-full py-3 px-4 rounded-xl text-sm font-bold bg-[#0265DC] text-white hover:bg-[#004DB3] shadow-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>{tx(plan.ctaText)}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          ) : (
+            <button
+              id={`plan-subscribe-${plan.id}`}
+              onClick={() => (onSubscribePlan ? onSubscribePlan(plan) : onSelectPlan(plan))}
+              className={`w-full py-3 px-4 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
+                isProfessional
+                  ? 'bg-[#A3E635] text-slate-950 hover:bg-[#84CC16] shadow-md shadow-lime-500/20 hover:shadow-lg'
+                  : 'bg-[#0265DC] text-white hover:bg-[#004DB3] shadow-sm'
+              }`}
+            >
+              <span>{isEnterprise ? tx('Contact Enterprise Sales') : tx('Subscribe & Checkout')}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+          )}
 
           {/* Secondary CTA: Free Trial */}
-          {!isEnterprise && (
+          {!isCustomHeadline && (
             <button
               id={`plan-trial-${plan.id}`}
               onClick={() => onSelectPlan(plan)}
@@ -467,10 +515,10 @@ export const PricingCard: React.FC<PricingCardProps> = ({
             </button>
           )}
 
-          {/* Secondary CTA for Enterprise */}
-          {isEnterprise && onOpenEnterpriseDemo && (
+          {/* Secondary CTA for Enterprise or Outsourcing */}
+          {isCustomHeadline && onOpenEnterpriseDemo && (
             <button
-              id="enterprise-book-demo-btn"
+              id={`${plan.id}-book-demo-btn`}
               onClick={onOpenEnterpriseDemo}
               className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-[#0265DC] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/70 dark:border-blue-800/60 transition-colors cursor-pointer"
             >

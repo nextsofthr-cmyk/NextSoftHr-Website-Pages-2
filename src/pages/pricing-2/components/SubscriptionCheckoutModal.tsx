@@ -696,7 +696,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {PRICING_PLANS.map((plan) => {
                     const isSelected = selectedPlanId === plan.id;
                     const price = billingCycle === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice;
@@ -718,7 +718,11 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                           {isSelected && <Check className="w-3.5 h-3.5 text-[#0265DC] dark:text-blue-400" />}
                         </div>
                         <div className="text-sm font-extrabold font-display text-slate-900 dark:text-white mt-1">
-                          {plan.id === 'enterprise' ? tx("Custom") : currencyConfig.format(price)}
+                          {plan.id === 'enterprise' || plan.id === 'outsourcing'
+                            ? tx("Custom")
+                            : plan.id === 'scale'
+                            ? `${currencyConfig.format(plan.perEmployeeAfterLimit || 1.5)}/${tx('emp')}`
+                            : currencyConfig.format(price)}
                         </div>
                         <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                           {plan.employeeAllowanceText}

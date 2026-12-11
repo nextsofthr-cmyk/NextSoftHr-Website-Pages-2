@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { PricingHero } from './components/PricingHero';
 import { BillingToggle } from './components/BillingToggle';
 import { PricingCard } from './components/PricingCard';
+import { CardSlider } from './components/CardSlider';
 import { PricingCalculator } from './components/PricingCalculator';
 import { FeatureComparison } from './components/FeatureComparison';
 import { AISection } from './components/AISection';
@@ -423,29 +424,38 @@ export default function App() {
               onChangeHeadcount={setHeadcount}
             />
 
-            {/* 4 Pricing Cards Grid */}
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-              {PRICING_PLANS.map((plan) => (
-                <PricingCard
-                  key={plan.id}
-                  plan={plan}
-                  billingCycle={billingCycle}
-                  selectedCurrency={selectedCurrency}
-                  headcount={headcount}
-                  onChangeHeadcount={setHeadcount}
-                  onSelectPlan={handleSelectPlan}
-                  onSubscribePlan={(p) => {
-                    if (p.id === 'enterprise') {
-                      handleOpenSales();
-                    } else {
-                      handleOpenCheckout(p.id);
-                    }
-                  }}
-                  onOpenEnterpriseDemo={handleOpenDemo}
-                  pppFactor={isPPPActive ? activePPPRegion.factor : 1.0}
-                  pppBadgeText={isPPPActive ? activePPPRegion.badgeText : undefined}
-                />
-              ))}
+            {/* 6 Pricing Cards Sliding in 3 Boxes (2 pages of 3 cards on desktop) */}
+            <div className="mt-8">
+              <CardSlider
+                id="pricing-plans-slider"
+                ariaLabel="NextSofthr pricing plans"
+                items={PRICING_PLANS}
+                perView={{ base: 1, md: 2, lg: 3, xl: 3 }}
+                stepMode="page"
+                gap={24}
+                showSideArrows={true}
+                renderItem={(plan) => (
+                  <PricingCard
+                    key={plan.id}
+                    plan={plan}
+                    billingCycle={billingCycle}
+                    selectedCurrency={selectedCurrency}
+                    headcount={headcount}
+                    onChangeHeadcount={setHeadcount}
+                    onSelectPlan={handleSelectPlan}
+                    onSubscribePlan={(p) => {
+                      if (p.id === 'enterprise') {
+                        handleOpenSales();
+                      } else {
+                        handleOpenCheckout(p.id);
+                      }
+                    }}
+                    onOpenEnterpriseDemo={handleOpenDemo}
+                    pppFactor={isPPPActive ? activePPPRegion.factor : 1.0}
+                    pppBadgeText={isPPPActive ? activePPPRegion.badgeText : undefined}
+                  />
+                )}
+              />
             </div>
           </div>
         </section>
