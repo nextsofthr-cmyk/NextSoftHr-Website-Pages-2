@@ -46,6 +46,7 @@ import {
   CandidateSubscription
 } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
+import { getCompanyLogoStyle } from '../utils/companyLogoColors';
 import { 
   parseResumeWithMockNlp, 
   SAMPLE_RESUMES, 
@@ -1106,7 +1107,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                 {selectedJob && (
                   <div className="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#142B4A] text-white flex items-center justify-center font-bold text-xs">
+                      <div className={`w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs shrink-0 ${getCompanyLogoStyle(selectedJob)}`}>
                         {selectedJob.companyInitials}
                       </div>
                       <div>

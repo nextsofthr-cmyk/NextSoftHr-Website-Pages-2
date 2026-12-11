@@ -252,7 +252,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               {insightsDropdown && (
                 <div 
                   id="insights-mega-menu"
-                  className="absolute top-full right-0 lg:-right-20 xl:right-0 xl:left-auto w-[680px] max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 p-6 grid grid-cols-3 gap-6 animate-fadeIn z-60 mt-1"
+                  className="absolute top-full right-0 lg:-right-20 xl:right-0 xl:left-auto w-[780px] xl:w-[820px] max-w-[calc(100vw-2rem)] whitespace-normal bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 p-7 grid grid-cols-3 gap-7 animate-fadeIn z-60 mt-1"
                 >
                   {/* Column 1: Who we Are */}
                   <div className="space-y-3">
@@ -260,21 +260,21 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                       <Users className="w-3.5 h-3.5" />
                       <span>Who we Are</span>
                     </div>
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-2">
                       <li>
                         <Link
                           to="/about-us"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-start gap-2.5 p-2 rounded-xl hover:bg-blue-50/70 dark:hover:bg-slate-800/80 transition-colors"
+                          className="group/item flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/70 dark:hover:bg-slate-800/80 transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-lg bg-blue-100/70 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-blue-100/70 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
                             <Users className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover/item:text-blue-600 dark:group-hover/item:text-blue-400 transition-colors">
                               About Us
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                               Company vision, story &amp; team
                             </p>
                           </div>
@@ -284,16 +284,16 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/contact"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-start gap-2.5 p-2 rounded-xl hover:bg-blue-50/70 dark:hover:bg-slate-800/80 transition-colors"
+                          className="group/item flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/70 dark:hover:bg-slate-800/80 transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-lg bg-blue-100/70 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-blue-100/70 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
                             <Mail className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover/item:text-blue-600 dark:group-hover/item:text-blue-400 transition-colors">
                               Contact Us
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                               Reach enterprise advisors &amp; support
                             </p>
                           </div>
@@ -303,16 +303,16 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/recruitment-board"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-start gap-2.5 p-2 rounded-xl hover:bg-blue-50/70 dark:hover:bg-slate-800/80 transition-colors"
+                          className="group/item flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/70 dark:hover:bg-slate-800/80 transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-lg bg-blue-100/70 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-blue-100/70 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
                             <LayoutGrid className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover/item:text-blue-600 dark:group-hover/item:text-blue-400 transition-colors">
                               Recruitment Board
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                               Pipeline stages &amp; candidate board
                             </p>
                           </div>
@@ -327,21 +327,21 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>What We Do</span>
                     </div>
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-2">
                       <li>
                         <Link
                           to="/partner-registry"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-start gap-2.5 p-2 rounded-xl hover:bg-lime-50/70 dark:hover:bg-slate-800/80 transition-colors"
+                          className="group/item flex items-start gap-3 p-2.5 rounded-xl hover:bg-lime-50/70 dark:hover:bg-slate-800/80 transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-lg bg-lime-100/80 dark:bg-lime-950 text-lime-700 dark:text-lime-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-lime-600 group-hover/item:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-lime-100/80 dark:bg-lime-950 text-lime-700 dark:text-lime-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-lime-600 group-hover/item:text-white transition-colors">
                             <Award className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover/item:text-lime-600 dark:group-hover/item:text-lime-400 transition-colors">
                               Partner Registry
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                               Certified global partners directory
                             </p>
                           </div>
@@ -351,16 +351,16 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/faq"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-start gap-2.5 p-2 rounded-xl hover:bg-lime-50/70 dark:hover:bg-slate-800/80 transition-colors"
+                          className="group/item flex items-start gap-3 p-2.5 rounded-xl hover:bg-lime-50/70 dark:hover:bg-slate-800/80 transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-lg bg-lime-100/80 dark:bg-lime-950 text-lime-700 dark:text-lime-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-lime-600 group-hover/item:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-lime-100/80 dark:bg-lime-950 text-lime-700 dark:text-lime-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-lime-600 group-hover/item:text-white transition-colors">
                             <HelpCircle className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover/item:text-lime-600 dark:group-hover/item:text-lime-400 transition-colors">
                               FAQ
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                               Answers to platform &amp; tax questions
                             </p>
                           </div>
@@ -370,16 +370,16 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/blog"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-start gap-2.5 p-2 rounded-xl hover:bg-lime-50/70 dark:hover:bg-slate-800/80 transition-colors"
+                          className="group/item flex items-start gap-3 p-2.5 rounded-xl hover:bg-lime-50/70 dark:hover:bg-slate-800/80 transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-lg bg-lime-100/80 dark:bg-lime-950 text-lime-700 dark:text-lime-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-lime-600 group-hover/item:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-lime-100/80 dark:bg-lime-950 text-lime-700 dark:text-lime-400 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:bg-lime-600 group-hover/item:text-white transition-colors">
                             <BookOpen className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover/item:text-lime-600 dark:group-hover/item:text-lime-400 transition-colors">
                               Blog
                             </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                               Workforce trends, compliance &amp; tips
                             </p>
                           </div>
@@ -394,14 +394,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                       <ShieldCheck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                       <span>Statutory</span>
                     </div>
-                    <ul className="space-y-1">
+                    <ul className="space-y-1.5">
                       <li>
                         <Link
                           to="/privacy-policy"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                          className="group/item flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
-                          <ShieldCheck className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600" />
+                          <ShieldCheck className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600 shrink-0" />
                           <span>Private Policy</span>
                         </Link>
                       </li>
@@ -409,9 +409,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/terms-conditions"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                          className="group/item flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
-                          <FileText className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600" />
+                          <FileText className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600 shrink-0" />
                           <span>Terms &amp; Conditions</span>
                         </Link>
                       </li>
@@ -419,9 +419,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/partners-agreement"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                          className="group/item flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
-                          <Handshake className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600" />
+                          <Handshake className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600 shrink-0" />
                           <span>Partner Agreement</span>
                         </Link>
                       </li>
@@ -429,9 +429,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/partner-commission"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                          className="group/item flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
-                          <Percent className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600" />
+                          <Percent className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600 shrink-0" />
                           <span>Partner Commission</span>
                         </Link>
                       </li>
@@ -439,9 +439,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                         <Link
                           to="/refund-policy"
                           onClick={() => setInsightsDropdown(false)}
-                          className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                          className="group/item flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
-                          <Receipt className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600" />
+                          <Receipt className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600 shrink-0" />
                           <span>Refund Policy</span>
                         </Link>
                       </li>

@@ -98,6 +98,12 @@ export interface PricingPlan {
   highlighted?: boolean;
   features: string[];
   ctaText: string;
+  planTier?: string;
+  quotaNote?: string;
+  validityNote?: string;
+  titleColor?: 'black' | 'green' | 'blue';
+  buttonColor?: 'navy' | 'green' | 'blue' | 'black';
+  supportDetails?: string[];
 }
 
 export interface FaqItem {
@@ -349,7 +355,14 @@ export interface PostedJobRecord {
   userEmail: string;
 }
 
-export type CandidatePlanType = 'basic_free' | 'talent_pro' | 'executive_vip';
+export type CandidatePlanType = 
+  | 'free_starter' 
+  | 'career_plus' 
+  | 'career_pro' 
+  | 'career_premium_annual' 
+  | 'basic_free' 
+  | 'talent_pro' 
+  | 'executive_vip';
 
 export interface CandidateSubscription {
   planType: CandidatePlanType;

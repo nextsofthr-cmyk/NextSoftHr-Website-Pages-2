@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { Job, Company, CandidateApplication, ScheduledInterview, InterviewStatus, ParsedResumeProfile } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
+import { getCompanyLogoStyle } from '../utils/companyLogoColors';
 import { InterviewScheduler } from './InterviewScheduler';
 import { SalaryCompetitivenessChart } from './SalaryCompetitivenessChart';
 import { D3SalaryDistributionChart } from './D3SalaryDistributionChart';
@@ -235,7 +236,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
         {/* Modal Top Bar */}
         <div className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#142B4A] dark:text-white font-bold text-sm tracking-wider">
+            <div className={`w-10 h-10 rounded-xl border flex items-center justify-center font-bold text-sm tracking-wider shrink-0 ${getCompanyLogoStyle(job)}`}>
               {job.companyInitials}
             </div>
             <div>
@@ -1221,7 +1222,12 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
           {company && (
                 <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#142B4A] dark:text-white text-sm">About {company.name}</span>
+                    <div className="flex items-center gap-2.5">
+                      <div className={`w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs tracking-wider shrink-0 ${getCompanyLogoStyle(job)}`}>
+                        {job.companyInitials}
+                      </div>
+                      <span className="font-bold text-[#142B4A] dark:text-white text-sm">About {company.name}</span>
+                    </div>
                     <span className="text-slate-500 dark:text-slate-400">{company.employeeCount}</span>
                   </div>
                   <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{company.description}</p>
@@ -1262,9 +1268,14 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                       >
                         <div>
                           <div className="flex items-center justify-between gap-1 mb-2">
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-blue-100/70 dark:bg-blue-950 text-blue-700 dark:text-blue-300 truncate max-w-[150px]">
-                              {simJob.category}
-                            </span>
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div className={`w-6 h-6 rounded-md border flex items-center justify-center font-bold text-[10px] tracking-wider shrink-0 ${getCompanyLogoStyle(simJob)}`}>
+                                {simJob.companyInitials}
+                              </div>
+                              <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-blue-100/70 dark:bg-blue-950 text-blue-700 dark:text-blue-300 truncate max-w-[130px]">
+                                {simJob.category}
+                              </span>
+                            </div>
                             <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">
                               {simJob.employmentType}
                             </span>

@@ -14,6 +14,7 @@ import {
   Globe
 } from 'lucide-react';
 import { Job } from '../types';
+import { getCompanyLogoStyle } from '../utils/companyLogoColors';
 
 interface SocialShareModalProps {
   job: Job;
@@ -139,7 +140,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
           
           {/* Target Role Snippet */}
           <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#142B4A] text-white flex items-center justify-center font-bold text-xs shrink-0">
+            <div className={`w-10 h-10 rounded-xl border flex items-center justify-center font-bold text-xs shrink-0 ${getCompanyLogoStyle(job)}`}>
               {job.companyInitials}
             </div>
             <div className="min-w-0 flex-1">

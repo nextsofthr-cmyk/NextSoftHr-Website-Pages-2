@@ -3,6 +3,7 @@ import { X, Building2, User, Mail, Globe, Phone, Sparkles, Lock, Eye, EyeOff } f
 import NextSofthrLogo from './NextSofthrLogo';
 import PasswordStrengthMeter from './PasswordStrengthMeter';
 import { useToast } from './ToastNotification';
+import { TwoStepVerification } from '../../../components/TwoStepVerification';
 import {
   ALL_WORLD_COUNTRIES,
   MODAL_PLAN_OPTIONS,

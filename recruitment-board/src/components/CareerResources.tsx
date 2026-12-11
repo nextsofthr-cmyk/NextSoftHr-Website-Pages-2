@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Clock, 
   ArrowRight 
@@ -32,13 +33,13 @@ export const CareerResources: React.FC<CareerResourcesProps> = ({
             </p>
           </div>
 
-          <button
-            onClick={() => onSelectArticle(articles[0])}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] dark:text-blue-400 hover:text-[#1D4ED8] dark:hover:text-lime-400 transition-colors whitespace-nowrap self-start sm:self-auto cursor-pointer"
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] dark:text-blue-400 hover:text-[#1D4ED8] dark:hover:text-lime-400 transition-colors whitespace-nowrap self-start sm:self-auto cursor-pointer group"
           >
             <span>View All Resources</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
         </div>
 
         {/* Articles Grid */}

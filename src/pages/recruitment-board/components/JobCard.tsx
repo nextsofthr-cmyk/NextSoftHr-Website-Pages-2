@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Job } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
+import { getCompanyLogoStyle } from '../utils/companyLogoColors';
 
 export interface JobCardProps {
   job: Job;
@@ -67,11 +68,7 @@ export const JobCard: React.FC<JobCardProps> = ({
         {/* Top Header: Monogram, Company, Badges, and Save/Applied Tag */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-xl border flex items-center justify-center font-bold text-sm tracking-wider transition-colors shrink-0 ${
-              isApplied
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                : 'bg-slate-100 dark:bg-[#131D31] border-slate-200/80 dark:border-slate-700 text-[#142B4A] dark:text-white group-hover:border-[#2563EB]/40 dark:group-hover:border-lime-400/40'
-            }`}>
+            <div className={`w-12 h-12 rounded-xl border flex items-center justify-center font-bold text-sm tracking-wider transition-transform group-hover:scale-105 shrink-0 ${getCompanyLogoStyle(job)}`}>
               {job.companyInitials}
             </div>
 

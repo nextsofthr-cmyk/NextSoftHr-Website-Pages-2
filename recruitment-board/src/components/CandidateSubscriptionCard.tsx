@@ -23,64 +23,98 @@ interface CandidateSubscriptionCardProps {
 
 export const CANDIDATE_TIERS = [
   {
-    id: 'basic_free' as CandidatePlanType,
-    name: 'Basic Talent',
-    badge: 'Standard',
+    id: 'free_starter' as CandidatePlanType,
+    name: '1. Free Starter',
+    badge: 'Free forever',
     monthlyPrice: '₦0',
+    annualPrice: '₦0',
     usdPrice: '$0',
-    period: 'forever free',
-    description: 'Essential tools for job seekers starting their career exploration.',
+    period: 'Free forever',
+    description: 'For first-time users, students and entry-level job seekers.',
     isPopular: false,
     features: [
-      '5 Job Applications / month',
-      'Basic Mock NLP Resume Parser',
-      'Standard Job Alerts (Weekly)',
-      'Public Job Board Access',
-      'Standard Candidate Profile'
+      'Job browsing and applications',
+      'Create a candidate account and Basic profile.',
+      'Upload one CV and build a basic profile.',
+      'Browse and apply for available jobs.',
+      'Receive job alerts and application updates.',
+      'Basic AI Career Assistant with limited monthly usage.',
+      'Basic CV tips and career guidance.',
+      'Basic job alerts and Software Tools'
     ],
-    ctaText: 'Current Plan',
-    buttonClass: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
+    ctaText: 'Join Free',
+    buttonClass: 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold'
   },
   {
-    id: 'talent_pro' as CandidatePlanType,
-    name: 'Talent Pro',
+    id: 'career_plus' as CandidatePlanType,
+    name: '2. Career Plus',
     badge: 'Recommended',
-    monthlyPrice: '₦15,000',
-    usdPrice: '$12',
+    monthlyPrice: '₦7,500',
+    annualPrice: '₦6,000',
+    usdPrice: '$5',
     period: 'per month',
-    description: 'Propel your hiring rate with AI preparation, priority recruiter visibility & direct messaging.',
+    description: 'For active job seekers who want to improve their applications.',
     isPopular: true,
     features: [
-      'Unlimited Job Applications',
-      '🌟 Featured Candidate Badge on Recruiter Search',
-      'AI Personalized Interview Prep tailored to active applications',
-      'Direct Real-Time Messaging with Recruiters',
-      'AI Salary Negotiation & Benchmark Simulator',
-      'Verified Skill Credential Badges (CIPM, AWS, React, etc.)',
-      'Instant Match Push & WhatsApp Job Alerts'
+      'Everything in Free Starter.',
+      'AI-assisted CV improvement and ATS optimization.',
+      'AI-generated cover letters.',
+      'AI job matching and skills-gap insights.',
+      'Interview preparation and practice questions.',
+      'More AI Career Assistant usage.',
+      'Application tracking and personalized job recommendations.',
+      'Smart job matching',
+      'Interview preparation',
+      'Online Dedicated Support'
     ],
-    ctaText: 'Upgrade to Talent Pro',
-    buttonClass: 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-md'
+    ctaText: 'Upgrade Plan',
+    buttonClass: 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold shadow-md'
   },
   {
-    id: 'executive_vip' as CandidatePlanType,
-    name: 'Executive VIP Mandate',
-    badge: 'White-Glove',
-    monthlyPrice: '₦45,000',
-    usdPrice: '$35',
+    id: 'career_pro' as CandidatePlanType,
+    name: '3. Career Pro',
+    badge: 'Professional',
+    monthlyPrice: '₦15,000',
+    annualPrice: '₦12,000',
+    usdPrice: '$10',
     period: 'per month',
-    description: 'Dedicated career coaching, CV rewrite by senior HRBPs, and guaranteed introductions.',
+    description: 'For experienced professionals and candidates pursuing competitive roles.',
     isPopular: false,
     features: [
-      'Everything in Talent Pro',
-      '1-on-1 CV & LinkedIn Overhaul by NextSoftHR Certified HRBP',
-      'Guaranteed Recruiter Interview Screening within 14 Days',
-      'Direct C-Suite & Headhunter Referral Network',
-      'Executive Search Placement Fee Coverage',
-      'Priority Interview Calendar Rescheduling Support'
+      'Everything in Career Plus.',
+      'Advanced AI CV and cover-letter tailoring for individual vacancies.',
+      'Detailed job-fit and ATS-readiness analysis.',
+      'AI mock interviews with feedback.',
+      'Career development plans and skill recommendations.',
+      'Priority job alerts and saved searches.',
+      'Higher AI usage allowance.',
+      'Job-fit analysis',
+      'Career development plans'
     ],
-    ctaText: 'Get Executive VIP',
-    buttonClass: 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white'
+    ctaText: 'Go Pro',
+    buttonClass: 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold'
+  },
+  {
+    id: 'career_premium_annual' as CandidatePlanType,
+    name: '4. Career Premium Annual',
+    badge: 'Annual Value',
+    monthlyPrice: '₦45,000',
+    annualPrice: '₦45,000',
+    usdPrice: '$30',
+    period: 'per Year (₦3,750 / mo)',
+    description: 'For committed job seekers who want ongoing AI career support.',
+    isPopular: false,
+    features: [
+      'All Career Pro features.',
+      'Annual access at the equivalent of ₦3,750 per month.',
+      'Expanded AI Career Assistant allowance.',
+      'Ongoing CV improvement and career planning.',
+      'Advanced interview preparation and progress insights.',
+      'Free career Expert Support',
+      'Free Job webinar and Training'
+    ],
+    ctaText: 'Choose Annual',
+    buttonClass: 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md'
   }
 ];
 
@@ -99,17 +133,22 @@ export const CandidateSubscriptionCard: React.FC<CandidateSubscriptionCardProps>
       return;
     }
 
-    if (tier.id === 'basic_free') {
-      if (onSelectPlan) onSelectPlan('basic_free', 'Basic Talent', '₦0');
-      if (onToast) onToast('Activated Basic Talent plan.');
+    if (tier.id === 'free_starter' || tier.id === 'basic_free') {
+      if (onSelectPlan) onSelectPlan(tier.id, tier.name, '₦0');
+      if (onToast) onToast('Activated Free Starter plan.');
       return;
     }
 
+    const price = billingCycle === 'annual' && tier.annualPrice ? tier.annualPrice : tier.monthlyPrice;
     if (onSelectPlan) {
-      onSelectPlan(tier.id, tier.name, tier.monthlyPrice);
+      onSelectPlan(tier.id, tier.name, price);
     }
     if (onOpenPaymentGateways) {
-      const targetPlanId = tier.id === 'talent_pro' ? 'cand-pro' : tier.id === 'executive_vip' ? 'cand-executive' : 'cand-basic';
+      const targetPlanId = 
+        tier.id === 'career_plus' ? 'cand-plus' :
+        tier.id === 'career_pro' ? 'cand-pro' :
+        tier.id === 'career_premium_annual' ? 'cand-premium-annual' :
+        'cand-starter';
       onOpenPaymentGateways('candidate', targetPlanId);
     }
   };
@@ -161,11 +200,11 @@ export const CandidateSubscriptionCard: React.FC<CandidateSubscriptionCardProps>
       </div>
 
       {/* Pricing Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {CANDIDATE_TIERS.map((tier) => {
           const isCurrent = tier.id === currentPlan;
-          const displayPrice = billingCycle === 'annual' && tier.id !== 'basic_free'
-            ? tier.id === 'talent_pro' ? '₦12,000' : '₦36,000'
+          const displayPrice = billingCycle === 'annual' && tier.annualPrice && tier.id !== 'free_starter' && tier.id !== 'basic_free'
+            ? tier.annualPrice
             : tier.monthlyPrice;
 
           return (
@@ -177,8 +216,12 @@ export const CandidateSubscriptionCard: React.FC<CandidateSubscriptionCardProps>
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300'
               }`}
             >
-              {tier.isPopular && (
-                <div className="absolute top-0 right-0 bg-[#2563EB] text-white text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl shadow-xs">
+              {tier.badge && (
+                <div className={`absolute top-0 right-0 text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl shadow-xs ${
+                  tier.isPopular 
+                    ? 'bg-[#2563EB] text-white' 
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                }`}>
                   {tier.badge}
                 </div>
               )}
@@ -194,11 +237,13 @@ export const CandidateSubscriptionCard: React.FC<CandidateSubscriptionCardProps>
                     <span className="text-3xl font-extrabold text-[#142B4A] dark:text-white">
                       {displayPrice}
                     </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      / {tier.period}
-                    </span>
+                    {tier.period && (
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        {tier.id === 'free_starter' ? '' : `/ ${billingCycle === 'annual' && tier.id !== 'career_premium_annual' ? 'mo (billed annually)' : tier.period}`}
+                      </span>
+                    )}
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed min-h-[36px]">
                     {tier.description}
                   </p>
                 </div>

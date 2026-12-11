@@ -9,7 +9,9 @@ import {
   Bell,
   Mail,
   Search,
-  CheckCircle2
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { Job, JobType } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
@@ -40,6 +42,7 @@ export const FeaturedJobs: React.FC<FeaturedJobsProps> = ({
 }) => {
   const { convertAndFormatSalary } = useCurrency();
   const [activeTab, setActiveTab] = useState<'All' | JobType>('All');
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [quickEmail, setQuickEmail] = useState('');
   const [quickKeyword, setQuickKeyword] = useState('');
   const [quickLocation, setQuickLocation] = useState('Lagos');
@@ -61,6 +64,23 @@ export const FeaturedJobs: React.FC<FeaturedJobsProps> = ({
     if (activeTab === 'Hybrid') return job.workArrangement === 'Hybrid';
     return job.employmentType === activeTab;
   });
+
+  const ITEMS_PER_SLIDE = 3;
+  const featuredPool = filteredJobs.slice(0, 6);
+  const slides: Job[][] = [];
+  for (let i = 0; i < featuredPool.length; i += ITEMS_PER_SLIDE) {
+    slides.push(featuredPool.slice(i, i + ITEMS_PER_SLIDE));
+  }
+  const totalSlides = Math.max(slides.length, 1);
+  const safeSlide = Math.min(currentSlide, totalSlides - 1);
+
+  const handlePrevSlide = () => {
+    setCurrentSlide((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setCurrentSlide((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
+  };
 
   return (
     <section id="featured-jobs" className="py-20 bg-[#F8FAFC] dark:bg-[#090D16] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
@@ -86,7 +106,10 @@ export const FeaturedJobs: React.FC<FeaturedJobsProps> = ({
             {filterTabs.map((tab) => (
               <button
                 key={tab}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => {
+                  setActiveTab(tab);
+                  setCurrentSlide(0);
+                }}
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === tab
                     ? 'bg-[#142B4A] dark:bg-blue-600 text-white shadow-xs'
@@ -99,20 +122,74 @@ export const FeaturedJobs: React.FC<FeaturedJobsProps> = ({
           </div>
         </div>
 
-        {/* Job Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredJobs.slice(0, 6).map((job) => (
-            <JobCard
-              key={job.id}
-              job={job}
-              isSaved={savedJobIds.includes(job.id)}
-              isApplied={appliedJobIds.includes(job.id)}
-              onSelectJob={onSelectJob}
-              onToggleSaveJob={onToggleSaveJob}
-              onApplyDirect={onApplyDirect}
-              viewLayout="grid"
-            />
-          ))}
+        {/* Job Cards Slider (3 boxes per slide) */}
+        <div className="relative">
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-500 ease-in-out"
+              style={{ transform: `translateX(-${safeSlide * 100}%)` }}
+            >
+              {slides.map((slideJobs, slideIdx) => (
+                <div
+                  key={slideIdx}
+                  className="w-full shrink-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-0.5 py-1"
+                >
+                  {slideJobs.map((job) => (
+                    <JobCard
+                      key={job.id}
+                      job={job}
+                      isSaved={savedJobIds.includes(job.id)}
+                      isApplied={appliedJobIds.includes(job.id)}
+                      onSelectJob={onSelectJob}
+                      onToggleSaveJob={onToggleSaveJob}
+                      onApplyDirect={onApplyDirect}
+                      viewLayout="grid"
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Slider Pagination and Arrow Buttons at the Bottom */}
+          <div className="mt-8 flex items-center justify-center gap-4 pt-2">
+            {/* Previous Arrow Button */}
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Previous slide"
+              className="w-10 h-10 rounded-xl bg-white dark:bg-[#0F172A] hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-[#2563EB] dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            {/* Dot Indicators Between Arrow Buttons */}
+            <div className="flex items-center gap-2 px-3 py-2">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setCurrentSlide(idx)}
+                  aria-label={`Slide ${idx + 1}`}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    safeSlide === idx
+                      ? 'w-8 bg-[#2563EB] dark:bg-lime-400'
+                      : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Next Arrow Button */}
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next slide"
+              className="w-10 h-10 rounded-xl bg-white dark:bg-[#0F172A] hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-[#2563EB] dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-500 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Subscribe to Job Alerts Callout Widget */}

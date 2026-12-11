@@ -2,6 +2,7 @@ import React from 'react';
 import { X, Building2, MapPin, Users, Globe, CheckCircle, ArrowRight, Briefcase } from 'lucide-react';
 import { Company, Job } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
+import { getCompanyLogoStyle } from '../utils/companyLogoColors';
 
 interface CompanyModalProps {
   company: Company | null;
@@ -31,7 +32,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
       >
         <div className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-[#142B4A] dark:bg-blue-650 text-white flex items-center justify-center font-bold text-base shadow-sm">
+            <div className={`w-12 h-12 rounded-xl border flex items-center justify-center font-bold text-base shrink-0 ${getCompanyLogoStyle(company)}`}>
               {company.initials}
             </div>
             <div>

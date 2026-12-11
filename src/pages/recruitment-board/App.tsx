@@ -191,16 +191,20 @@ export function App() {
       }
     }
     return {
-      planType: 'basic_free',
-      planName: 'Basic Talent',
+      planType: 'free_starter',
+      planName: '1. Free Starter',
       isPaid: false,
       priceFormatted: '₦0',
       activatedAt: '2025-01-01',
       features: [
-        '5 Job Applications / month',
-        'Standard Mock NLP Resume Parser',
-        'Standard Job Alerts',
-        'Public Job Board Access'
+        'Job browsing and applications',
+        'Create a candidate account and Basic profile',
+        'Upload one CV and build a basic profile',
+        'Browse and apply for available jobs',
+        'Receive job alerts and application updates',
+        'Basic AI Career Assistant with limited monthly usage',
+        'Basic CV tips and career guidance',
+        'Basic job alerts and Software Tools'
       ]
     };
   });
@@ -212,21 +216,25 @@ export function App() {
   }, [candidateSubscription]);
 
   const handleSelectCandidatePlan = (planType: CandidatePlanType, planName: string, price: string) => {
-    if (planType === 'basic_free') {
+    if (planType === 'free_starter' || planType === 'basic_free') {
       setCandidateSubscription({
-        planType: 'basic_free',
-        planName: 'Basic Talent',
+        planType: 'free_starter',
+        planName: '1. Free Starter',
         isPaid: false,
         priceFormatted: '₦0',
         activatedAt: new Date().toISOString(),
         features: [
-          '5 Job Applications / month',
-          'Standard Mock NLP Resume Parser',
-          'Standard Job Alerts',
-          'Public Job Board Access'
+          'Job browsing and applications',
+          'Create a candidate account and Basic profile',
+          'Upload one CV and build a basic profile',
+          'Browse and apply for available jobs',
+          'Receive job alerts and application updates',
+          'Basic AI Career Assistant with limited monthly usage',
+          'Basic CV tips and career guidance',
+          'Basic job alerts and Software Tools'
         ]
       });
-      showToast('🎉 Free Basic Candidate plan active! 5 applications & NLP parser included.');
+      showToast('🎉 Free Starter Candidate plan active! Job browsing and AI career tools included.');
     } else {
       setCandidateSubscription({
         planType,
@@ -235,14 +243,12 @@ export function App() {
         priceFormatted: price,
         activatedAt: new Date().toISOString(),
         features: [
-          'Unlimited Job Applications',
-          '🌟 Featured Candidate Badge on Recruiter Search & Heatmap',
-          'AI Personalized Interview Prep module',
-          'Direct Real-Time Messaging with Recruiters',
-          'Verified Skill Badges & Instant Alerts'
+          'Full candidate AI features',
+          'Priority job alerts and application tracking',
+          'AI Career Assistant & interview optimization'
         ]
       });
-      setPaymentModalState({ isOpen: true, persona: 'employer' });
+      setPaymentModalState({ isOpen: true, persona: 'candidate' });
       showToast(`Selected ${planName} (${price}). Opening multi-regional payment gateways...`);
     }
   };
@@ -1163,12 +1169,14 @@ export function App() {
         onSubscriptionSuccess={(planName, persona, gateway, txRef) => {
           if (persona === 'candidate') {
             const planLower = planName.toLowerCase();
-            if (planLower.includes('pro')) {
-              handleSelectCandidatePlan('talent_pro', 'Talent Pro', '₦15,000');
-            } else if (planLower.includes('executive') || planLower.includes('vip')) {
-              handleSelectCandidatePlan('executive_vip', 'Executive VIP Mandate', '₦45,000');
+            if (planLower.includes('annual') || planLower.includes('premium')) {
+              handleSelectCandidatePlan('career_premium_annual', '4. Career Premium Annual', '₦45,000');
+            } else if (planLower.includes('pro')) {
+              handleSelectCandidatePlan('career_pro', '3. Career Pro', '₦15,000');
+            } else if (planLower.includes('plus')) {
+              handleSelectCandidatePlan('career_plus', '2. Career Plus', '₦7,500');
             } else {
-              handleSelectCandidatePlan('basic_free', 'Basic Talent', '₦0');
+              handleSelectCandidatePlan('free_starter', '1. Free Starter', '₦0');
             }
           }
           showToast(`🎉 Subscription to ${planName} active via ${gateway}! Reference: ${txRef}`);

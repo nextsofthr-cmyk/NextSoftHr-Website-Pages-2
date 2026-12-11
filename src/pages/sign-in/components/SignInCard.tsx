@@ -285,19 +285,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
     );
   }
 
-  if (isOtpStep) {
-    return (
-      <div className="w-full py-4 animate-in fade-in duration-300">
-        <TwoStepVerification
-          embedded
-          onVerifySuccess={handleOtpVerified}
-          onBack={() => setIsOtpStep(false)}
-          backLabel="Back to Sign In"
-        />
-      </div>
-    );
-  }
-
   return (
     <div className="w-full animate-in fade-in slide-in-from-bottom-6 duration-700 ease-out fill-mode-both">
       {/* Main Authentication Card */}

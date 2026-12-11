@@ -11,6 +11,7 @@ import {
   Building2
 } from 'lucide-react';
 import { Job } from '../types';
+import { getCompanyLogoStyle } from '../utils/companyLogoColors';
 
 interface ReportJobModalProps {
   job: Job;
@@ -158,7 +159,7 @@ export const ReportJobModal: React.FC<ReportJobModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Job Reference Banner */}
               <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center font-bold text-xs text-slate-800 dark:text-slate-200 shrink-0">
+                <div className={`w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs shrink-0 ${getCompanyLogoStyle(job)}`}>
                   {job.companyInitials}
                 </div>
                 <div className="min-w-0 flex-1">

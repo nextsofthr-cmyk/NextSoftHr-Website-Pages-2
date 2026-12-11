@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { Job, JobType, ExperienceLevel } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
+import { getCompanyLogoStyle } from '../utils/companyLogoColors';
 import { CountryLocationSelector } from './CountryLocationSelector';
 import { matchJobLocation } from '../data/countries';
 
@@ -1429,7 +1430,7 @@ export const JobSearchModalOrPage: React.FC<JobSearchModalOrPageProps> = ({
                       <div className="flex-1">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#142B4A] dark:text-white font-bold text-xs tracking-wider">
+                            <div className={`w-11 h-11 rounded-xl border flex items-center justify-center font-bold text-xs tracking-wider shrink-0 ${getCompanyLogoStyle(job)}`}>
                               {job.companyInitials}
                             </div>
                             <div>

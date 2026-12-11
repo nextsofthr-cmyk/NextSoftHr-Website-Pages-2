@@ -23,6 +23,17 @@ interface AuthModalProps {
   onLoginSuccess: (user: { email: string; role: UserRole; name: string }) => void;
 }
 
+const COMPANY_SIZE_OPTIONS = [
+  '1 – 25 Employees',
+  '26 – 50 Employees',
+  '51 – 150 Employees',
+  '151 – 500 Employees',
+  '501 – 1,000 Employees',
+  '1,001 – 5,000 Employees',
+  '5,001 – 10,000Employees',
+  '10,001+ Employees',
+] as const;
+
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   onClose,
@@ -41,7 +52,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [companyName, setCompanyName] = useState('');
-  const [companySize, setCompanySize] = useState('51-200');
+  const [companySize, setCompanySize] = useState<string>(COMPANY_SIZE_OPTIONS[0]);
   const [industry, setIndustry] = useState('Information Technology');
   const [specialization, setSpecialization] = useState('Executive Search & Headhunting');
   const [partnerType, setPartnerType] = useState('HR & Workforce Consultant');
@@ -456,10 +467,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           onChange={(e) => setCompanySize(e.target.value)}
                           className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 text-xs cursor-pointer"
                         >
-                          <option value="1-50">1 - 50 employees</option>
-                          <option value="51-200">51 - 200 employees</option>
-                          <option value="201-1000">201 - 1,000 employees</option>
-                          <option value="1000+">1,000+ employees</option>
+                          {COMPANY_SIZE_OPTIONS.map((size) => (
+                            <option key={size} value={size}>
+                              {size}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </div>

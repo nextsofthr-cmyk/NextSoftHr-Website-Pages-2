@@ -304,48 +304,84 @@ export const REGIONAL_GATEWAYS: Record<PaymentRegion, GatewayOption[]> = {
 export const SUBSCRIPTION_TIERS = {
   candidate: [
     {
-      id: 'cand-basic',
-      name: 'Basic Talent',
+      id: 'cand-starter',
+      name: '1. Free Starter',
+      badge: 'Free forever',
       popular: false,
       monthlyPriceUSD: 0,
       annualDiscountPercent: 0,
+      fixedPriceNGN: '₦0',
       features: [
-        '5 Job Applications / month',
-        'Mock NLP Resume Parser & Data Extraction',
-        'Standard Job Alerts (Weekly Email Digest)',
-        'Public Job Board Access & Application Tracking',
-        'Standard Verified Candidate Profile'
+        'Job browsing and applications',
+        'Create a candidate account and Basic profile.',
+        'Upload one CV and build a basic profile.',
+        'Browse and apply for available jobs.',
+        'Receive job alerts and application updates.',
+        'Basic AI Career Assistant with limited monthly usage.',
+        'Basic CV tips and career guidance.',
+        'Basic job alerts and Software Tools'
+      ]
+    },
+    {
+      id: 'cand-plus',
+      name: '2. Career Plus',
+      badge: 'Recommended',
+      popular: true,
+      monthlyPriceUSD: 5,
+      annualDiscountPercent: 20,
+      fixedPriceNGN: '₦7,500',
+      annualFixedPriceNGN: '₦6,000',
+      features: [
+        'Everything in Free Starter.',
+        'AI-assisted CV improvement and ATS optimization.',
+        'AI-generated cover letters.',
+        'AI job matching and skills-gap insights.',
+        'Interview preparation and practice questions.',
+        'More AI Career Assistant usage.',
+        'Application tracking and personalized job recommendations.',
+        'Smart job matching',
+        'Interview preparation',
+        'Online Dedicated Support'
       ]
     },
     {
       id: 'cand-pro',
-      name: 'Talent Pro',
-      popular: true,
-      monthlyPriceUSD: 12,
+      name: '3. Career Pro',
+      badge: 'Professional',
+      popular: false,
+      monthlyPriceUSD: 10,
       annualDiscountPercent: 20,
+      fixedPriceNGN: '₦15,000',
+      annualFixedPriceNGN: '₦12,000',
       features: [
-        'Unlimited Job Applications Across All 12 Categories',
-        '🌟 Featured Candidate Badge on Recruiter Search & Heatmap',
-        'AI Personalized Interview Prep Tailored to Active Applications',
-        'Direct Real-Time Messaging with Recruiters & Hiring Managers',
-        'AI Salary Negotiation & Real-Time Benchmark Simulator',
-        'Verified Skill Credential Badges (CIPM, AWS, React, etc.)',
-        'Instant Match Push & WhatsApp Job Alerts'
+        'Everything in Career Plus.',
+        'Advanced AI CV and cover-letter tailoring for individual vacancies.',
+        'Detailed job-fit and ATS-readiness analysis.',
+        'AI mock interviews with feedback.',
+        'Career development plans and skill recommendations.',
+        'Priority job alerts and saved searches.',
+        'Higher AI usage allowance.',
+        'Job-fit analysis',
+        'Career development plans'
       ]
     },
     {
-      id: 'cand-executive',
-      name: 'Executive VIP Mandate',
+      id: 'cand-premium-annual',
+      name: '4. Career Premium Annual',
+      badge: 'Annual Value',
       popular: false,
-      monthlyPriceUSD: 35,
-      annualDiscountPercent: 20,
+      monthlyPriceUSD: 30,
+      annualDiscountPercent: 0,
+      fixedPriceNGN: '₦45,000',
+      annualFixedPriceNGN: '₦45,000',
       features: [
-        'Everything in Talent Pro',
-        '1-on-1 CV & LinkedIn Overhaul by NextSoftHR Senior HRBP',
-        'Guaranteed Recruiter Interview Screening within 14 Days',
-        'Direct C-Suite & Headhunter Referral Network Access',
-        'Executive Search Placement Fee Coverage',
-        'Priority Interview Calendar Rescheduling Support'
+        'All Career Pro features.',
+        'Annual access at the equivalent of ₦3,750 per month.',
+        'Expanded AI Career Assistant allowance.',
+        'Ongoing CV improvement and career planning.',
+        'Advanced interview preparation and progress insights.',
+        'Free career Expert Support',
+        'Free Job webinar and Training'
       ]
     }
   ],
@@ -495,12 +531,18 @@ export const RegionalPaymentGatewayModal: React.FC<RegionalPaymentGatewayModalPr
 
   const rawMonthlyPrice = activePlan ? activePlan.monthlyPriceUSD : 59;
   const calculatedPriceUSD = billingCycle === 'annual' 
-    ? (rawMonthlyPrice * 0.80) 
+    ? (rawMonthlyPrice * (activePlan.annualDiscountPercent > 0 ? 0.80 : 1)) 
     : rawMonthlyPrice;
 
   // Convert to user's localized active currency
   const localizedAmount = convertAmount(calculatedPriceUSD, 'USD', currentCurrency);
-  const localizedAmountFormatted = formatCurrencyAmount(localizedAmount, currentCurrency);
+  const localizedAmountFormatted = (currentCurrency === 'NGN' && (activePlan as any)?.fixedPriceNGN)
+    ? (activePlan.monthlyPriceUSD === 0 
+        ? 'FREE' 
+        : billingCycle === 'annual' && (activePlan as any).annualFixedPriceNGN 
+        ? (activePlan as any).annualFixedPriceNGN 
+        : (activePlan as any).fixedPriceNGN)
+    : formatCurrencyAmount(localizedAmount, currentCurrency);
 
   const gatewaysInRegion = REGIONAL_GATEWAYS[selectedRegion];
   const activeGateway = gatewaysInRegion.find(g => g.id === selectedGatewayId) || gatewaysInRegion[0];
@@ -740,13 +782,17 @@ export const RegionalPaymentGatewayModal: React.FC<RegionalPaymentGatewayModalPr
                 </div>
 
                 {/* Plan Tier Cards */}
-                <div className={`grid grid-cols-1 gap-3 ${plansForPersona.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+                <div className={`grid grid-cols-1 gap-3 ${plansForPersona.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : plansForPersona.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
                   {plansForPersona.map((plan) => {
                     const isSelected = selectedPlanId === plan.id;
                     const isFree = plan.monthlyPriceUSD === 0;
-                    const planPriceUSD = isFree ? 0 : (billingCycle === 'annual' ? plan.monthlyPriceUSD * 0.8 : plan.monthlyPriceUSD);
+                    const planPriceUSD = isFree ? 0 : (billingCycle === 'annual' && plan.annualDiscountPercent > 0 ? plan.monthlyPriceUSD * 0.8 : plan.monthlyPriceUSD);
                     const planPriceLocal = isFree 
                       ? 'FREE' 
+                      : (currentCurrency === 'NGN' && (plan as any).fixedPriceNGN)
+                      ? (billingCycle === 'annual' && (plan as any).annualFixedPriceNGN
+                          ? (plan as any).annualFixedPriceNGN
+                          : (plan as any).fixedPriceNGN)
                       : formatCurrencyAmount(convertAmount(planPriceUSD, 'USD', currentCurrency), currentCurrency);
 
                     return (
