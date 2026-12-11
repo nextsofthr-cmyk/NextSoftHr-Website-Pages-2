@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Check,
   Sparkles,
@@ -201,7 +202,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({
   return (
     <div
       id={`pricing-card-${plan.id}`}
-      className={`relative rounded-3xl transition-all duration-300 flex flex-col justify-between ${
+      className={`relative rounded-3xl transition-all duration-300 flex flex-col justify-between h-full flex-1 w-full ${
         isProfessional
           ? 'bg-white dark:bg-[#111C38] border-2 border-[#0265DC] shadow-xl shadow-blue-500/10 dark:shadow-blue-950/40 z-10 p-6 sm:p-7 ring-4 ring-blue-500/5 dark:ring-blue-500/20'
           : isOutsourcing
@@ -221,7 +222,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       )}
 
       {/* Plan Header */}
-      <div>
+      <div className="flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <h3 className="font-display text-2xl font-bold text-[#0B132B] dark:text-white">{planName}</h3>
           {plan.upgradeIndicator && (
@@ -532,14 +533,13 @@ export const PricingCard: React.FC<PricingCardProps> = ({
 
           {/* Secondary CTA */}
           {!isCustomTier && (
-            <button
+            <Link
               id={`plan-trial-${plan.id}`}
-              type="button"
-              onClick={() => onSelectPlan(plan)}
-              className="w-full py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-center cursor-pointer"
+              to="/sign-up"
+              className="w-full py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-center block cursor-pointer"
             >
               Or start with 14-day free trial
-            </button>
+            </Link>
           )}
 
           {(isEnterprise || isOutsourcing) && onOpenEnterpriseDemo && (

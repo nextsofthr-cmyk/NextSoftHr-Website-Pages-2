@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Play, Sparkles, Shield, CheckCircle2 } from 'lucide-react';
 
 interface FinalCTAProps {
@@ -37,20 +38,31 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenTrial, onOpenDemo }) =
         </p>
 
         {/* Action Buttons */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <button
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <Link
             id="final-start-trial-btn"
-            onClick={onOpenTrial}
+            to="/sign-up"
             className="px-8 py-4 rounded-xl font-bold text-slate-950 bg-[#A3E635] hover:bg-[#84CC16] shadow-xl shadow-lime-400/20 hover:scale-[1.02] transition-all duration-150 flex items-center gap-2 text-base"
           >
             <span>Start Free Trial</span>
             <ArrowRight className="w-5 h-5" />
-          </button>
+          </Link>
+
+          <a
+            id="final-explore-demo-btn"
+            href="https://demo.scriptmaster.store/login"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-7 py-4 rounded-xl font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-xs transition-colors flex items-center gap-2 text-base"
+          >
+            <Sparkles className="w-4 h-4 text-[#A3E635]" />
+            <span>Explore Demo</span>
+          </a>
 
           <button
             id="final-book-demo-btn"
             onClick={onOpenDemo}
-            className="px-7 py-4 rounded-xl font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-xs transition-colors flex items-center gap-2 text-base"
+            className="px-7 py-4 rounded-xl font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-xs transition-colors flex items-center gap-2 text-base cursor-pointer"
           >
             <Play className="w-4 h-4 fill-current text-[#A3E635]" />
             <span>Book a Demo</span>

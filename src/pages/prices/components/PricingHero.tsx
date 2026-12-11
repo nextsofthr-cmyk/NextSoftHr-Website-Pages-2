@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   Users,
   Wallet,
@@ -96,28 +97,28 @@ export const PricingHero: React.FC<PricingHeroProps> = ({
 
           {/* Action CTAs */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <button
+            <Link
               id="hero-start-trial-btn"
-              onClick={onOpenTrial}
+              to="/sign-up"
               className="px-6 py-3.5 rounded-xl font-bold text-slate-900 bg-[#A3E635] hover:bg-[#84CC16] shadow-md shadow-lime-500/20 hover:shadow-lg transition-all duration-200 flex items-center gap-2"
             >
               <span>{t.common.startFreeTrial}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
-            {onOpenQuickStart && (
-              <button
-                id="hero-quick-start-btn"
-                onClick={onOpenQuickStart}
-                className="px-5 py-3.5 rounded-xl font-bold text-slate-900 dark:text-white bg-blue-50 dark:bg-blue-950/80 hover:bg-blue-100 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800 shadow-sm transition-all duration-200 flex items-center gap-2 text-sm"
-              >
-                <Sparkles className="w-4 h-4 text-[#0265DC] dark:text-[#A3E635]" />
-                <span>Quick Start Setup (3-Min)</span>
-              </button>
-            )}
+            </Link>
+            <a
+              id="hero-explore-demo-btn"
+              href="https://demo.scriptmaster.store/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3.5 rounded-xl font-bold text-slate-900 dark:text-white bg-blue-50 dark:bg-blue-950/80 hover:bg-blue-100 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800 shadow-sm transition-all duration-200 flex items-center gap-2 text-sm"
+            >
+              <Sparkles className="w-4 h-4 text-[#0265DC] dark:text-[#A3E635]" />
+              <span>Explore Demo</span>
+            </a>
             <button
               id="hero-book-demo-btn"
               onClick={onOpenDemo}
-              className="px-6 py-3.5 rounded-xl font-semibold text-[#0265DC] dark:text-blue-300 bg-white dark:bg-[#111C38] hover:bg-slate-50 dark:hover:bg-[#162447] border border-slate-200/90 dark:border-slate-700 shadow-sm hover:shadow transition-all duration-200 flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl font-semibold text-[#0265DC] dark:text-blue-300 bg-white dark:bg-[#111C38] hover:bg-slate-50 dark:hover:bg-[#162447] border border-slate-200/90 dark:border-slate-700 shadow-sm hover:shadow transition-all duration-200 flex items-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>{t.common.bookDemo}</span>
@@ -125,7 +126,7 @@ export const PricingHero: React.FC<PricingHeroProps> = ({
             <button
               id="hero-compare-plans-btn"
               onClick={onExplorePlans}
-              className="px-5 py-3.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors"
+              className="px-5 py-3.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
             >
               {t.hero.comparePlansBtn}
             </button>

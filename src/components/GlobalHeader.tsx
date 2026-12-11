@@ -142,28 +142,28 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           ? 'bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 dark:border-slate-800 py-2.5' 
           : 'bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 py-3.5'
       }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 xl:gap-3">
           
           {/* Brand Logo (Clicking opens Homepage) */}
           <Link
             to="/"
             aria-label="NextSoftHr Home"
             title="NextSoftHr Home"
-            className="flex items-center shrink-0 group xl:mr-2"
+            className="flex items-center shrink-0 group"
           >
             <img
               src="/next-soft-logo.png"
               alt="NextSoftHr — Powering People. Driving Businesses"
-              className="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-[1.02]"
             />
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 text-[13px] font-semibold min-w-0 whitespace-nowrap [&>a]:px-2.5! [&>div>button:first-child]:px-2.5!">
+          <nav className="hidden xl:flex items-center justify-center gap-1 text-[13px] font-semibold shrink-0 whitespace-nowrap">
             {/* 1. Prices */}
             <Link
               to="/pricing"
-              className={`px-3 py-2 rounded-lg transition-colors ${
+              className={`inline-flex items-center px-2.5 py-2 rounded-lg leading-none transition-colors ${
                 isActive('/pricing') 
                   ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-slate-900 font-bold' 
                   : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900'
@@ -172,10 +172,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               Prices
             </Link>
 
-            {/* 3. Training */}
+            {/* 2. Training */}
             <Link
               to="/training"
-              className={`px-3 py-2 rounded-lg transition-colors ${
+              className={`inline-flex items-center px-2.5 py-2 rounded-lg leading-none transition-colors ${
                 isActive('/training') 
                   ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-slate-900 font-bold' 
                   : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900'
@@ -184,10 +184,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               Training
             </Link>
 
-            {/* 4. Partner */}
+            {/* 3. Partner */}
             <Link
               to="/partners"
-              className={`px-3 py-2 rounded-lg transition-colors ${
+              className={`inline-flex items-center px-2.5 py-2 rounded-lg leading-none transition-colors ${
                 isActive('/partners') 
                   ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-slate-900 font-bold' 
                   : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900'
@@ -196,10 +196,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               Partner
             </Link>
 
-            {/* 5. Outsourcing */}
+            {/* 4. Outsourcing */}
             <Link
               to="/outsourcing"
-              className={`px-3 py-2 rounded-lg transition-colors ${
+              className={`inline-flex items-center px-2.5 py-2 rounded-lg leading-none transition-colors ${
                 isActive('/outsourcing') 
                   ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-slate-900 font-bold' 
                   : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900'
@@ -208,10 +208,10 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               Outsourcing
             </Link>
 
-            {/* 6. Services */}
+            {/* 5. Services */}
             <Link
               to="/services"
-              className={`px-3 py-2 rounded-lg transition-colors ${
+              className={`inline-flex items-center px-2.5 py-2 rounded-lg leading-none transition-colors ${
                 isActive('/services') 
                   ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-slate-900 font-bold' 
                   : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900'
@@ -220,17 +220,17 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               Services
             </Link>
 
-            {/* 7. Insights (Dropdown with 3 structured groups) */}
+            {/* 6. Insights (Dropdown with 3 structured groups) */}
             <div 
               ref={dropdownRef}
-              className="relative z-50"
+              className="relative z-50 flex items-center"
               onMouseEnter={() => setInsightsDropdown(true)}
               onMouseLeave={() => setInsightsDropdown(false)}
             >
               <button
                 id="insights-dropdown-btn"
                 onClick={() => setInsightsDropdown(!insightsDropdown)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-lg leading-none transition-colors cursor-pointer ${
                   insightsDropdown || isInsightsActive
                     ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-slate-900 font-bold'
                     : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-900'
@@ -238,14 +238,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                 aria-expanded={insightsDropdown}
               >
                 <span>Insights</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${insightsDropdown ? 'rotate-180 text-blue-600 dark:text-blue-400' : 'text-slate-400'}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${insightsDropdown ? 'rotate-180 text-blue-600 dark:text-blue-400' : 'text-slate-400'}`} />
               </button>
 
               {/* Insights Mega Menu Card */}
               {insightsDropdown && (
                 <div 
                   id="insights-mega-menu"
-                  className="absolute top-full right-0 lg:-right-20 xl:right-0 xl:left-auto w-[780px] xl:w-[820px] max-w-[calc(100vw-2rem)] whitespace-normal bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 p-7 grid grid-cols-3 gap-7 animate-fadeIn z-60 mt-1"
+                  className="absolute top-full left-1/2 -translate-x-1/2 w-[780px] xl:w-[820px] max-w-[calc(100vw-2rem)] whitespace-normal bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 p-7 grid grid-cols-3 gap-7 animate-fadeIn z-60 mt-2"
                 >
                   {/* Column 1: Who we Are */}
                   <div className="space-y-3">

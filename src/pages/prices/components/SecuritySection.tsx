@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { SECURITY_FEATURES } from '../data/pricingData';
+import { CardSlider } from './CardSlider';
 
 const ICONS_MAP: Record<string, React.ElementType> = {
   Server,
@@ -47,15 +48,21 @@ export const SecuritySection: React.FC<SecuritySectionProps> = ({ onLearnMoreSec
           </p>
         </div>
 
-        {/* 8 Security Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SECURITY_FEATURES.map((item, idx) => {
+        {/* 8 Security Cards Slider */}
+        <CardSlider
+          id="security-features-slider"
+          ariaLabel="Enterprise security and privacy features"
+          items={SECURITY_FEATURES}
+          perView={{ base: 1, sm: 2, lg: 4, xl: 4 }}
+          stepMode="page"
+          gap={20}
+          renderItem={(item, idx) => {
             const Icon = ICONS_MAP[item.iconName] || ShieldCheck;
             return (
               <div
                 key={item.title}
                 id={`security-card-${idx}`}
-                className="bg-white dark:bg-[#0B132B] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-[#0265DC] dark:hover:border-blue-500 hover:shadow-md transition-all duration-200 group"
+                className="h-full flex-1 bg-white dark:bg-[#0B132B] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-[#0265DC] dark:hover:border-blue-500 hover:shadow-md transition-all duration-200 group flex flex-col"
               >
                 <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#162447] border border-blue-100 dark:border-blue-900/50 flex items-center justify-center text-[#0265DC] dark:text-blue-400 group-hover:bg-[#0265DC] group-hover:text-white transition-colors mb-4">
                   <Icon className="w-5 h-5" />
@@ -68,8 +75,8 @@ export const SecuritySection: React.FC<SecuritySectionProps> = ({ onLearnMoreSec
                 </p>
               </div>
             );
-          })}
-        </div>
+          }}
+        />
 
         {/* Security & Privacy Banner */}
         <div className="mt-10 bg-white dark:bg-[#0B132B] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs transition-colors">

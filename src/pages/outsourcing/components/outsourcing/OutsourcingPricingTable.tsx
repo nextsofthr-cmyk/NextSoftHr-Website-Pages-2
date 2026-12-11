@@ -22,6 +22,10 @@ import {
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { CardSlider } from '../common/CardSlider';
+import { SubscriptionCheckoutModal } from '../../../prices/components/SubscriptionCheckoutModal';
+import { LanguageProvider as PricesLanguageProvider } from '../../../prices/context/LanguageContext';
+import { CurrencyProvider as PricesCurrencyProvider } from '../../../prices/context/CurrencyContext';
+import type { PricingPlan } from '../../../prices/types';
 
 export interface OutsourcingPricingRow {
   id: string;
@@ -207,13 +211,35 @@ export const OutsourcingPricingTable: React.FC<OutsourcingPricingTableProps> = (
   const [headcount, setHeadcount] = useState<number>(25);
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'core' | 'integrated' | 'enterprise'>('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutPlanId, setCheckoutPlanId] = useState<string>(OUTSOURCING_TABLE_ROWS[0].id);
 
   const headcountPresets = [10, 25, 50, 100, 250, 500];
 
-  const handleAction = (planName: string) => {
-    if (onSelectPlan) {
-      onSelectPlan(planName, billingCycle, headcount);
-    }
+  const outsourcingCheckoutPlans: PricingPlan[] = useMemo(
+    () =>
+      OUTSOURCING_TABLE_ROWS.map((row) => ({
+        id: row.id,
+        name: row.name,
+        tagline: row.subtitle,
+        isPopular: row.popular,
+        monthlyPrice: row.monthlyActualNGN / 1550,
+        yearlyPrice: row.yearlyDiscountedNGN / 12 / 1550,
+        pricingUnitText: '/ employee / month',
+        allowCycleDiscount: true,
+        employeeAllowanceText: row.recommended || '1 – 500 employees',
+        recommendedEmployeeRange: row.recommended || '10 – 500 employees',
+        keyFeatures: row.keyInclusions,
+        ctaText: 'Select & Outsource',
+        ctaAction: 'trial',
+        supportLevel: '24/7 Dedicated Support Pod',
+      })),
+    []
+  );
+
+  const handleAction = (planId: string) => {
+    setCheckoutPlanId(planId);
+    setCheckoutOpen(true);
   };
 
   const filteredRows = useMemo(() => {
@@ -547,7 +573,7 @@ export const OutsourcingPricingTable: React.FC<OutsourcingPricingTableProps> = (
                     <div className="flex flex-col gap-2">
                       <button
                         type="button"
-                        onClick={() => handleAction(row.name)}
+                        onClick={() => handleAction(row.id)}
                         className="w-full h-11 px-4 rounded-xl text-sm font-bold bg-[#0265DC] hover:bg-[#004DB3] text-white shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <span>{isCustom ? t('pricing.tab_wizard', 'Request Custom Proposal') : t('pricing.get_started', 'Select Outsourcing Plan')}</span>
@@ -666,7 +692,7 @@ export const OutsourcingPricingTable: React.FC<OutsourcingPricingTableProps> = (
                       <td className="py-5 px-6 text-center">
                         <button
                           type="button"
-                          onClick={() => handleAction(row.name)}
+                          onClick={() => handleAction(row.id)}
                           className="py-2 px-4 rounded-xl text-xs font-bold bg-[#0265DC] hover:bg-[#004DB3] text-white shadow-xs transition-all cursor-pointer w-full"
                         >
                           {isCustom ? 'Request Quote' : 'Select Plan'}
@@ -709,6 +735,22 @@ export const OutsourcingPricingTable: React.FC<OutsourcingPricingTableProps> = (
         </div>
       </div>
 
+      {/* Subscription Checkout Modal from Pricing Page (Synced with Outsourcing Card Prices) */}
+      {checkoutOpen && (
+        <PricesLanguageProvider>
+          <PricesCurrencyProvider>
+            <SubscriptionCheckoutModal
+              isOpen={checkoutOpen}
+              onClose={() => setCheckoutOpen(false)}
+              customPlans={outsourcingCheckoutPlans}
+              allowedBillingCycles={['monthly', 'yearly']}
+              initialPlanId={checkoutPlanId}
+              initialBillingCycle={billingCycle === 'Yearly' ? 'yearly' : 'monthly'}
+              initialEmployeeCount={headcount}
+            />
+          </PricesCurrencyProvider>
+        </PricesLanguageProvider>
+      )}
     </div>
   );
 };

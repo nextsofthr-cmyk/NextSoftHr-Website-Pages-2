@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ShoppingBag,
   Utensils,
@@ -132,14 +133,14 @@ export const IndustrySolutions: React.FC<IndustrySolutionsProps> = ({ onExploreI
             </div>
 
             <div className="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <button
+              <Link
                 id="explore-industry-solution-btn"
-                onClick={() => onExploreIndustry(activeIndustry)}
+                to="/sign-up"
                 className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-950 bg-[#A3E635] hover:bg-[#84CC16] shadow-sm transition-colors flex items-center gap-2"
               >
                 <span>View {activeIndustry.name} Workflows</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
               <span className="text-xs text-slate-400 dark:text-slate-500">All plans compatible</span>
             </div>
           </div>

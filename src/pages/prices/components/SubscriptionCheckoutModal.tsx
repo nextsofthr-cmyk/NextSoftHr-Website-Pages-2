@@ -78,6 +78,8 @@ interface SubscriptionCheckoutModalProps {
   initialBillingCycle?: BillingCycle;
   initialEmployeeCount?: number;
   initialSelectedAddOns?: AddOnItem[];
+  customPlans?: PricingPlan[];
+  allowedBillingCycles?: BillingCycle[];
   onUpdatePlan?: (planId: string) => void;
   onUpdateEmployeeCount?: (count: number) => void;
   onUpdateAddOns?: (addOnIds: string[]) => void;
@@ -94,6 +96,8 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
   initialBillingCycle = 'yearly',
   initialEmployeeCount,
   initialSelectedAddOns = [],
+  customPlans,
+  allowedBillingCycles,
   onUpdatePlan,
   onUpdateEmployeeCount,
   onUpdateAddOns,
@@ -106,15 +110,42 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
   const { selectedCurrency, currencyConfig, setSelectedCurrency } = useCurrency();
   const [showCurrencyPicker, setShowCurrencyPicker] = useState<boolean>(false);
 
+  const availablePlans = customPlans && customPlans.length > 0 ? customPlans : PRICING_PLANS;
+  const isCustomCatalog = Boolean(customPlans && customPlans.length > 0);
+  const availableCycles =
+    allowedBillingCycles && allowedBillingCycles.length > 0
+      ? BILLING_CYCLES.filter((c) => allowedBillingCycles.includes(c.id))
+      : BILLING_CYCLES;
+
+  const getActiveBracket = (planId: string) => {
+    if (isCustomCatalog) {
+      return {
+        min: 1,
+        max: 500,
+        defaultCount: initialEmployeeCount ?? 25,
+        rangeLabel: '1 – 500 employees',
+        presets: [10, 25, 50, 100, 250, 500],
+      };
+    }
+    return getPlanEmployeeBracket(planId);
+  };
+
+  const clampActiveEmployees = (planId: string, count: number) => {
+    if (isCustomCatalog) {
+      return Math.max(1, Math.min(500, Math.round(count)));
+    }
+    return clampEmployeesToPlan(planId, count);
+  };
+
   // Selected Plan State
   const [selectedPlanId, setSelectedPlanId] = useState<string>(initialPlanId);
   const [billingCycle, setBillingCycle] = useState<BillingCycle>(initialBillingCycle);
 
   // Employee Count State constrained by selected plan bracket
   const [employeeCount, setEmployeeCount] = useState<number>(() =>
-    clampEmployeesToPlan(
+    clampActiveEmployees(
       initialPlanId,
-      initialEmployeeCount ?? getPlanEmployeeBracket(initialPlanId).defaultCount
+      initialEmployeeCount ?? getActiveBracket(initialPlanId).defaultCount
     )
   );
   const [empInputDraft, setEmpInputDraft] = useState<string | null>(null);
@@ -169,9 +200,9 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
       const targetPlan = initialPlanId || 'professional';
       if (initialPlanId) setSelectedPlanId(initialPlanId);
       if (initialBillingCycle) setBillingCycle(initialBillingCycle);
-      const targetEmp = clampEmployeesToPlan(
+      const targetEmp = clampActiveEmployees(
         targetPlan,
-        initialEmployeeCount ?? getPlanEmployeeBracket(targetPlan).defaultCount
+        initialEmployeeCount ?? getActiveBracket(targetPlan).defaultCount
       );
       setEmployeeCount(targetEmp);
       setEmpInputDraft(null);
@@ -226,20 +257,20 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
 
   // Selected Plan Object
   const currentPlan =
-    PRICING_PLANS.find((p) => p.id === selectedPlanId) ||
-    PRICING_PLANS.find((p) => p.id === 'professional') ||
-    PRICING_PLANS[0]; // default Professional
-  const planBracket = getPlanEmployeeBracket(currentPlan.id);
-  const clampedEmployeeCount = clampEmployeesToPlan(currentPlan.id, employeeCount);
+    availablePlans.find((p) => p.id === selectedPlanId) ||
+    availablePlans.find((p) => p.id === 'professional') ||
+    availablePlans[0]; // default
+  const planBracket = getActiveBracket(currentPlan.id);
+  const clampedEmployeeCount = clampActiveEmployees(currentPlan.id, employeeCount);
 
   // Selected Add-ons & Bundles Objects
   const selectedAddOns = ALL_ADDON_CATALOG.filter((addon) => selectedAddOnIds.includes(addon.id));
 
   // Handlers for plan, employee count, cycle, and add-ons that also notify parent for persistence
   const handleSelectPlan = (planId: string) => {
-    const newPlan = PRICING_PLANS.find((p) => p.id === planId);
-    const newBracket = getPlanEmployeeBracket(planId);
-    const nextCount = clampEmployeesToPlan(planId, clampedEmployeeCount);
+    const newPlan = availablePlans.find((p) => p.id === planId);
+    const newBracket = getActiveBracket(planId);
+    const nextCount = clampActiveEmployees(planId, clampedEmployeeCount);
 
     setSelectedPlanId(planId);
     setEmployeeCount(nextCount);
@@ -256,7 +287,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
   };
 
   const handleSetEmployeeCount = (count: number) => {
-    const clamped = clampEmployeesToPlan(currentPlan.id, count);
+    const clamped = clampActiveEmployees(currentPlan.id, count);
     setEmployeeCount(clamped);
     setEmpInputDraft(null);
     setEmpBracketNotice(null);
@@ -298,7 +329,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
   const handleEmployeeInputBlur = () => {
     if (empInputDraft !== null) {
       const parsed = parseInt(empInputDraft, 10);
-      const clamped = clampEmployeesToPlan(
+      const clamped = clampActiveEmployees(
         currentPlan.id,
         Number.isNaN(parsed) ? planBracket.min : parsed
       );
@@ -896,10 +927,22 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                     </span>
                   </div>
 
-                  {/* Multi-term Billing cycle toggle (1, 3, 6, 9, 12, 24, 36 months) */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 bg-white dark:bg-[#070D1E] p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
-                    {BILLING_CYCLES.map((cycle) => {
+                  {/* Billing cycle toggle */}
+                  <div
+                    className={`grid gap-1.5 bg-white dark:bg-[#070D1E] p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs ${
+                      availableCycles.length === 2
+                        ? 'grid-cols-2'
+                        : 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-7'
+                    }`}
+                  >
+                    {availableCycles.map((cycle) => {
                       const isActive = billingCycle === cycle.id;
+                      const displayLabel =
+                        availableCycles.length === 2
+                          ? cycle.id === 'monthly'
+                            ? 'Monthly'
+                            : 'Annually (12 Mos)'
+                          : cycle.shortLabel;
                       return (
                         <button
                           key={cycle.id}
@@ -914,7 +957,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
-                          <span className="text-[11px] leading-tight whitespace-nowrap">{cycle.shortLabel}</span>
+                          <span className="text-[11px] leading-tight whitespace-nowrap">{displayLabel}</span>
                           <span
                             className={`text-[9px] font-mono px-1 py-0.2 rounded ${
                               isActive
@@ -932,8 +975,8 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {PRICING_PLANS.filter((p) => p.ctaAction === 'trial').map((plan) => {
+                <div className={`grid gap-2 ${isCustomCatalog ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`}>
+                  {availablePlans.filter((p) => p.ctaAction === 'trial').map((plan) => {
                     const isSelected = selectedPlanId === plan.id;
                     const price =
                       Math.round(

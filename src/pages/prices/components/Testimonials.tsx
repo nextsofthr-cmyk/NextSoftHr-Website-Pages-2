@@ -1,6 +1,23 @@
 import React from 'react';
-import { Quote, CheckCircle2, Star, Building2, MapPin } from 'lucide-react';
+import { CheckCircle2, Star, MapPin } from 'lucide-react';
 import { TESTIMONIALS } from '../data/pricingData';
+import { CardSlider } from './CardSlider';
+
+const AVATAR_COLORS = [
+  'bg-blue-600 text-white',
+  'bg-emerald-600 text-white',
+  'bg-indigo-600 text-white',
+  'bg-amber-600 text-white',
+];
+
+const getInitials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
 
 export const Testimonials: React.FC = () => {
   return (
@@ -20,13 +37,19 @@ export const Testimonials: React.FC = () => {
           </p>
         </div>
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {TESTIMONIALS.map((item, idx) => (
+        {/* Testimonials Slider */}
+        <CardSlider
+          id="testimonials-slider"
+          ariaLabel="Customer testimonials"
+          items={TESTIMONIALS}
+          perView={{ base: 1, md: 2, lg: 2, xl: 2 }}
+          stepMode="page"
+          gap={24}
+          renderItem={(item, idx) => (
             <div
               key={item.name}
               id={`testimonial-card-${idx}`}
-              className="bg-[#F8FAFC] dark:bg-[#111C38] border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200"
+              className="h-full flex-1 bg-[#F8FAFC] dark:bg-[#111C38] border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -52,14 +75,16 @@ export const Testimonials: React.FC = () => {
                   <span>{item.verifiedBenefit}</span>
                 </div>
 
-                {/* Person Profile */}
+                {/* Person Profile with Initials Avatar */}
                 <div className="flex items-center gap-3.5 pt-4 border-t border-slate-200/60 dark:border-slate-800">
-                  <img
-                    src={item.avatarUrl}
-                    alt={item.name}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-xs"
-                    referrerPolicy="no-referrer"
-                  />
+                  <div
+                    aria-label={item.name}
+                    className={`w-12 h-12 rounded-full flex items-center justify-center font-display font-extrabold text-sm tracking-wide border-2 border-white dark:border-slate-700 shadow-xs shrink-0 select-none ${
+                      AVATAR_COLORS[idx % AVATAR_COLORS.length]
+                    }`}
+                  >
+                    {getInitials(item.name)}
+                  </div>
                   <div>
                     <div className="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">
                       {item.name}
@@ -75,8 +100,8 @@ export const Testimonials: React.FC = () => {
                 </div>
               </div>
             </div>
-          ))}
-        </div>
+          )}
+        />
       </div>
     </section>
   );

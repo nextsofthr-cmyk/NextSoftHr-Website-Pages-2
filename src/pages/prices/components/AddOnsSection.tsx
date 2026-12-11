@@ -30,6 +30,7 @@ import {
 } from '../data/pricingData';
 import { getBillingCycleConfig, getEffectiveMonthlyPrice } from '../data/billingCycles';
 import { AddOnCategory, BillingCycle, CurrencyCode, AddOnItem } from '../types';
+import { CardSlider } from './CardSlider';
 
 interface AddOnsSectionProps {
   billingCycle: BillingCycle;
@@ -254,8 +255,14 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ADD_ON_BUNDLES.map((bundle) => {
+          <CardSlider
+            id="addon-bundles-slider"
+            ariaLabel="Recommended add-on bundles"
+            items={ADD_ON_BUNDLES}
+            perView={{ base: 1, md: 2, lg: 3, xl: 3 }}
+            stepMode="page"
+            gap={20}
+            renderItem={(bundle) => {
               const isSelected = selectedIds.includes(bundle.id);
               const isPopular = bundle.bundleTierLabel === 'Popular Choice';
               const effectiveMonthlyUSD = getEffectiveMonthlyPrice(
@@ -269,7 +276,7 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                 <div
                   key={bundle.id}
                   id={`bundle-card-${bundle.id}`}
-                  className={`p-6 rounded-2xl border transition-all duration-200 flex flex-col justify-between relative ${
+                  className={`p-6 rounded-2xl border transition-all duration-200 flex flex-col justify-between relative h-full flex-1 ${
                     isSelected
                       ? 'bg-blue-50/50 dark:bg-blue-950/40 border-[#0265DC] dark:border-blue-500 shadow-lg ring-2 ring-blue-500/20'
                       : isPopular
@@ -357,8 +364,8 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                   </div>
                 </div>
               );
-            })}
-          </div>
+            }}
+          />
         </div>
 
         {/* 2. Individual Add-On Modules with Category Tabs, Pagination & Load More */}
@@ -404,8 +411,15 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visibleModules.map((addon) => {
+          <CardSlider
+            key={activeCategory}
+            id="addon-modules-slider"
+            ariaLabel="Individual modules and integrations"
+            items={filteredModules}
+            perView={{ base: 1, md: 2, lg: 3, xl: 3 }}
+            stepMode="page"
+            gap={20}
+            renderItem={(addon) => {
               const isSelected = selectedIds.includes(addon.id);
               const coveringBundle = getCoveringBundleForModule(selectedIds, addon.id);
               const isPaid = addon.pricingStatus === 'paid';
@@ -420,7 +434,7 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                 <div
                   key={addon.id}
                   id={`addon-card-${addon.id}`}
-                  className={`p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
+                  className={`p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between h-full flex-1 ${
                     coveringBundle
                       ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-400/70 dark:border-emerald-700/60'
                       : isSelected
@@ -541,136 +555,8 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                   </div>
                 </div>
               );
-            })}
-          </div>
-
-          {/* Load More & Numbered Pagination Bar */}
-          {filteredModules.length > MODULES_PER_PAGE && (
-            <div
-              id="addons-pagination-bar"
-              className="mt-8 p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#111C38] border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4"
-            >
-              {/* Count Indicator + Quick Load More */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  Showing{' '}
-                  <strong className="font-mono text-slate-900 dark:text-white">
-                    {startIndex + 1}–{endIndex}
-                  </strong>{' '}
-                  of{' '}
-                  <strong className="font-mono text-slate-900 dark:text-white">
-                    {filteredModules.length}
-                  </strong>{' '}
-                  modules
-                </span>
-
-                {remainingCount > 0 && (
-                  <button
-                    type="button"
-                    id="addons-load-more-btn"
-                    onClick={handleLoadMore}
-                    className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#A3E635] hover:bg-[#84CC16] text-slate-950 shadow-xs inline-flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-                    <span>Load More Cards (+{nextBatchSize})</span>
-                  </button>
-                )}
-
-                {remainingCount > 0 ? (
-                  <button
-                    type="button"
-                    id="addons-show-all-btn"
-                    onClick={handleShowAllInCategory}
-                    className="px-3 py-2 rounded-xl text-xs font-semibold text-[#0265DC] dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 transition-colors cursor-pointer"
-                  >
-                    View All ({filteredModules.length})
-                  </button>
-                ) : (
-                  extraLoaded > 0 && (
-                    <button
-                      type="button"
-                      id="addons-collapse-pages-btn"
-                      onClick={handleCollapseToPaged}
-                      className="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-[#0B132B] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
-                    >
-                      Collapse to {MODULES_PER_PAGE} / page
-                    </button>
-                  )
-                )}
-              </div>
-
-              {/* Numbered Page Navigation */}
-              {totalPages > 1 && (
-                <nav
-                  aria-label="Add-on modules pages"
-                  className="flex items-center gap-1.5 flex-wrap justify-center"
-                >
-                  <button
-                    type="button"
-                    id="addons-page-prev-btn"
-                    onClick={() => handleGoToPage(safePage - 1)}
-                    disabled={safePage <= 1 && extraLoaded === 0}
-                    className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B132B] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 cursor-pointer"
-                    title="Previous list of cards"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Prev</span>
-                  </button>
-
-                  {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
-                    const isCurrent = pageNum === safePage && extraLoaded === 0;
-                    const pageStart = (pageNum - 1) * MODULES_PER_PAGE + 1;
-                    const pageEnd = Math.min(
-                      filteredModules.length,
-                      pageNum * MODULES_PER_PAGE
-                    );
-                    const isWithinExpandedRange =
-                      extraLoaded > 0 &&
-                      pageStart >= startIndex + 1 &&
-                      pageStart <= endIndex;
-
-                    return (
-                      <button
-                        key={pageNum}
-                        type="button"
-                        id={`addons-page-${pageNum}-btn`}
-                        onClick={() => handleGoToPage(pageNum)}
-                        aria-current={isCurrent ? 'page' : undefined}
-                        title={`Cards ${pageStart}–${pageEnd}`}
-                        className={`min-w-[32px] h-8 px-2 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
-                          isCurrent
-                            ? 'bg-[#0265DC] text-white shadow-sm ring-2 ring-blue-500/25'
-                            : isWithinExpandedRange
-                            ? 'bg-blue-100 dark:bg-blue-950/70 text-[#0265DC] dark:text-blue-300 border border-blue-300 dark:border-blue-800'
-                            : 'bg-white dark:bg-[#0B132B] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                        }`}
-                      >
-                        {pageNum}
-                      </button>
-                    );
-                  })}
-
-                  <button
-                    type="button"
-                    id="addons-page-next-btn"
-                    onClick={() =>
-                      handleGoToPage(
-                        extraLoaded > 0
-                          ? Math.min(totalPages, Math.ceil(endIndex / MODULES_PER_PAGE) + 1)
-                          : safePage + 1
-                      )
-                    }
-                    disabled={safePage >= totalPages || remainingCount === 0}
-                    className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B132B] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1 cursor-pointer"
-                    title="Next list of cards"
-                  >
-                    <span className="hidden sm:inline">Next</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </nav>
-              )}
-            </div>
-          )}
+            }}
+          />
         </div>
 
         {/* 3. Usage-Based Rates, Usage Governance Rules & Category Pricing Models */}
@@ -706,16 +592,16 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
           {showPricingModelDetails && (
             <div className="p-5 sm:p-6 pt-0 space-y-8 border-t border-slate-200/80 dark:border-slate-800">
               {/* Grid: Usage Rate Table + 6 Usage Rules */}
-              <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 {/* Usage-Based Rate Card */}
-                <div className="lg:col-span-7 bg-white dark:bg-[#0B132B] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <div className="lg:col-span-7 bg-white dark:bg-[#0B132B] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
                   <div className="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
                       <Gauge className="w-4 h-4 text-[#A3E635]" />
                       <span>Usage-Based Allowances &amp; Consumption Rates</span>
                     </div>
                   </div>
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-100 dark:divide-slate-800 flex-1 flex flex-col justify-between">
                     {ADD_ON_USAGE_RATES.map((row) => (
                       <div
                         key={row.service}
@@ -738,13 +624,13 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                 </div>
 
                 {/* 6 Usage Governance Rules + Branch/Subsidiary Rules */}
-                <div className="lg:col-span-5 space-y-5">
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#0B132B] border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="lg:col-span-5 flex flex-col gap-5 h-full">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#0B132B] border border-slate-200 dark:border-slate-800 space-y-3 flex-1 flex flex-col justify-between">
                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-white">
                       <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-[#A3E635]" />
                       <span>Customer Spend Protection &amp; Metering Rules</span>
                     </div>
-                    <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                    <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 flex-1 flex flex-col justify-between">
                       {USAGE_GOVERNANCE_RULES.map((rule, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span className="w-5 h-5 rounded-full bg-blue-50 dark:bg-blue-950 text-[#0265DC] dark:text-blue-300 font-mono font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
@@ -756,12 +642,12 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                     </ul>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-slate-900 text-white space-y-2.5">
+                  <div className="p-5 rounded-2xl bg-slate-900 text-white space-y-2.5 flex-1 flex flex-col justify-between">
                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#A3E635]">
                       <Building2 className="w-4 h-4" />
                       <span>Branch, Subsidiary &amp; Storage Policy</span>
                     </div>
-                    <ul className="space-y-1.5 text-xs text-slate-300">
+                    <ul className="space-y-2 text-xs text-slate-300 flex-1 flex flex-col justify-between">
                       <li>• 1st primary branch is included free in every main subscription.</li>
                       <li>• Each additional 3-branch pack costs ₦10,000/month (₦96,000/yr).</li>
                       <li>• Each additional subsidiary entity costs ₦20,000/month (₦192,000/yr) with isolated HR, payroll, permissions &amp; reports.</li>

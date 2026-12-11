@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Users, Sparkles, ArrowRight, Calculator, Info } from 'lucide-react';
 import { CurrencyCode, BillingCycle } from '../types';
 import { CURRENCIES, PRICING_PLANS } from '../data/pricingData';
@@ -282,14 +283,14 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
                 </div>
               </div>
 
-              <button
+              <Link
                 id="calculator-get-started-btn"
-                onClick={() => onGetStarted(evaluatedPlan.name, employeeCount)}
+                to="/sign-up"
                 className="w-full mt-6 py-3.5 px-4 rounded-xl text-sm font-bold text-slate-950 bg-[#A3E635] hover:bg-[#84CC16] shadow-md shadow-lime-500/20 hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{t.calculator.getStartedBtn}</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
 
               <div className="mt-4 flex items-start gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
                 <Info className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
