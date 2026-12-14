@@ -207,7 +207,7 @@ export const Hero: React.FC<HeroProps> = ({ onApplyClick, onExploreClick }) => {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-left">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 text-left">
                   <div className="p-2 rounded bg-blue-950/60 border border-blue-900/50">
                     <span className="text-[10px] text-blue-300 block">{h.dashPayRun}</span>
                     <span className="text-xs font-bold text-white">{h.dashPayRunValue}</span>

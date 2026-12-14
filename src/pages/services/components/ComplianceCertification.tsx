@@ -193,7 +193,7 @@ export const ComplianceCertification: React.FC<ComplianceCertificationProps> = (
 
               {/* Bottom Card Footer with Cert ID & Selection Cue */}
               <div className="mt-5 pt-4 border-t border-slate-100 dark:border-blue-900/60 flex items-center justify-between text-[11px]">
-                <div className="font-mono text-slate-500 dark:text-slate-400 truncate pr-2">
+                <div className="font-mono text-slate-500 dark:text-slate-400 break-all pr-2 min-w-0">
                   Ref: <span className="font-bold">{cert.certificateRef}</span>
                 </div>
                 <span

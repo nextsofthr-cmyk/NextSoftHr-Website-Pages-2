@@ -267,7 +267,7 @@ export const AiInsightsInteractive: React.FC<AiInsightsInteractiveProps> = ({ on
               </div>
 
               {/* Bottom Assistant CTA */}
-              <div className="pt-2 flex items-center justify-between">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs text-slate-500 dark:text-slate-400">Integrated into NextSoftHr Enterprise Suite</span>
                 <button
                   onClick={onExploreAi}

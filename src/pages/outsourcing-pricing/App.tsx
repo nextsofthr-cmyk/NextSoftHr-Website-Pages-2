@@ -234,7 +234,7 @@ function OutsourcingPricingContent() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <table className="w-full min-w-[780px] text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#081226] text-slate-600 dark:text-slate-300">
                     <th className="p-4 font-bold">Operational Component</th>

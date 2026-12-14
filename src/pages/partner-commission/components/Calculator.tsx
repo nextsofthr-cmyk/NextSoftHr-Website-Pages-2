@@ -267,10 +267,10 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
         </div>
 
         {/* Mode Selector Tabs */}
-        <div className="flex border-b border-slate-200 dark:border-slate-800 mt-6 -mb-2">
+        <div className="flex overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 mt-6 -mb-2">
           <button
             onClick={() => setMode('recurring')}
-            className={`flex items-center gap-2 pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
+            className={`flex shrink-0 whitespace-nowrap items-center gap-2 pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
               mode === 'recurring'
                 ? 'border-cyan-400 text-cyan-600 dark:text-cyan-400'
                 : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -281,7 +281,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
           </button>
           <button
             onClick={() => setMode('reseller')}
-            className={`flex items-center gap-2 pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
+            className={`flex shrink-0 whitespace-nowrap items-center gap-2 pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
               mode === 'reseller'
                 ? 'border-cyan-400 text-cyan-600 dark:text-cyan-400'
                 : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -292,7 +292,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
           </button>
           <button
             onClick={() => setMode('distributor')}
-            className={`flex items-center gap-2 pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
+            className={`flex shrink-0 whitespace-nowrap items-center gap-2 pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
               mode === 'distributor'
                 ? 'border-cyan-400 text-cyan-600 dark:text-cyan-400'
                 : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -385,7 +385,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
 
             {/* Subscription & Customer Volume */}
             <div className="bg-white dark:bg-slate-900/90 rounded-xl p-5 border border-slate-200 dark:border-slate-800 space-y-5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-blue-500"></span>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
@@ -394,7 +394,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                 </div>
                 <button
                   onClick={() => onNavigateToSection(17)}
-                  className="text-xs text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1"
+                  className="whitespace-nowrap text-xs text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1"
                 >
                   Sec 17 Multi-Branch
                 </button>

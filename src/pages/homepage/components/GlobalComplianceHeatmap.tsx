@@ -868,10 +868,10 @@ export const GlobalComplianceHeatmap = ({ onOpenDemo }: GlobalComplianceHeatmapP
 
         {/* Region Continent Filters */}
         <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
-          <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <div className="flex flex-wrap items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
             <button
               onClick={() => setSelectedFilter('All')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+              className={`whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
                 selectedFilter === 'All'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -881,7 +881,7 @@ export const GlobalComplianceHeatmap = ({ onOpenDemo }: GlobalComplianceHeatmapP
             </button>
             <button
               onClick={() => setSelectedFilter('Africa')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+              className={`whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
                 selectedFilter === 'Africa'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -891,7 +891,7 @@ export const GlobalComplianceHeatmap = ({ onOpenDemo }: GlobalComplianceHeatmapP
             </button>
             <button
               onClick={() => setSelectedFilter('Global')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+              className={`whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
                 selectedFilter === 'Global'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -925,7 +925,7 @@ export const GlobalComplianceHeatmap = ({ onOpenDemo }: GlobalComplianceHeatmapP
 
         {/* Heatmap Legend */}
         <div className="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider">
               Automation Score:
             </span>

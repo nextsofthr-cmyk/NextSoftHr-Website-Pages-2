@@ -21,7 +21,6 @@ import { GetStartedModal } from './components/GetStartedModal';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
 import { CmsAdminModal } from './components/CmsAdminModal';
 import { SeoSitemapModal } from './components/SeoSitemapModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { LanguageProvider } from './context/LanguageContext';
 
 function BlogContent() {
@@ -406,11 +405,6 @@ function BlogContent() {
         />
       )}
 
-      {/* Floating Live Chat & Help Dialog */}
-      <LiveChatWidget
-        onOpenBookDemo={() => setIsBookDemoOpen(true)}
-        onOpenGetStarted={() => setIsGetStartedOpen(true)}
-      />
     </div>
   );
 }

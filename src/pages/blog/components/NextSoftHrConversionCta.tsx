@@ -83,7 +83,7 @@ export const NextSoftHrConversionCta: React.FC<NextSoftHrConversionCtaProps> = (
           </div>
 
           {/* 8 Dashboard Cards Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-4 gap-4">
             {/* Card 1: Total Employees */}
             <div className="bg-[#051A33]/80 p-4 rounded-2xl border border-white/10 space-y-2 hover:border-[#8EE000]/40 transition-colors">
               <div className="flex items-center justify-between text-slate-400 text-xs">

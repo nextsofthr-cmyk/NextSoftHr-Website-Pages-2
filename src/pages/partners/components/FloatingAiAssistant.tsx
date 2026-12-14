@@ -208,11 +208,11 @@ export const FloatingAiAssistant: React.FC<FloatingAiAssistantProps> = ({
   return (
     <>
       {/* FLOATING ACTION LAUNCHER BUTTON */}
-      <div className="fixed bottom-22 right-6 z-40 flex flex-col items-end">
+      <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 flex flex-col items-end">
         
         {/* Floating Bubble Callout (when closed) */}
         {!isOpen && hasUnreadAlert && (
-          <div className="mb-3 relative group">
+          <div className="hidden sm:block mb-3 relative group">
             <div className="bg-[#071D3E] text-white border border-[#B8F010]/80 rounded-2xl px-4 py-2.5 shadow-2xl text-xs max-w-xs flex items-center gap-3 animate-bounce">
               <div className="p-1 rounded-full bg-[#B8F010] text-[#040E1F] shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />

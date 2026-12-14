@@ -35,7 +35,6 @@ import { AnalyticsReporting } from './components/outsourcing/AnalyticsReporting'
 import { PartnersSection } from './components/outsourcing/PartnersSection';
 import { SupportDesk } from './components/outsourcing/SupportDesk';
 import { AiAssistantCopilot } from './components/outsourcing/AiAssistantCopilot';
-import { FloatingLiveChat } from './components/common/FloatingLiveChat';
 import { PortalContainer } from './components/portals/PortalContainer';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -286,12 +285,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Global Floating Live Chat */}
-      <FloatingLiveChat
-        onOpenLeadModal={handleOpenLeadModal}
-        onOpenWizard={() => { setWizardOpen(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-        onOpenPortals={handleOpenPortals}
-      />
 
       {/* Sticky Mobile CTA */}
       <StickyMobileCTA onOpenLeadModal={handleOpenLeadModal} />

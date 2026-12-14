@@ -526,13 +526,13 @@ export const DigitalExecution: React.FC<DigitalExecutionProps> = ({
             <span className="font-semibold text-slate-700 dark:text-slate-200 block mb-1">
               Countersigning Authority for NextSoftHR (Section 61):
             </span>
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded flex items-center justify-between">
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="font-bold text-slate-900 dark:text-white">{formData.counterSignatory.name}</div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">{formData.counterSignatory.title}</div>
               </div>
               <div className="text-right">
-                <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-semibold rounded text-[10px]">
+                <span className="whitespace-nowrap px-2 py-0.5 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-semibold rounded text-[10px]">
                   Authorized Channel Signatory
                 </span>
               </div>

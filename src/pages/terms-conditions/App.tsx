@@ -7,7 +7,6 @@ import { ContactCTA } from './components/ContactCTA';
 import { Footer } from './components/Footer';
 import { PrivacyModal } from './components/PrivacyModal';
 import { ContactModal } from './components/ContactModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { TERMS_SECTIONS } from './data/termsData';
 import { useLanguage, LanguageProvider } from './i18n/LanguageContext';
 import { ArrowUp, ChevronRight, ShieldCheck, Scale, Search, Check } from 'lucide-react';
@@ -256,12 +255,6 @@ function TermsContentPage() {
         </button>
       )}
 
-      {/* Floating Live Chat Widget */}
-      <LiveChatWidget
-        onSelectSection={handleSelectSection}
-        onOpenPrivacy={() => setPrivacyModalOpen(true)}
-        onOpenContact={() => setContactModalOpen(true)}
-      />
 
       {/* Premium Multi-Column SaaS Footer */}
       <Footer

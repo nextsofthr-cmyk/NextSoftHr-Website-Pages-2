@@ -146,7 +146,7 @@ export const AISection: React.FC<AISectionProps> = ({ onOpenDemo, onOpenGetStart
               </div>
 
               <div className="bg-slate-900 border border-slate-700/80 rounded-2xl rounded-tl-xs p-5 sm:p-6 max-w-3xl w-full text-slate-200 shadow-xl space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-slate-800 pb-2.5">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-[#84CC16] uppercase tracking-wider">
                       Verified Data Synthesis
@@ -200,7 +200,7 @@ export const AISection: React.FC<AISectionProps> = ({ onOpenDemo, onOpenGetStart
                 )}
 
                 {/* Action Suggestion */}
-                <div className="p-3 rounded-xl bg-blue-950/70 border border-blue-800/60 flex items-center justify-between gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-blue-950/70 border border-blue-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2 text-blue-200">
                     <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
                     <span>Recommended next step: {currentExample.aiResponse.actionSuggestion}</span>

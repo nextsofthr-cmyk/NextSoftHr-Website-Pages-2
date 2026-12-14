@@ -164,7 +164,7 @@ export const BusinessSizeGlobalSection = ({ onOpenDemo, onOpenGetStarted }: Busi
 
             {/* Right Interactive Jurisdiction Details Cockpit */}
             <div className="lg:col-span-7 bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-5 h-5 text-lime-400" />
                   <div>
@@ -175,12 +175,12 @@ export const BusinessSizeGlobalSection = ({ onOpenDemo, onOpenGetStarted }: Busi
                   </div>
                 </div>
 
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-lime-400/10 text-lime-300 border border-lime-400/30">
+                <span className="whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-lime-400/10 text-lime-300 border border-lime-400/30">
                   {selectedLocation.currency} Currency Vault
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 text-xs">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4 text-xs">
                 <div className="p-3.5 bg-slate-900 rounded-xl border border-slate-800">
                   <span className="text-slate-400 block text-[10px] uppercase font-semibold">Statutory Framework</span>
                   <span className="font-bold text-white text-sm">{selectedLocation.regime}</span>
@@ -199,7 +199,7 @@ export const BusinessSizeGlobalSection = ({ onOpenDemo, onOpenGetStarted }: Busi
                 </div>
               </div>
 
-              <div className="p-4 bg-blue-950/60 rounded-2xl border border-blue-800/80 flex items-center justify-between text-xs">
+              <div className="p-4 bg-blue-950/60 rounded-2xl border border-blue-800/80 flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 text-slate-200">
                   <ShieldCheck className="w-4 h-4 text-lime-400 shrink-0" />
                   <span>Cross-border tax treaties and dual-residency rules audited automatically.</span>

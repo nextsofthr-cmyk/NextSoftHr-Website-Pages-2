@@ -6,6 +6,7 @@ import {
   ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { AI_PROMPTS, AI_CAPABILITIES } from '../data/mockData';
+import { useResponsiveSlider } from '../../../hooks/useSlider';
 import { AiPromptOption } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
 
@@ -22,35 +23,13 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
   const [actionDone, setActionDone] = useState(false);
 
   // AI Capabilities responsive slider state
-  const [itemsPerPage, setItemsPerPage] = useState<number>(4);
-  const [aiSliderPage, setAiSliderPage] = useState(0);
-
-  useEffect(() => {
-    const handleResize = () => {
-      let perPage = 4;
-      if (window.innerWidth < 640) perPage = 1;
-      else if (window.innerWidth < 1024) perPage = 2;
-      setItemsPerPage(perPage);
-      setAiSliderPage(prev => {
-        const maxPages = Math.ceil(AI_CAPABILITIES.length / perPage);
-        return Math.min(prev, Math.max(0, maxPages - 1));
-      });
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const aiTotalPages = Math.ceil(AI_CAPABILITIES.length / itemsPerPage);
-
-  const goToAiPage = useCallback((page: number) => {
-    const clamped = Math.max(0, Math.min(page, aiTotalPages - 1));
-    setAiSliderPage(clamped);
-  }, [aiTotalPages]);
-
-  const maxStartIndex = Math.max(0, AI_CAPABILITIES.length - itemsPerPage);
-  const currentStartIndex = Math.min(aiSliderPage * itemsPerPage, maxStartIndex);
-  const shiftPercentage = (currentStartIndex * 100) / AI_CAPABILITIES.length;
+  const {
+    page: aiSliderPage,
+    totalPages: aiTotalPages,
+    goToPage: goToAiPage,
+    shiftPercent: shiftPercentage,
+    swipeHandlers: aiSwipeHandlers,
+  } = useResponsiveSlider(AI_CAPABILITIES.length);
 
   const localizeValue = (val: any): string => {
     if (!val || typeof val !== 'string') return val ? String(val) : '';
@@ -234,7 +213,7 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
           </div>
 
           {/* Chat Exchange Body */}
-          <div className="p-6 space-y-6 min-h-[360px] max-h-[520px] overflow-y-auto">
+          <div className="p-4 sm:p-6 space-y-6 min-h-[360px] max-h-[520px] overflow-y-auto">
             
             {/* User message bubble */}
             <div className="flex items-start justify-end gap-3">
@@ -252,7 +231,7 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
                 <Sparkles className="w-4 h-4" />
               </div>
 
-              <div className="flex-1 bg-slate-950/70 border border-slate-700/80 rounded-2xl rounded-tl-none p-5 text-sm space-y-4 shadow-lg">
+              <div className="flex-1 min-w-0 bg-slate-950/70 border border-slate-700/80 rounded-2xl rounded-tl-none p-4 sm:p-5 text-sm space-y-4 shadow-lg">
                 
                 {isTyping ? (
                   <div className="flex items-center gap-2 py-4 text-xs text-slate-400">
@@ -270,7 +249,7 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
                     {/* Rich Data Tables / Cards based on response type */}
                     {selectedPrompt.response.type === 'table' && selectedPrompt.response.data && (
                       <div className="overflow-x-auto rounded-xl border border-slate-700 bg-slate-900/80">
-                        <table className="w-full text-left text-xs">
+                        <table className="w-full min-w-[380px] text-left text-xs">
                           <thead className="bg-slate-800 text-slate-400 font-semibold border-b border-slate-700">
                             <tr>
                               <th className="p-2.5">Name / Department</th>
@@ -413,12 +392,12 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
           </div>
 
           {/* Slider Container */}
-          <div className="relative">
+          <div className="relative px-9 sm:px-0">
             {/* Left Arrow */}
             <button
               onClick={() => goToAiPage(aiSliderPage - 1)}
               disabled={aiSliderPage === 0}
-              className={`absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
+              className={`absolute -left-1 sm:-left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
                 aiSliderPage === 0
                   ? 'bg-slate-800/50 text-slate-600 cursor-not-allowed'
                   : 'bg-white/10 backdrop-blur-sm text-white hover:bg-lime-400 hover:text-slate-950 border border-slate-700 hover:border-lime-400'
@@ -431,7 +410,7 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
             <button
               onClick={() => goToAiPage(aiSliderPage + 1)}
               disabled={aiSliderPage >= aiTotalPages - 1}
-              className={`absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
+              className={`absolute -right-1 sm:-right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
                 aiSliderPage >= aiTotalPages - 1
                   ? 'bg-slate-800/50 text-slate-600 cursor-not-allowed'
                   : 'bg-white/10 backdrop-blur-sm text-white hover:bg-lime-400 hover:text-slate-950 border border-slate-700 hover:border-lime-400'
@@ -441,7 +420,7 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
             </button>
 
             {/* Scrollable Track */}
-            <div className="overflow-hidden">
+            <div className="overflow-hidden" {...aiSwipeHandlers}>
               <div
                 className="flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${shiftPercentage}%)` }}

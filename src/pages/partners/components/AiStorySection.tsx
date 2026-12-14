@@ -161,7 +161,7 @@ export const AiStorySection: React.FC = () => {
 
               <div className="w-full max-w-3xl rounded-2xl rounded-tl-none bg-slate-50 dark:bg-[#071D3E] border border-slate-200 dark:border-blue-700/80 p-6 space-y-5 text-sm text-slate-700 dark:text-slate-200 shadow-sm dark:shadow-xl transition-colors">
                 
-                <div className="flex items-center justify-between border-b border-slate-200 dark:border-blue-800 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-slate-200 dark:border-blue-800 pb-3">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-blue-600 dark:text-[#B8F010]" />
                     <span className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">

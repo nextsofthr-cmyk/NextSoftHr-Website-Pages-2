@@ -94,8 +94,8 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                 <span className="w-3 h-3 rounded-full bg-[#B8F010]" />
                 <span className="w-3 h-3 rounded-full bg-blue-400/80" />
               </div>
-              <span className="text-xs font-bold text-slate-900 dark:text-white tracking-wider flex items-center gap-1.5 ml-2">
-                <span className="text-blue-600 dark:text-[#B8F010]">NextSofthr</span> Partner Hub • app.nextsofthr.org/partners
+              <span className="text-xs font-bold text-slate-900 dark:text-white tracking-wider ml-2 min-w-0 truncate">
+                <span className="text-blue-600 dark:text-[#B8F010]">NextSofthr</span> Partner Hub<span className="hidden sm:inline"> • app.nextsofthr.org/partners</span>
               </span>
             </div>
 
@@ -121,7 +121,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
           <div className="bg-slate-50 dark:bg-[#051329] px-6 py-2.5 border-b border-slate-200 dark:border-blue-900/60 flex items-center gap-4 overflow-x-auto transition-colors">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'overview'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -131,7 +131,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('pipeline')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'pipeline'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -141,7 +141,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('payouts')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'payouts'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -151,7 +151,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('resources')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'resources'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -177,7 +177,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             
             {/* Top Partner Profile Bar */}
             <div className="rounded-2xl bg-gradient-to-r from-blue-50 via-slate-50 to-blue-50 dark:from-[#071D3E] dark:via-[#0B254A] dark:to-[#071D3E] p-5 border border-slate-200 dark:border-blue-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col min-[420px]:flex-row items-start min-[420px]:items-center gap-4">
                 {/* Dynamic SVG Certification Badge Miniature */}
                 <div 
                   onClick={() => onOpenBadgeModal && onOpenBadgeModal(portalPartnerBadge)}
@@ -196,7 +196,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h4 className="text-base font-bold text-slate-900 dark:text-white">Pan-African HR Advisory Ltd</h4>
                     <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#B8F010] text-[#040E1F]">
                       PLATINUM PARTNER

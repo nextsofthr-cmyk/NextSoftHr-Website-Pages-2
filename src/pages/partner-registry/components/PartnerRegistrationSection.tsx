@@ -331,7 +331,7 @@ export const PartnerRegistrationSection: React.FC<PartnerRegistrationSectionProp
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                     Services You Intend to Deliver with NextSofthr (Select all that apply)
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {availableServices.map((service) => (
                       <label 
                         key={service}

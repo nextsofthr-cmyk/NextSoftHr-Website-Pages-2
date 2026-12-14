@@ -17,7 +17,6 @@ import { PartnerSupportModal } from './components/PartnerSupportModal';
 import { LegalDocModal } from './components/LegalDocModal';
 import { POLICY_SECTIONS, POLICY_META } from './data/policyData';
 import { NextSoftLogo } from './components/NextSoftLogo';
-import { LiveSupportChat } from './components/LiveSupportChat';
 import { SupportedLanguage, TRANSLATIONS } from './data/translations';
 import { ArrowUp, FileText } from 'lucide-react';
 import { getReadingLine, usePinnedScrollPanel } from '../../utils/scrollPanel';
@@ -310,12 +309,6 @@ export default function App() {
         </button>
       )}
 
-      {/* Floating Live Chat Support Desk */}
-      <LiveSupportChat
-        onOpenRefundModal={() => setRefundModalOpen(true)}
-        onOpenPartnerModal={() => setPartnerModalOpen(true)}
-        currentLang={currentLang}
-      />
 
       {/* Interactive Modals */}
       <RefundRequestModal

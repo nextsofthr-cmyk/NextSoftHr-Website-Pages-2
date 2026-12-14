@@ -500,13 +500,13 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
         </div>
 
         {/* Copyright and Legal */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-4 flex flex-col lg:flex-row items-center justify-between text-xs text-slate-500 gap-4 text-center lg:text-left">
           <div className="flex items-center gap-3">
             <span>
               @2026 NextSoftHr. All Rights Reserved Trade Mark of NextSoft-Group
             </span>
           </div>
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link
               to="/privacy-policy"
               className="hover:text-slate-400 transition-colors cursor-pointer"

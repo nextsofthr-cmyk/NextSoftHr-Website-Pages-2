@@ -12,7 +12,6 @@ import { AIAssistantModal } from './components/AIAssistantModal';
 import { BookDemoModal } from './components/BookDemoModal';
 import { ContactSupportModal } from './components/ContactSupportModal';
 import { PricingModal } from './components/PricingModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { FAQ_CATEGORIES } from './data/faqData';
@@ -124,12 +123,6 @@ function AppContent() {
         </button>
       </div>
 
-      {/* Floating Live Chat Widget at Bottom-Right */}
-      <LiveChatWidget
-        onOpenDemo={() => setDemoModalOpen(true)}
-        onOpenSupport={() => setSupportModalOpen(true)}
-        onOpenAI={handleOpenAI}
-      />
 
       {/* Interactive Modals */}
       <AIAssistantModal

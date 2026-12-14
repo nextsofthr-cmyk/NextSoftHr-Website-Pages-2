@@ -492,14 +492,14 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
                               {copiedLinkId === item.id ? (
                                 <>
                                   <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                                  <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                                  <span className="hidden sm:inline font-semibold text-emerald-700 dark:text-emerald-300">
                                     {t('faq.linkCopied', 'Copied!')}
                                   </span>
                                 </>
                               ) : (
                                 <>
                                   <Link2 className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-                                  <span>{t('faq.copyLink', 'Copy link')}</span>
+                                  <span className="hidden sm:inline">{t('faq.copyLink', 'Copy link')}</span>
                                 </>
                               )}
                             </button>

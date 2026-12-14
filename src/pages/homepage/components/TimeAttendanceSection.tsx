@@ -155,7 +155,7 @@ export const TimeAttendanceSection = ({ onOpenDemo }: TimeAttendanceSectionProps
               </div>
 
               {/* Attendance metrics bar */}
-              <div className="grid grid-cols-3 gap-3 my-5 text-center">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-3 my-5 text-center">
                 <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                   <div className="text-xl font-extrabold text-blue-600 dark:text-blue-400">2,766</div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Clocked In Now</div>
@@ -172,7 +172,7 @@ export const TimeAttendanceSection = ({ onOpenDemo }: TimeAttendanceSectionProps
 
               {/* Sample real-time records */}
               <div className="space-y-2 text-xs">
-                <div className="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                <div className="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <div className="flex items-center gap-2.5">
                     <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
                     <span className="font-bold text-slate-900 dark:text-white">Marcus Chen</span>
@@ -181,7 +181,7 @@ export const TimeAttendanceSection = ({ onOpenDemo }: TimeAttendanceSectionProps
                   <span className="text-slate-600 dark:text-slate-400 font-mono">08:58 AM • Fingerprint Terminal 02</span>
                 </div>
 
-                <div className="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                <div className="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <div className="flex items-center gap-2.5">
                     <div className="w-2 h-2 rounded-full bg-blue-500"></div>
                     <span className="font-bold text-slate-900 dark:text-white">Sarah Jenkins</span>
@@ -190,7 +190,7 @@ export const TimeAttendanceSection = ({ onOpenDemo }: TimeAttendanceSectionProps
                   <span className="text-slate-600 dark:text-slate-400 font-mono">09:02 AM • Mobile GPS Verified</span>
                 </div>
 
-                <div className="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                <div className="p-3 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <div className="flex items-center gap-2.5">
                     <div className="w-2 h-2 rounded-full bg-amber-500"></div>
                     <span className="font-bold text-slate-900 dark:text-white">David Althaus</span>
@@ -200,7 +200,7 @@ export const TimeAttendanceSection = ({ onOpenDemo }: TimeAttendanceSectionProps
                 </div>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs text-slate-500 dark:text-slate-400">
                   Exportable to statutory compliance payroll audit logs in 1 click.
                 </span>

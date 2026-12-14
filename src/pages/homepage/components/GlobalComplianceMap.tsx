@@ -277,10 +277,10 @@ export const GlobalComplianceMap = ({ onOpenDemo }: GlobalComplianceMapProps) =>
         </div>
 
         {/* Region Filters */}
-        <div className="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 self-start lg:self-center">
+        <div className="flex flex-wrap items-center bg-slate-900 p-1 rounded-xl border border-slate-800 self-start lg:self-center">
           <button
             onClick={() => setRegionFilter('All')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+            className={`whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
               regionFilter === 'All'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white'
@@ -290,7 +290,7 @@ export const GlobalComplianceMap = ({ onOpenDemo }: GlobalComplianceMapProps) =>
           </button>
           <button
             onClick={() => setRegionFilter('Africa')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+            className={`whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
               regionFilter === 'Africa'
                 ? 'bg-emerald-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white'
@@ -300,7 +300,7 @@ export const GlobalComplianceMap = ({ onOpenDemo }: GlobalComplianceMapProps) =>
           </button>
           <button
             onClick={() => setRegionFilter('Global')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+            className={`whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
               regionFilter === 'Global'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white'
@@ -507,7 +507,7 @@ export const GlobalComplianceMap = ({ onOpenDemo }: GlobalComplianceMapProps) =>
           
           <div>
             {/* Header / Partner Title */}
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{selectedHub.flag}</span>
                 <div>
@@ -542,7 +542,7 @@ export const GlobalComplianceMap = ({ onOpenDemo }: GlobalComplianceMapProps) =>
             </div>
 
             {/* Key Corridors & Speed */}
-            <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mt-4 text-xs">
               <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
                 <span className="text-slate-400 block text-[10px] uppercase font-semibold">Local Clearing Rail</span>
                 <span className="font-bold text-white text-xs mt-0.5 block">{selectedHub.clearingRail}</span>

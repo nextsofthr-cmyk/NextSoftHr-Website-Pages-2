@@ -23,7 +23,6 @@ import { PartnerPortalModal } from './components/PartnerPortalModal';
 import { AiPartnerMatchSection } from './components/AiPartnerMatchSection';
 import { AiPartnerMatchWidget } from './components/AiPartnerMatchWidget';
 import { FloatingAiMatchButton } from './components/FloatingAiMatchButton';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { Sparkles } from 'lucide-react';
 
 import { MOCK_PARTNERS } from './data/partners';
@@ -301,17 +300,10 @@ function PartnerRegistryContent() {
       />
 
       {/* Floating Bottom-Right Action Cluster: Live Support Chat & AI Partner Match */}
-      <div className="fixed bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 sm:gap-3">
+      <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 flex items-center gap-2 sm:gap-3">
         {/* Floating AI Partner Match Launcher Button with Robust Custom Tooltip */}
         <FloatingAiMatchButton onClick={() => setIsAiMatchModalOpen(true)} />
 
-        {/* Floating Live Chat Icon & Support Help Dialog */}
-        <LiveChatWidget
-          allPartners={MOCK_PARTNERS}
-          onOpenDirectory={scrollToDirectory}
-          onOpenRegistration={scrollToRegistration}
-          onOpenAiMatch={() => setIsAiMatchModalOpen(true)}
-        />
       </div>
 
       {/* Floating AI Partner Match Modal */}

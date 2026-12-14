@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { GlobalPageSwitcher } from './components/GlobalPageSwitcher';
 import { ScrollToTop } from './components/ScrollToTop';
+import { GlobalLiveChat } from './components/GlobalLiveChat';
 
 // Lazy-loaded pages for optimal performance & code splitting
 const Homepage = lazy(() => import('./pages/homepage/App'));
@@ -228,8 +228,8 @@ export default function App() {
               </Suspense>
             </PageErrorBoundary>
 
-      {/* Omnipresent Page Switcher and Directory */}
-      <GlobalPageSwitcher />
+            {/* One support chat for every page */}
+            <GlobalLiveChat />
     </Router>
         </CurrencyProvider>
       </LanguageProvider>

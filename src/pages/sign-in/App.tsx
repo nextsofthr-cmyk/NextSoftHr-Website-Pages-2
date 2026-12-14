@@ -4,7 +4,6 @@ import BrandExperience from './components/BrandExperience';
 import SignInCard from './components/SignInCard';
 import LanguageSelector from './components/LanguageSelector';
 import ConnectionStatus from './components/ConnectionStatus';
-import LiveChatSupport from './components/LiveChatSupport';
 import ThemeToggle from './components/ThemeToggle';
 import ForgotPasswordModal from './components/ForgotPasswordModal';
 import CreateAccountModal from './components/CreateAccountModal';
@@ -154,8 +153,6 @@ function SignInContent() {
         </section>
       </div>
 
-      {/* Floating Live Chat Icon at Bottom-Right */}
-      <LiveChatSupport onOpenHelpCenter={() => setLegalModalType('help')} />
 
       {/* Session Inactivity Timeout Toast */}
       <SessionTimeoutToast

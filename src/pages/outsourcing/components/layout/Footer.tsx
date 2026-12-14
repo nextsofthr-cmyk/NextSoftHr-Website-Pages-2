@@ -522,7 +522,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Copyright and Legal */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-4 flex flex-col lg:flex-row items-center justify-between text-xs text-slate-500 gap-4 text-center lg:text-left">
           <div className="flex items-center gap-3">
             <span>
               © {new Date().getFullYear()} NextSofthr{" "}
@@ -538,7 +538,7 @@ export const Footer: React.FC<FooterProps> = ({
               <LanguageSelector variant="dark" />
             </div> */}
           </div>
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <span className="hover:text-slate-400 cursor-pointer">
               Privacy Policy
             </span>

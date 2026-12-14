@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   ChevronDown, Menu, X, ArrowRight, Headphones, Sparkles,
@@ -20,6 +21,49 @@ export interface GlobalHeaderProps {
   onOpenTrial?: () => void;
 }
 
+const PRIMARY_LINKS = [
+  { to: '/pricing', label: 'Prices' },
+  { to: '/training', label: 'Training' },
+  { to: '/partners', label: 'Partner' },
+  { to: '/outsourcing', label: 'Outsourcing' },
+  { to: '/services', label: 'Services' },
+];
+
+const INSIGHT_GROUPS = [
+  {
+    title: 'Who we Are',
+    headingClass: 'text-blue-600 dark:text-blue-400',
+    iconClass: 'text-blue-600',
+    links: [
+      { to: '/about-us', label: 'About Us', icon: Users },
+      { to: '/contact', label: 'Contact Us', icon: Mail },
+      { to: '/recruitment-board', label: 'Recruitment Board', icon: LayoutGrid },
+    ],
+  },
+  {
+    title: 'What We Do',
+    headingClass: 'text-lime-600 dark:text-lime-400',
+    iconClass: 'text-lime-600',
+    links: [
+      { to: '/partner-registry', label: 'Partner Registry', icon: Award },
+      { to: '/faq', label: 'FAQ', icon: HelpCircle },
+      { to: '/blog', label: 'Blog', icon: BookOpen },
+    ],
+  },
+  {
+    title: 'Statutory',
+    headingClass: 'text-slate-500 dark:text-slate-400',
+    iconClass: 'text-slate-400',
+    links: [
+      { to: '/privacy-policy', label: 'Privacy Policy', icon: ShieldCheck },
+      { to: '/terms-conditions', label: 'Terms & Conditions', icon: FileText },
+      { to: '/partners-agreement', label: 'Partner Agreement', icon: Handshake },
+      { to: '/partner-commission', label: 'Partner Commission', icon: Percent },
+      { to: '/refund-policy', label: 'Refund Policy', icon: Receipt },
+    ],
+  },
+];
+
 export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   onOpenDemo,
   onOpenGetStarted,
@@ -31,7 +75,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [insightsDropdown, setInsightsDropdown] = useState(false);
-  const [mobileInsightsExpanded, setMobileInsightsExpanded] = useState(true);
+  const [mobileInsightsExpanded, setMobileInsightsExpanded] = useState(false);
 
   // Local fallback modals for pages that don't pass handlers
   const [localDemoOpen, setLocalDemoOpen] = useState(false);
@@ -63,6 +107,23 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
     setMobileMenuOpen(false);
     setInsightsDropdown(false);
   }, [location.pathname]);
+
+  // Mobile drawer: lock page scroll, close on Escape or when resized to desktop
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileMenuOpen(false); };
+    const mq = window.matchMedia('(min-width: 1280px)');
+    const onMq = () => { if (mq.matches) setMobileMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    mq.addEventListener('change', onMq);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+      mq.removeEventListener('change', onMq);
+    };
+  }, [mobileMenuOpen]);
 
   const handleDemoClick = () => {
     if (onOpenDemo) {
@@ -395,7 +456,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
                           className="group/item flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
                           <ShieldCheck className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-blue-600 shrink-0" />
-                          <span>Private Policy</span>
+                          <span>Privacy Policy</span>
                         </Link>
                       </li>
                       <li>
@@ -505,270 +566,194 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           </div>
 
           {/* Mobile Header Controls */}
-          <div className="flex xl:hidden items-center gap-1 sm:gap-1.5 shrink-0">
-            <CurrencySelector variant="compact" />
-            <LanguageSelector variant="dropdown" />
+          <div className="flex xl:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="hidden sm:flex items-center gap-1.5">
+              <CurrencySelector variant="compact" />
+              <LanguageSelector variant="dropdown" />
+            </div>
             <ThemeToggle />
             <button
               id="global-mobile-quick-start-btn"
               type="button"
               onClick={handleGetStartedClick}
-              className="px-2.5 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg cursor-pointer whitespace-nowrap"
+              className="hidden min-[400px]:inline-flex px-3 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg cursor-pointer whitespace-nowrap"
             >
               Get Started
             </button>
             <button
               id="global-mobile-menu-toggle-btn"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-              aria-label="Toggle navigation menu"
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-2 -mr-1 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="global-mobile-drawer"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Menu className="w-6 h-6" />
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-4 pb-6 space-y-3 animate-fadeIn max-h-[85vh] overflow-y-auto">
-            {/* Primary Nav Links */}
-            <div className="space-y-1">
-              <Link
-                to="/pricing"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 text-sm font-semibold rounded-lg ${
-                  isActive('/pricing') ? 'text-blue-600 bg-blue-50 dark:bg-slate-900 font-bold' : 'text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                Prices
-              </Link>
-              <Link
-                to="/training"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 text-sm font-semibold rounded-lg ${
-                  isActive('/training') ? 'text-blue-600 bg-blue-50 dark:bg-slate-900 font-bold' : 'text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                Training
-              </Link>
-              <Link
-                to="/partners"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 text-sm font-semibold rounded-lg ${
-                  isActive('/partners') ? 'text-blue-600 bg-blue-50 dark:bg-slate-900 font-bold' : 'text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                Partner
-              </Link>
-              <Link
-                to="/outsourcing"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 text-sm font-semibold rounded-lg ${
-                  isActive('/outsourcing') ? 'text-blue-600 bg-blue-50 dark:bg-slate-900 font-bold' : 'text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                Outsourcing
-              </Link>
-              <Link
-                to="/services"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 text-sm font-semibold rounded-lg ${
-                  isActive('/services') ? 'text-blue-600 bg-blue-50 dark:bg-slate-900 font-bold' : 'text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                Services
-              </Link>
-            </div>
+      {/* Mobile Navigation Drawer (portaled so the blurred header can't trap position:fixed) */}
+      {typeof document !== 'undefined' && createPortal(
+        <div
+          className={`xl:hidden fixed inset-0 z-[1000] ${mobileMenuOpen ? '' : 'pointer-events-none'}`}
+          aria-hidden={!mobileMenuOpen}
+        >
+          {/* Backdrop */}
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            className={`absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}
+          />
 
-            {/* Insights Section Collapsible */}
-            <div className="border-t border-slate-100 dark:border-slate-800 pt-2">
+          {/* Panel */}
+          <aside
+            id="global-mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className={`absolute top-0 right-0 h-full w-full max-w-sm flex flex-col bg-white dark:bg-slate-950 shadow-2xl transition-transform duration-300 ease-out ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          >
+            {/* Drawer header */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+              <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="NextSoftHr Home">
+                <img src="/next-soft-logo.png" alt="NextSoftHr" className="h-8 w-auto object-contain" />
+              </Link>
               <button
-                onClick={() => setMobileInsightsExpanded(!mobileInsightsExpanded)}
-                className="w-full flex items-center justify-between px-3 py-2 text-sm font-bold text-slate-800 dark:text-slate-100"
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 -mr-1 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                aria-label="Close navigation menu"
               >
-                <span>Insights</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${mobileInsightsExpanded ? 'rotate-180 text-blue-600' : 'text-slate-400'}`} />
+                <X className="w-6 h-6" />
               </button>
-
-              {mobileInsightsExpanded && (
-                <div className="pl-3 pr-1 pt-1 pb-2 space-y-4">
-                  {/* Group 1: Who we Are */}
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 px-3 py-1">
-                      Who we Are
-                    </div>
-                    <div className="space-y-1">
-                      <Link
-                        to="/about-us"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <Users className="w-3.5 h-3.5 text-blue-600" />
-                        <span>About Us</span>
-                      </Link>
-                      <Link
-                        to="/contact"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <Mail className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Contact Us</span>
-                      </Link>
-                      <Link
-                        to="/recruitment-board"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <LayoutGrid className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Recruitment Board</span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Group 2: What We Do */}
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-lime-600 dark:text-lime-400 px-3 py-1">
-                      What We Do
-                    </div>
-                    <div className="space-y-1">
-                      <Link
-                        to="/partner-registry"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <Award className="w-3.5 h-3.5 text-lime-600" />
-                        <span>Partner Registry</span>
-                      </Link>
-                      <Link
-                        to="/faq"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <HelpCircle className="w-3.5 h-3.5 text-lime-600" />
-                        <span>FAQ</span>
-                      </Link>
-                      <Link
-                        to="/blog"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <BookOpen className="w-3.5 h-3.5 text-lime-600" />
-                        <span>Blog</span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Group 3: Statutory */}
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-3 py-1">
-                      Statutory
-                    </div>
-                    <div className="space-y-1">
-                      <Link
-                        to="/privacy-policy"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Private Policy</span>
-                      </Link>
-                      <Link
-                        to="/terms-conditions"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <FileText className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Terms &amp; Conditions</span>
-                      </Link>
-                      <Link
-                        to="/partners-agreement"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <Handshake className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Partner Agreement</span>
-                      </Link>
-                      <Link
-                        to="/partner-commission"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <Percent className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Partner Commission</span>
-                      </Link>
-                      <Link
-                        to="/refund-policy"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900"
-                      >
-                        <Receipt className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Refund Policy</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
 
-            {/* Selectors */}
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900">
-                <div className="flex items-center gap-2">
-                  <Coins className="w-4 h-4 text-lime-600" />
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">Currency</span>
-                </div>
-                <CurrencySelector variant="segmented" />
+            {/* Scrollable body */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-4">
+              {/* Primary links */}
+              <nav className="space-y-1" aria-label="Primary">
+                {PRIMARY_LINKS.map(({ to, label }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-3 py-3 text-[15px] font-semibold rounded-xl transition-colors ${
+                      isActive(to)
+                        ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-slate-900 font-bold'
+                        : 'text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900'
+                    }`}
+                  >
+                    <span>{label}</span>
+                    <ArrowRight className="w-4 h-4 opacity-40" />
+                  </Link>
+                ))}
+              </nav>
+
+              {/* Insights accordion */}
+              <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
+                <button
+                  type="button"
+                  onClick={() => setMobileInsightsExpanded(!mobileInsightsExpanded)}
+                  aria-expanded={mobileInsightsExpanded}
+                  className={`w-full flex items-center justify-between px-3 py-3 text-[15px] font-bold rounded-xl cursor-pointer ${
+                    isInsightsActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-800 dark:text-slate-100'
+                  }`}
+                >
+                  <span>Insights</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${mobileInsightsExpanded ? 'rotate-180 text-blue-600' : 'text-slate-400'}`} />
+                </button>
+
+                {mobileInsightsExpanded && (
+                  <div className="pt-1 pb-2 space-y-4">
+                    {INSIGHT_GROUPS.map((group) => (
+                      <div key={group.title}>
+                        <div className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 ${group.headingClass}`}>
+                          {group.title}
+                        </div>
+                        <div className="space-y-0.5">
+                          {group.links.map(({ to, label, icon: Icon }) => (
+                            <Link
+                              key={to}
+                              to={to}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className={`flex items-center gap-3 px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors ${
+                                isActive(to)
+                                  ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-slate-900'
+                                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900'
+                              }`}
+                            >
+                              <Icon className={`w-4 h-4 shrink-0 ${group.iconClass}`} />
+                              <span>{label}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900">
-                <div className="flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-blue-600" />
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">Language</span>
+              {/* Preferences */}
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                <div className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Coins className="w-4 h-4 text-lime-600" />
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">Currency</span>
+                  </div>
+                  <div className="overflow-x-auto -mx-1 px-1">
+                    <CurrencySelector variant="segmented" />
+                  </div>
                 </div>
-                <LanguageSelector variant="segmented" />
-              </div>
 
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">Theme</span>
-                <ThemeToggle variant="segmented" />
+                <div className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Globe className="w-4 h-4 text-blue-600" />
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">Language</span>
+                  </div>
+                  <div className="overflow-x-auto -mx-1 px-1">
+                    <LanguageSelector variant="segmented" />
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">Theme</span>
+                  <ThemeToggle variant="segmented" />
+                </div>
               </div>
             </div>
 
-            {/* CTAs */}
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
+            {/* Sticky CTAs */}
+            <div className="shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 bg-white dark:bg-slate-950">
               <a
                 href="https://demo.scriptmaster.store/login"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-center block"
+                className="py-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-center"
               >
                 Explore Demo
               </a>
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleDemoClick();
-                }}
-                className="w-full py-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer text-center block"
+                onClick={() => { setMobileMenuOpen(false); handleDemoClick(); }}
+                className="py-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 Book a Demo
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleGetStartedClick();
-                }}
-                className="w-full py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 cursor-pointer text-center block"
+                onClick={() => { setMobileMenuOpen(false); handleGetStartedClick(); }}
+                className="col-span-2 py-3 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 cursor-pointer"
               >
                 Get Started
               </button>
             </div>
-          </div>
-        )}
-      </div>
+          </aside>
+        </div>,
+        document.body
+      )}
 
       {/* Built-in Fallback Demo Modal for pages without modal handlers */}
       <DemoModal

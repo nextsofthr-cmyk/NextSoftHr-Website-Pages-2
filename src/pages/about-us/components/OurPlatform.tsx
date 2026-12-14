@@ -69,7 +69,7 @@ export const OurPlatform: React.FC<OurPlatformProps> = ({ onOpenDemo }) => {
         <div className="bg-white dark:bg-[#071322] rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-blue-900/40 shadow-xl mb-12 transition-colors duration-300">
           {/* Ecosystem Visual Hub */}
           <div className="mb-10 text-center">
-            <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-[#0A2540] dark:bg-[#0B1E38] text-white shadow-md border border-white/15 dark:border-blue-800/40">
+            <div className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 px-5 py-2.5 rounded-2xl bg-[#0A2540] dark:bg-[#0B1E38] text-white shadow-md border border-white/15 dark:border-blue-800/40">
               <div className="w-3 h-3 rounded-full bg-[#84CC16] animate-pulse"></div>
               <span className="font-extrabold text-sm sm:text-base tracking-tight">
                 NextSofthr Central Intelligence Core

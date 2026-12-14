@@ -15,7 +15,6 @@ import { CareerResources } from './components/CareerResources';
 import { PricingPackages } from './components/PricingPackages';
 import { FaqSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
-import { FloatingLiveChat } from './components/FloatingLiveChat';
 
 // Modals
 import { AuthModal } from './components/AuthModal';
@@ -1142,14 +1141,6 @@ export function App() {
       {/* Left-Side Floating Scroll Up & Down Navigation Controller */}
       <ScrollNavigationControl />
 
-      {/* Floating Live Chat Widget */}
-      <FloatingLiveChat
-        onOpenPostJob={() => handleOpenPostJob('company')}
-        onOpenSearch={(params) => handleOpenSearchWithParams(params)}
-        onOpenServicesModal={handleOpenServiceModal}
-        onOpenAuth={(mode, role) => setAuthModalState({ isOpen: true, mode, role })}
-        onOpenAiAssistant={(tab) => setAiAssistantState({ isOpen: true, tab: tab || 'candidate' })}
-      />
 
       {/* Step-by-Step Resume Builder Wizard & PDF Generator */}
       <ResumeBuilderModal

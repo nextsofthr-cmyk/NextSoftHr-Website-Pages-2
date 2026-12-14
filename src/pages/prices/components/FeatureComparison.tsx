@@ -161,7 +161,7 @@ export const FeatureComparison: React.FC<FeatureComparisonProps> = ({
         {/* Table Container with Horizontal Scroll */}
         <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm bg-white dark:bg-[#070D1E]">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[1040px]">
+            <table className="w-full text-left border-collapse min-w-[1180px]">
               {/* Sticky Header in Exact 6-Plan Arrangement */}
               <thead>
                 <tr className="bg-slate-50/90 dark:bg-[#111C38] border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">

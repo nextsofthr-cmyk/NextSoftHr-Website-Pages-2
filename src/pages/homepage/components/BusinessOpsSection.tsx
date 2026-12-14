@@ -32,10 +32,10 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
 
         {/* Tab Selector */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
+          <div className="flex flex-col sm:flex-row w-full sm:w-auto p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
             <button
               onClick={() => setActiveTab('finance')}
-              className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+              className={`whitespace-nowrap px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'finance' 
                   ? 'bg-blue-600 text-white shadow-md' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -47,7 +47,7 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
 
             <button
               onClick={() => setActiveTab('crm')}
-              className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+              className={`whitespace-nowrap px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'crm' 
                   ? 'bg-blue-600 text-white shadow-md' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -59,7 +59,7 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
 
             <button
               onClick={() => setActiveTab('projects')}
-              className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+              className={`whitespace-nowrap px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'projects' 
                   ? 'bg-blue-600 text-white shadow-md' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'

@@ -31,7 +31,6 @@ import { DemoModal } from './components/Modals/DemoModal';
 import { GetStartedModal } from './components/Modals/GetStartedModal';
 import { ExpertModal } from './components/Modals/ExpertModal';
 import { PayslipModal } from './components/Modals/PayslipModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 
 export default function App() {
   const [demoOpen, setDemoOpen] = useState(false);
@@ -186,8 +185,6 @@ export default function App() {
         onClose={() => setPayslipOpen(false)}
       />
 
-      {/* Floating 'Live Chat' Action Button & Support Help Dialog */}
-      <LiveChatWidget />
       </div>
         </CurrencyProvider>
       </LanguageProvider>

@@ -40,7 +40,7 @@ export const ScrollControls: React.FC = () => {
     <div
       id="left-scroll-controls"
       aria-label="Page scroll navigation"
-      className="fixed left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-1.5 p-1.5 rounded-2xl bg-white/90 dark:bg-[#0B132B]/90 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-lg transition-colors print:hidden"
+      className="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-30 flex-col gap-1.5 p-1.5 rounded-2xl bg-white/90 dark:bg-[#0B132B]/90 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-lg transition-colors print:hidden"
     >
       <button
         type="button"

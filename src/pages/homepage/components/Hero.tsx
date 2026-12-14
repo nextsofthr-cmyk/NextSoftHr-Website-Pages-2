@@ -178,23 +178,23 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
               </div>
 
               {/* Sub-navigation inside dashboard */}
-              <div className="bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-2.5 flex items-center justify-between overflow-x-auto">
+              <div className="bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
                 <div className="flex items-center gap-2">
                   <button 
                     onClick={() => setActiveTab('overview')}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${activeTab === 'overview' ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${activeTab === 'overview' ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
                   >
                     {dict.hero.tabOverview}
                   </button>
                   <button 
                     onClick={() => setActiveTab('payroll')}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${activeTab === 'payroll' ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${activeTab === 'payroll' ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
                   >
                     {dict.hero.tabPayroll}
                   </button>
                   <button 
                     onClick={() => setActiveTab('attendance')}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${activeTab === 'attendance' ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${activeTab === 'attendance' ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
                   >
                     {dict.hero.tabAttendance}
                   </button>
@@ -204,7 +204,7 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                   <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden md:inline">
                     {dict.hero.payPeriod}
                   </span>
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800">
+                  <span className="whitespace-nowrap px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800">
                     ● {dict.hero.realtimeSync}
                   </span>
                 </div>
@@ -214,7 +214,7 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
               <div className="p-4 sm:p-6 bg-slate-100/60 dark:bg-slate-950/80 space-y-4">
                 
                 {/* Metric Summary Row */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   
                   {/* Card 1: Employee Count */}
                   <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
@@ -222,7 +222,7 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                       <span className="text-xs font-semibold">{dict.hero.totalEmployees}</span>
                       <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <span className="text-2xl font-extrabold text-slate-900 dark:text-white">2,840</span>
                       <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">+42 this mo</span>
                     </div>
@@ -235,7 +235,7 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                       <span className="text-xs font-semibold">{dict.hero.payrollRun}</span>
                       <CreditCard className="w-4 h-4 text-lime-600 dark:text-lime-400" />
                     </div>
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{formatMoney(842500)}</span>
                       <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-lime-100 dark:bg-lime-950/80 text-lime-800 dark:text-lime-400 border border-lime-200 dark:border-lime-800">
                         Audited ({currencyInfo.code})
@@ -250,7 +250,7 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                       <span className="text-xs font-semibold">{dict.hero.todayAttendance}</span>
                       <Clock className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <span className="text-2xl font-extrabold text-slate-900 dark:text-white">97.4%</span>
                       <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">On-Time</span>
                     </div>
@@ -263,7 +263,7 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                       <span className="text-xs font-semibold">{dict.hero.recruitmentPipeline}</span>
                       <TrendingUp className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                     </div>
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <span className="text-2xl font-extrabold text-slate-900 dark:text-white">34 Active</span>
                       <span className="text-xs font-bold text-purple-600 dark:text-purple-400">4 Offers Out</span>
                     </div>
@@ -282,7 +282,7 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                           <CreditCard className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                           <h4 className="font-bold text-slate-900 dark:text-white text-sm">Payroll Processing Engine</h4>
                         </div>
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                        <span className="whitespace-nowrap shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                           AUTO-TAX • {currencyInfo.code}
                         </span>
                       </div>
@@ -310,17 +310,17 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                       </div>
                     </div>
 
-                    <div className="pt-4 flex gap-2">
+                    <div className="pt-4 flex flex-wrap gap-2">
                       <button
                         onClick={handleProcessPayroll}
                         disabled={payrollStatus === 'processing'}
-                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 rounded-lg text-xs transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                        className="flex-1 whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 rounded-lg text-xs transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
                       >
                         {payrollStatus === 'disbursed' ? '✓ Processed' : payrollStatus === 'processing' ? 'Processing...' : dict.hero.run1ClickPayroll}
                       </button>
                       <button
                         onClick={onOpenPayslip}
-                        className="px-3 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-lg text-xs transition-colors cursor-pointer"
+                        className="flex-1 min-[420px]:flex-none whitespace-nowrap px-3 py-2 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-lg text-xs transition-colors cursor-pointer"
                       >
                         {dict.hero.samplePayslip}
                       </button>
@@ -385,12 +385,12 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
                       </div>
 
                       {/* Upcoming shift snippet */}
-                      <div className="mt-3 flex items-center justify-between text-xs p-2 bg-blue-50/60 dark:bg-blue-950/40 rounded-lg text-blue-950 dark:text-blue-200 border border-blue-100 dark:border-blue-900/50">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs p-2 bg-blue-50/60 dark:bg-blue-950/40 rounded-lg text-blue-950 dark:text-blue-200 border border-blue-100 dark:border-blue-900/50">
                         <div className="flex items-center gap-2">
                           <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                           <span>London Night Shift Roster (8 staff)</span>
                         </div>
-                        <span className="font-bold text-lime-700 dark:text-lime-400">100% Covered</span>
+                        <span className="whitespace-nowrap font-bold text-lime-700 dark:text-lime-400">100% Covered</span>
                       </div>
                     </div>
 
