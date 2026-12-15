@@ -79,8 +79,8 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
   if (filters.searchQuery) activeFiltersSummary.push(`Search: "${filters.searchQuery}"`);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden relative animate-fadeIn flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white dark:bg-[#071938] w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden relative animate-fadeIn flex flex-col max-h-[90vh]">
         
         {/* Modal Header */}
         <div className="bg-[#071938] text-white p-6 border-b border-blue-900 flex items-start justify-between shrink-0">

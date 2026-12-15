@@ -254,9 +254,9 @@ export const ScheduleExplorer: React.FC<ScheduleExplorerProps> = ({
               {/* Header Bar */}
               <div
                 onClick={() => toggleExpand(sec.id)}
-                className="p-4 sm:p-5 flex items-start sm:items-center justify-between gap-4 cursor-pointer select-none"
+                className="p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-4 cursor-pointer select-none"
               >
-                <div className="space-y-1.5 flex-1">
+                <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-wide">
                       {sec.title}
@@ -289,7 +289,7 @@ export const ScheduleExplorer: React.FC<ScheduleExplorerProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <div className="order-first sm:order-none self-end sm:self-auto flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
                   <button
                     onClick={() => toggleBookmark(sec.id)}
                     className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"

@@ -7,9 +7,11 @@ import {
   MapPin,
   ArrowRight,
   Coins,
+  Globe,
   Sparkles
 } from 'lucide-react';
 import { CurrencySelector } from '../pages/homepage/components/CurrencySelector';
+import { LanguageSelector } from '../pages/homepage/components/LanguageSelector';
 import { ThemeToggle } from '../pages/homepage/components/ThemeToggle';
 
 export interface GlobalFooterProps {
@@ -118,7 +120,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
               <img
                 src="/next-soft-logo.png"
                 alt="NextSoftHr — Powering People. Driving Businesses"
-                className="h-11 w-auto object-contain bg-white/95 rounded-lg p-1.5 shadow-sm transition-transform group-hover:scale-[1.02]"
+                className="h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
               />
             </Link>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -459,6 +461,16 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
                 <span>Currency:</span>
               </span>
               <CurrencySelector variant="footer" />
+            </div>
+
+            <div className="hidden sm:block h-4 w-px bg-slate-800" />
+
+            <div className="flex items-center gap-2">
+              <span className="text-slate-300 font-semibold flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-lime-400" />
+                <span>Language:</span>
+              </span>
+              <LanguageSelector variant="footer" />
             </div>
 
             <div className="hidden sm:block h-4 w-px bg-slate-800" />

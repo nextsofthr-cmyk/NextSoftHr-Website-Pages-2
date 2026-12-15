@@ -150,28 +150,28 @@ export const ImplementationTimeline: React.FC<ImplementationTimelineProps> = ({
         </div>
 
         {/* Desktop Horizontal Stepper */}
-        <div className="hidden lg:grid grid-cols-8 gap-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-md mb-8">
+        <div className="hidden lg:grid grid-cols-8 gap-2 bg-white dark:bg-[#0A1938] rounded-2xl border border-slate-200 dark:border-blue-900/60 p-4 shadow-md mb-8">
           {phases.map((p) => {
             const isActive = activePhase === p.num;
             return (
               <button
                 key={p.num}
                 onClick={() => setActivePhase(p.num)}
-                className={`p-3 rounded-xl text-left transition-all flex flex-col justify-between h-32 border ${
+                className={`p-3 rounded-xl text-left transition-all flex flex-col justify-between h-32 border cursor-pointer ${
                   isActive
-                    ? 'bg-blue-50/80 border-blue-600 shadow-sm'
-                    : 'bg-slate-50/60 border-slate-200 hover:bg-slate-100'
+                    ? 'bg-blue-50/80 dark:bg-blue-900/60 border-blue-600 dark:border-lime-400 shadow-sm'
+                    : 'bg-slate-50/60 dark:bg-[#06112C] border-slate-200 dark:border-blue-900/40 hover:bg-slate-100 dark:hover:bg-blue-950'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                    isActive ? 'bg-[#0F2D6B] text-lime-300' : 'bg-slate-200 text-slate-700'
+                    isActive ? 'bg-[#0F2D6B] dark:bg-lime-400 text-lime-300 dark:text-[#041028]' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}>
                     P0{p.num}
                   </span>
-                  <span className="text-[10px] text-slate-500 font-medium">{p.duration}</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{p.duration}</span>
                 </div>
-                <div className="text-xs font-bold text-slate-900 leading-tight">
+                <div className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
                   {p.title}
                 </div>
               </button>
@@ -184,15 +184,15 @@ export const ImplementationTimeline: React.FC<ImplementationTimelineProps> = ({
           const current = phases.find(p => p.num === activePhase) || phases[0];
           const Icon = current.icon;
           return (
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+            <div className="bg-white dark:bg-[#0A1938] rounded-2xl border border-slate-200 dark:border-blue-900/60 shadow-xl p-6 sm:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-blue-900/50 gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0F2D6B] flex items-center justify-center font-bold">
+                  <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950 text-[#0F2D6B] dark:text-lime-400 flex items-center justify-center font-bold shrink-0">
                     <Icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-lime-600 uppercase">Phase 0{current.num} · {current.duration}</div>
-                    <h3 className="text-2xl font-bold text-slate-900">{current.title}</h3>
+                    <div className="text-xs font-bold text-lime-600 dark:text-lime-400 uppercase">Phase 0{current.num} · {current.duration}</div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{current.title}</h3>
                   </div>
                 </div>
 
@@ -200,14 +200,14 @@ export const ImplementationTimeline: React.FC<ImplementationTimelineProps> = ({
                   <button
                     disabled={activePhase === 1}
                     onClick={() => setActivePhase(prev => prev - 1)}
-                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-xs font-semibold rounded-lg"
+                    className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 disabled:opacity-40 text-xs font-semibold rounded-lg cursor-pointer"
                   >
                     Previous Phase
                   </button>
                   <button
                     disabled={activePhase === 8}
                     onClick={() => setActivePhase(prev => prev + 1)}
-                    className="px-3 py-1.5 bg-[#0F2D6B] hover:bg-[#0A1E4A] disabled:opacity-40 text-white text-xs font-semibold rounded-lg"
+                    className="px-3 py-1.5 bg-[#0F2D6B] dark:bg-lime-400 hover:bg-[#0A1E4A] dark:hover:bg-lime-300 disabled:opacity-40 text-white dark:text-[#041028] text-xs font-semibold rounded-lg cursor-pointer"
                   >
                     Next Phase
                   </button>
@@ -217,19 +217,19 @@ export const ImplementationTimeline: React.FC<ImplementationTimelineProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <h4 className="font-bold text-blue-700 uppercase text-xs tracking-wider">
+                    <h4 className="font-bold text-blue-700 dark:text-blue-400 uppercase text-xs tracking-wider">
                       Phase Objectives & Activities
                     </h4>
-                    <p className="text-slate-600 leading-relaxed text-sm">{current.summary}</p>
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">{current.summary}</p>
                   </div>
 
                   {/* Left-hand side button: Data Migration Procedure */}
                   {current.num === 4 ? (
-                    <div className="pt-2 p-4 bg-blue-50/70 rounded-xl border border-blue-200/80 space-y-2">
-                      <div className="text-xs font-bold text-[#0F2D6B]">
+                    <div className="pt-2 p-4 bg-blue-50/70 dark:bg-blue-950/50 rounded-xl border border-blue-200/80 dark:border-blue-800/60 space-y-2">
+                      <div className="text-xs font-bold text-[#0F2D6B] dark:text-lime-400">
                         Phase 04 Dedicated Migration Protocol
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         Access our automated schema validation, legacy data extraction pipeline, and parallel reconciliation reports.
                       </p>
                       <div>

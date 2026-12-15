@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { PartnerBadge } from './PartnerBadge';
 import { 
   PartnerBadgeOptions, 
@@ -44,6 +45,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
   const [isDownloadingPng, setIsDownloadingPng] = useState<boolean>(false);
 
   const { strings } = useLanguage();
+  const { formatFromNGN } = useCurrency();
   const p = strings.portal;
 
   const portalPartnerBadge: PartnerBadgeOptions = {
@@ -374,7 +376,8 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                   Full audit transparency with downloadable monthly remittals and tax certificates.
                 </p>
 
-                <div className="space-y-2 text-xs">
+                <div className="overflow-x-auto">
+                <div className="space-y-2 text-xs min-w-[540px]">
                   <div className="grid grid-cols-5 p-3 rounded-lg bg-slate-200 dark:bg-blue-950 text-slate-700 dark:text-slate-400 font-bold">
                     <span>Month</span>
                     <span>Referred MRR</span>
@@ -383,21 +386,22 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                     <span>Status</span>
                   </div>
                   {[
-                    { month: 'March 2026', mrr: '₦6,840,000', tier: '40% (Platinum)', amt: '₦2,736,000', status: 'Disbursed (Direct Bank)' },
-                    { month: 'February 2026', mrr: '₦6,200,000', tier: '40% (Platinum)', amt: '₦2,480,000', status: 'Disbursed' },
-                    { month: 'January 2026', mrr: '₦5,400,000', tier: '40% (Platinum)', amt: '₦2,160,000', status: 'Disbursed' },
-                    { month: 'December 2025', mrr: '₦4,800,000', tier: '30% (Gold)', amt: '₦1,440,000', status: 'Disbursed' },
+                    { month: 'March 2026', mrrNGN: 6840000, tier: '40% (Platinum)', amtNGN: 2736000, status: 'Disbursed (Direct Bank)' },
+                    { month: 'February 2026', mrrNGN: 6200000, tier: '40% (Platinum)', amtNGN: 2480000, status: 'Disbursed' },
+                    { month: 'January 2026', mrrNGN: 5400000, tier: '40% (Platinum)', amtNGN: 2160000, status: 'Disbursed' },
+                    { month: 'December 2025', mrrNGN: 4800000, tier: '30% (Gold)', amtNGN: 1440000, status: 'Disbursed' },
                   ].map((row, i) => (
                     <div key={i} className="grid grid-cols-5 p-3 rounded-lg bg-white dark:bg-blue-950/60 border border-slate-200 dark:border-blue-900 text-slate-900 dark:text-white items-center">
                       <span className="font-semibold">{row.month}</span>
-                      <span className="text-slate-600 dark:text-slate-300 font-mono">{row.mrr}</span>
+                      <span className="text-slate-600 dark:text-slate-300 font-mono">{formatFromNGN(row.mrrNGN)}</span>
                       <span className="text-blue-700 dark:text-[#B8F010] font-bold">{row.tier}</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white">{row.amt}</span>
+                      <span className="font-mono font-bold text-slate-900 dark:text-white">{formatFromNGN(row.amtNGN)}</span>
                       <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5" /> {row.status}
+                        <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> {row.status}
                       </span>
                     </div>
                   ))}
+                </div>
                 </div>
               </div>
             )}

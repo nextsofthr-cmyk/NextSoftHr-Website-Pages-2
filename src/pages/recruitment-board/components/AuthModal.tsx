@@ -24,13 +24,13 @@ interface AuthModalProps {
 }
 
 const COMPANY_SIZE_OPTIONS = [
-  '1 – 25 Employees',
-  '26 – 50 Employees',
-  '51 – 150 Employees',
-  '151 – 500 Employees',
-  '501 – 1,000 Employees',
-  '1,001 – 5,000 Employees',
-  '5,001 – 10,000Employees',
+  '1 â€“ 25 Employees',
+  '26 â€“ 50 Employees',
+  '51 â€“ 150 Employees',
+  '151 â€“ 500 Employees',
+  '501 â€“ 1,000 Employees',
+  '1,001 â€“ 5,000 Employees',
+  '5,001 â€“ 10,000Employees',
   '10,001+ Employees',
 ] as const;
 
@@ -338,7 +338,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="button"
                   onClick={() => handleSocialAuth('linkedin')}
                   disabled={!!socialLoading || isLoading}
-                  className="w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-[#0A66C2] dark:text-blue-400 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[#0A66C2] dark:text-blue-400 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs transition-all cursor-pointer disabled:opacity-50"
                   title="Sign in with LinkedIn"
                 >
                   {socialLoading === 'linkedin' ? (
@@ -356,7 +356,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="button"
                   onClick={() => handleSocialAuth('gmail')}
                   disabled={!!socialLoading || isLoading}
-                  className="w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs transition-all cursor-pointer disabled:opacity-50"
                   title="Sign in with Google / Gmail"
                 >
                   {socialLoading === 'gmail' ? (
@@ -377,7 +377,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="button"
                   onClick={() => handleSocialAuth('facebook')}
                   disabled={!!socialLoading || isLoading}
-                  className="w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-[#1877F2] dark:text-blue-400 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[#1877F2] dark:text-blue-400 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs transition-all cursor-pointer disabled:opacity-50"
                   title="Sign in with Facebook"
                 >
                   {socialLoading === 'facebook' ? (

@@ -77,7 +77,7 @@ export const LanguageSelector = ({
           onClick={() => setIsOpen(!isOpen)}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-850 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold transition-all shadow-xs"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold transition-all shadow-xs cursor-pointer"
         >
           <Globe className="w-3.5 h-3.5 text-lime-400" />
           <span className="text-base leading-none">{currentLanguageInfo.flag}</span>

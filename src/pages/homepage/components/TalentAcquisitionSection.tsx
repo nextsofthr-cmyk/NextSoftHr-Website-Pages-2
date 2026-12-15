@@ -276,7 +276,7 @@ export const TalentAcquisitionSection = ({ onOpenDemo }: TalentProps) => {
                 </div>
 
                 {/* Simulated mini Kanban stages */}
-                <div className="grid grid-cols-3 gap-3 text-xs mb-5">
+                <div className="grid grid-cols-1 min-[480px]:grid-cols-3 gap-3 text-xs mb-5">
                   
                   {/* Column 1: Sourced */}
                   <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80">

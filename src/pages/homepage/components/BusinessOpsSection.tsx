@@ -114,19 +114,19 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
               </div>
 
               {/* Ledger Preview */}
-              <div className="bg-white dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 text-xs font-mono">
-                <div className="flex justify-between font-bold text-slate-700 dark:text-slate-300 pb-2 border-b border-slate-200 dark:border-slate-700">
+              <div className="bg-white dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 text-xs font-mono overflow-x-auto">
+                <div className="flex justify-between gap-4 min-w-[460px] font-bold text-slate-700 dark:text-slate-300 pb-2 border-b border-slate-200 dark:border-slate-700">
                   <span>General Ledger Code</span>
                   <span>Debit / Credit</span>
                   <span>Status</span>
                 </div>
                 <div className="divide-y divide-slate-100 dark:divide-slate-700/60 text-slate-600 dark:text-slate-400">
-                  <div className="py-2.5 flex justify-between">
+                  <div className="py-2.5 flex justify-between gap-4 min-w-[460px]">
                     <span>GL-5100: Salaries & Wages</span>
                     <span className="text-slate-900 dark:text-white font-bold">{formatMoney(627220, { showDecimals: true })} DR</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-sans font-bold">Auto-Posted</span>
                   </div>
-                  <div className="py-2.5 flex justify-between">
+                  <div className="py-2.5 flex justify-between gap-4 min-w-[460px]">
                     <span>GL-2100: Payroll Taxes Withheld</span>
                     <span className="text-slate-900 dark:text-white font-bold">{formatMoney(182410, { showDecimals: true })} CR</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-sans font-bold">Auto-Posted</span>

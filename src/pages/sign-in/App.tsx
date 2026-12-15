@@ -16,37 +16,26 @@ import { translations, LanguageKey } from './data/translations';
 import { useDeviceIdentifier } from './hooks/useDeviceIdentifier';
 import { ToastProvider } from './components/ToastNotification';
 import { TwoStepVerification } from '../../components/TwoStepVerification';
+import { useTheme } from '../homepage/context/ThemeContext';
+import { useLanguage as useGlobalLanguage } from '../homepage/context/LanguageContext';
 
 function SignInContent() {
-  const [currentLang, setCurrentLang] = useState<LanguageKey>('en');
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
+  const currentLang = (globalLang in translations ? globalLang : 'en') as LanguageKey;
+  const setCurrentLang = (lang: LanguageKey) => {
+    if (lang === 'en' || lang === 'fr' || lang === 'pt' || lang === 'es') {
+      setGlobalLang(lang);
+    }
+  };
   const [pendingAuthEmail, setPendingAuthEmail] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
 
   // Hook identifying browser and device (e.g. 'Chrome on macOS') for security transparency
   const deviceInfo = useDeviceIdentifier();
 
-  // Theme State with system / persistence check
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('nextsofthr-theme');
-      if (savedTheme) return savedTheme === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      localStorage.setItem('nextsofthr-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('nextsofthr-theme', 'light');
-    }
-  }, [isDark]);
-
-  const toggleTheme = () => setIsDark((prev) => !prev);
+  // Shared Global Theme State
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   // Modal dialog states
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);

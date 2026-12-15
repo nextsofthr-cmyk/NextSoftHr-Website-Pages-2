@@ -36,9 +36,9 @@ const PageLoadingFallback: React.FC = () => (
       <div className="w-20 h-20 rounded-full border-4 border-blue-600/20 border-t-blue-600 border-r-lime-400 animate-spin"></div>
       {/* Branded NextSoftHr Favicon */}
       <img
-        src="/favicon.jpeg"
+        src="/nextsoft-new-icon.png"
         alt="NextSoftHr Logo"
-        className="absolute w-10 h-10 rounded-xl object-contain shadow-md"
+        className="absolute w-10 h-10 object-contain"
       />
     </div>
     <div className="text-center space-y-1 font-sans">

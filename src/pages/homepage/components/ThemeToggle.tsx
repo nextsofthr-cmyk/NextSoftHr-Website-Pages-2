@@ -65,22 +65,15 @@ export const ThemeToggle = ({
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Dark mode enabled: Deep Navy / Charcoal (click for light mode)' : 'Light mode enabled (click for dark mode)'}
-      className={`relative inline-flex items-center justify-center p-2 rounded-xl transition-all duration-300 border cursor-pointer ${
-        isDark
-          ? 'bg-slate-900 border-slate-700 text-amber-300 hover:bg-slate-800 hover:border-amber-400/50 shadow-inner'
-          : 'bg-white border-slate-200 text-slate-700 hover:text-blue-600 hover:bg-slate-50 hover:border-blue-300 shadow-2xs'
-      } ${className}`}
+      className={`relative inline-flex items-center justify-center p-2 rounded-xl transition-all duration-300 border cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-300 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-blue-300 dark:hover:border-amber-400/50 shadow-2xs dark:shadow-inner ${className}`}
     >
       <div className="relative w-5 h-5 flex items-center justify-center">
-        {isDark ? (
-          <Sun className="w-4 h-4 text-amber-400 rotate-0 scale-100 transition-all duration-300" />
-        ) : (
-          <Moon className="w-4 h-4 text-slate-700 hover:text-blue-600 rotate-0 scale-100 transition-all duration-300" />
-        )}
+        <Sun className="w-4 h-4 text-amber-400 hidden dark:block transition-all duration-300" />
+        <Moon className="w-4 h-4 text-slate-700 hover:text-blue-600 block dark:hidden transition-all duration-300" />
       </div>
 
       {showLabel && (
-        <span className={`ml-2 text-xs font-semibold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
+        <span className="ml-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
           {isDark ? 'Dark Theme' : 'Light Theme'}
         </span>
       )}

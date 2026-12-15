@@ -45,7 +45,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
   const [candidateSkills, setCandidateSkills] = useState('Employee Relations, CIPM certification, Nigerian Labour Act, Talent Acquisition, Performance Management');
   const [candidateExp, setCandidateExp] = useState('6+ years');
   const [candidateLocation, setCandidateLocation] = useState('Lagos, Nigeria (Hybrid / Remote)');
-  const [candidateSalary, setCandidateSalary] = useState('₦1,500,000 / month');
+  const [candidateSalary, setCandidateSalary] = useState('â‚¦1,500,000 / month');
   const [candidateArrangement, setCandidateArrangement] = useState('Hybrid');
   const [isMatchingJobs, setIsMatchingJobs] = useState(false);
   const [jobMatchResult, setJobMatchResult] = useState<any>(null);
@@ -56,7 +56,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
   const [recruiterSkills, setRecruiterSkills] = useState('Node.js, TypeScript, PostgreSQL, Distributed Systems, High Concurrency');
   const [recruiterExp, setRecruiterExp] = useState('Lead / Director');
   const [recruiterLocation, setRecruiterLocation] = useState('Lagos / Hybrid or Remote');
-  const [recruiterBudget, setRecruiterBudget] = useState('₦2,500,000 - ₦3,500,000 / month');
+  const [recruiterBudget, setRecruiterBudget] = useState('â‚¦2,500,000 - â‚¦3,500,000 / month');
   const [isFindingCandidates, setIsFindingCandidates] = useState(false);
   const [candidateSearchResult, setCandidateSearchResult] = useState<any>(null);
 
@@ -65,7 +65,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
   const [draftDept, setDraftDept] = useState('Commercial Growth');
   const [draftIndustry, setDraftIndustry] = useState('Financial Technology');
   const [draftExp, setDraftExp] = useState('Senior Level');
-  const [draftSalary, setDraftSalary] = useState('₦1,800,000 - ₦2,500,000');
+  const [draftSalary, setDraftSalary] = useState('â‚¦1,800,000 - â‚¦2,500,000');
   const [draftArrangement, setDraftArrangement] = useState('Hybrid');
   const [draftFocus, setDraftFocus] = useState('Customer Acquisition Cost (CAC) reduction, multi-channel performance marketing in Africa, and team mentorship');
   const [isDraftingJob, setIsDraftingJob] = useState(false);
@@ -439,7 +439,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                         type="text"
                         value={candidateSalary}
                         onChange={(e) => setCandidateSalary(e.target.value)}
-                        placeholder="e.g. ₦1,500,000"
+                        placeholder="e.g. â‚¦1,500,000"
                         className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                       />
                     </div>
@@ -460,7 +460,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                   {jobMatchResult ? (
                     <div className="space-y-4">
                       {/* Top Metric Bar */}
-                      <div className="p-4 rounded-xl bg-gradient-to-r from-blue-50 via-teal-50 to-white dark:from-blue-950/60 dark:via-teal-950/40 dark:to-slate-850 border border-blue-200/80 dark:border-blue-900/60 flex items-center justify-between">
+                      <div className="p-4 rounded-xl bg-gradient-to-r from-blue-50 via-teal-50 to-white dark:from-blue-950/60 dark:via-teal-950/40 dark:to-slate-900 border border-blue-200/80 dark:border-blue-900/60 flex items-center justify-between">
                         <div>
                           <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block uppercase tracking-wider">Overall Profile Match</span>
                           <span className="text-3xl font-black text-[#142B4A] dark:text-white tabular-nums">
@@ -503,7 +503,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                                     </span>
                                   </div>
                                   <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                                    {matchedJob.companyName} · {matchedJob.location} · {matchedJob.salaryRange}
+                                    {matchedJob.companyName} Â· {matchedJob.location} Â· {matchedJob.salaryRange}
                                   </div>
                                   <p className="text-[11px] text-slate-600 dark:text-slate-300 italic">
                                     Why: {detail.whyItMatches}
@@ -632,7 +632,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                         type="text"
                         value={recruiterBudget}
                         onChange={(e) => setRecruiterBudget(e.target.value)}
-                        placeholder="e.g. ₦2,500,000 / mo"
+                        placeholder="e.g. â‚¦2,500,000 / mo"
                         className="w-full px-2.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-lg text-xs"
                       />
                     </div>
@@ -717,8 +717,8 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                           {candidateSearchResult.competencyInterviewQuestions?.map((q: any, i: number) => (
                             <div key={i} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 text-[11px] space-y-1">
                               <p className="font-semibold text-slate-900 dark:text-white">Q: "{q.question}"</p>
-                              <p className="text-lime-700 dark:text-lime-400">✓ <strong>Look for:</strong> {q.whatToLookFor}</p>
-                              <p className="text-red-600 dark:text-red-400">✗ <strong>Red flag:</strong> {q.redFlags}</p>
+                              <p className="text-lime-700 dark:text-lime-400">âœ“ <strong>Look for:</strong> {q.whatToLookFor}</p>
+                              <p className="text-red-600 dark:text-red-400">âœ— <strong>Red flag:</strong> {q.redFlags}</p>
                             </div>
                           ))}
                         </div>
@@ -846,7 +846,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                       type="text"
                       value={draftSalary}
                       onChange={(e) => setDraftSalary(e.target.value)}
-                      placeholder="e.g. ₦1,800,000 - ₦2,500,000"
+                      placeholder="e.g. â‚¦1,800,000 - â‚¦2,500,000"
                       className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-lg text-xs"
                     />
                   </div>
@@ -879,7 +879,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                       <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                         <div>
                           <h3 className="font-extrabold text-[#142B4A] dark:text-white text-base">{generatedJobPost.title}</h3>
-                          <p className="text-slate-500 dark:text-slate-400 text-xs">{draftDept} · {draftArrangement} · {draftSalary}</p>
+                          <p className="text-slate-500 dark:text-slate-400 text-xs">{draftDept} Â· {draftArrangement} Â· {draftSalary}</p>
                         </div>
                         <button
                           onClick={handlePublishGeneratedJob}

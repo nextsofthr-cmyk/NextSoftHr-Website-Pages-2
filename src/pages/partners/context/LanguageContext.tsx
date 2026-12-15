@@ -5,6 +5,7 @@ import {
   SUPPORTED_LANGUAGES,
   translations,
 } from '../translations/translations';
+import { useLanguage as useGlobalLanguage } from '../../homepage/context/LanguageContext';
 
 interface LanguageContextType {
   language: Language;
@@ -19,36 +20,39 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
   const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const savedLang = localStorage.getItem('nextsofthr_language') as Language;
-      if (savedLang && (savedLang === 'en' || savedLang === 'fr' || savedLang === 'ar')) {
-        return savedLang;
-      }
-      // Check browser language
-      const navLang = navigator.language.toLowerCase();
-      if (navLang.startsWith('fr')) return 'fr';
-      if (navLang.startsWith('ar')) return 'ar';
-    }
+    if (globalLang === 'fr' || globalLang === 'en') return globalLang;
     return 'en';
   });
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.setAttribute('lang', language);
-    root.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+    if (globalLang === 'fr' || globalLang === 'en') {
+      setLanguageState(globalLang);
+    } else {
+      setLanguageState('en');
+    }
+  }, [globalLang]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
     if (language === 'ar') {
       root.classList.add('rtl-mode');
     } else {
       root.classList.remove('rtl-mode');
     }
-
-    localStorage.setItem('nextsofthr_language', language);
+    return () => {
+      root.setAttribute('dir', 'ltr');
+      root.classList.remove('rtl-mode');
+    };
   }, [language]);
 
   const setLanguage = (newLang: Language) => {
     setLanguageState(newLang);
+    if (newLang === 'en' || newLang === 'fr') {
+      setGlobalLang(newLang);
+    }
   };
 
   const currentLanguage =

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useCurrency as useGlobalCurrency, MajorCurrency } from '../../homepage/context/CurrencyContext';
 import { CurrencyCode } from '../types';
 
 export interface CurrencyInfo {
@@ -200,9 +201,14 @@ interface CurrencyContextType {
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { currency: globalCurrency, setCurrency: setGlobalCurrency } = useGlobalCurrency();
+
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
+    if (CURRENCY_REGISTRY[globalCurrency as CurrencyCode]) {
+      return globalCurrency as CurrencyCode;
+    }
     try {
-      const stored = localStorage.getItem('nextsofthr_currency') as CurrencyCode | null;
+      const stored = (localStorage.getItem('nextsoft_currency_preference') || localStorage.getItem('nextsofthr_currency')) as CurrencyCode | null;
       if (stored && CURRENCY_REGISTRY[stored]) {
         return stored;
       }
@@ -211,6 +217,22 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       return 'NGN';
     }
   });
+
+  // Sync whenever global header/footer currency switcher changes
+  useEffect(() => {
+    if (CURRENCY_REGISTRY[globalCurrency as CurrencyCode] && globalCurrency !== currency) {
+      setCurrencyState(globalCurrency as CurrencyCode);
+    }
+  }, [globalCurrency]);
+
+  useEffect(() => {
+    const onGlobalChange = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail as CurrencyCode;
+      if (code && CURRENCY_REGISTRY[code]) setCurrencyState(code);
+    };
+    window.addEventListener('nextsoft-currency-change', onGlobalChange);
+    return () => window.removeEventListener('nextsoft-currency-change', onGlobalChange);
+  }, []);
 
   useEffect(() => {
     try {
@@ -225,6 +247,9 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setCurrency = (code: CurrencyCode) => {
     if (CURRENCY_REGISTRY[code]) {
       setCurrencyState(code);
+      if (code === 'USD' || code === 'NGN' || code === 'KES' || code === 'EUR' || code === 'GBP') {
+        setGlobalCurrency(code as MajorCurrency);
+      }
     }
   };
 

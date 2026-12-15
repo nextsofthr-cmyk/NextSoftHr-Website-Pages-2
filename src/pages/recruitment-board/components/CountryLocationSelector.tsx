@@ -114,7 +114,7 @@ export const CountryLocationSelector: React.FC<CountryLocationSelectorProps> = (
     if (value.toLowerCase() === 'remote') {
       return {
         label: 'Remote (Worldwide)',
-        flag: '🌍',
+        flag: 'ðŸŒ',
         isCustom: false
       };
     }
@@ -122,7 +122,7 @@ export const CountryLocationSelector: React.FC<CountryLocationSelectorProps> = (
     if (value.toLowerCase() === 'pan-africa') {
       return {
         label: 'Pan-Africa (All Countries)',
-        flag: '🌍',
+        flag: 'ðŸŒ',
         isCustom: false
       };
     }
@@ -137,7 +137,7 @@ export const CountryLocationSelector: React.FC<CountryLocationSelectorProps> = (
 
     return {
       label: value,
-      flag: '📍',
+      flag: 'ðŸ“',
       isCustom: true
     };
   }, [value, currentCountry, placeholder]);
@@ -186,10 +186,10 @@ export const CountryLocationSelector: React.FC<CountryLocationSelectorProps> = (
 
       {/* Floating Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 z-50 w-full min-w-[320px] max-w-[440px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute top-full left-0 mt-2 z-50 w-full sm:min-w-[320px] max-w-[calc(100vw-2rem)] sm:max-w-[440px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           
           {/* Header & Search */}
-          <div className="p-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850">
+          <div className="p-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
             <div className="relative flex items-center">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
               <input
@@ -244,7 +244,7 @@ export const CountryLocationSelector: React.FC<CountryLocationSelectorProps> = (
                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700'
                 }`}
               >
-                Africa 🌍
+                Africa ðŸŒ
               </button>
             </div>
           </div>
@@ -376,7 +376,7 @@ export const CountryLocationSelector: React.FC<CountryLocationSelectorProps> = (
           </div>
 
           {/* Footer Status */}
-          <div className="px-3.5 py-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="px-3.5 py-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span>Showing all 195+ global countries</span>
             {value && (
               <button

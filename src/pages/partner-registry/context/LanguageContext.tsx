@@ -1,10 +1,11 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, ReactNode } from 'react';
 import { 
   SupportedLanguage, 
   LanguageInfo, 
   SUPPORTED_LANGUAGES, 
   TRANSLATIONS 
 } from '../data/translations';
+import { useLanguage as useGlobalLanguage } from '../../homepage/context/LanguageContext';
 
 interface LanguageContextType {
   language: SupportedLanguage;
@@ -17,34 +18,12 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<SupportedLanguage>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('nextsofthr_language');
-      if (saved && (saved === 'en' || saved === 'fr' || saved === 'pt' || saved === 'es')) {
-        return saved as SupportedLanguage;
-      }
-      // Check browser language
-      const browserLang = navigator.language?.slice(0, 2).toLowerCase();
-      if (browserLang === 'fr') return 'fr';
-      if (browserLang === 'pt') return 'pt';
-      if (browserLang === 'es') return 'es';
-    }
-    return 'en';
-  });
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
+  const language: SupportedLanguage = globalLang;
 
   const setLanguage = (lang: SupportedLanguage) => {
-    setLanguageState(lang);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('nextsofthr_language', lang);
-      document.documentElement.lang = lang;
-    }
+    setGlobalLang(lang);
   };
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      document.documentElement.lang = language;
-    }
-  }, [language]);
 
   const currentLanguage = SUPPORTED_LANGUAGES.find(l => l.code === language) || SUPPORTED_LANGUAGES[0];
 

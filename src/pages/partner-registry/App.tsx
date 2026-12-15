@@ -28,6 +28,7 @@ import { Sparkles } from 'lucide-react';
 import { MOCK_PARTNERS } from './data/partners';
 import { Partner, FilterState, PartnerApplication, PartnerEnquiry } from './types';
 import { LanguageProvider } from './context/LanguageContext';
+import { useTheme } from '../homepage/context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 
 function PartnerRegistryContent() {
@@ -51,30 +52,9 @@ function PartnerRegistryContent() {
   const [isPortalModalOpen, setIsPortalModalOpen] = useState(false);
   const [isAiMatchModalOpen, setIsAiMatchModalOpen] = useState(false);
 
-  // Theme state: dark mode with localStorage support and system preference fallback
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('nextsofthr_theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDarkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('nextsofthr_theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('nextsofthr_theme', 'light');
-    }
-  }, [isDarkMode]);
-
-  const toggleTheme = () => {
-    setIsDarkMode(prev => !prev);
-  };
+  // Shared Global Theme State
+  const { theme, toggleTheme } = useTheme();
+  const isDarkMode = theme === 'dark';
 
   // Application and Enquiry logs
   const [applications, setApplications] = useState<PartnerApplication[]>([

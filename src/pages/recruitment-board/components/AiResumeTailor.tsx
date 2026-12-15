@@ -99,7 +99,7 @@ export const AiResumeTailor: React.FC<AiResumeTailorProps> = ({
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedId(id);
-      if (onToast) onToast('📋 Tailored resume bullet copied to clipboard!');
+      if (onToast) onToast('ðŸ“‹ Tailored resume bullet copied to clipboard!');
       setTimeout(() => setCopiedId(null), 2000);
     }
   };
@@ -108,7 +108,7 @@ export const AiResumeTailor: React.FC<AiResumeTailorProps> = ({
     if (onApplyBulletToCoverNote) {
       onApplyBulletToCoverNote(text);
       setAppliedId(id);
-      if (onToast) onToast('✨ Added tailored bullet to application note!');
+      if (onToast) onToast('âœ¨ Added tailored bullet to application note!');
       setTimeout(() => setAppliedId(null), 2000);
     }
   };
@@ -121,7 +121,7 @@ export const AiResumeTailor: React.FC<AiResumeTailorProps> = ({
       const topJobSkill = job.skills?.[0] || 'Modern Technologies';
       const secondarySkill = job.skills?.[1] || 'Performance Optimization';
       
-      const refined = `Engineered and executed ${customBulletInput.replace(/^[•\-\*]\s*/, '').trim()}, integrating ${topJobSkill} and ${secondarySkill} to enhance operational efficiency and accelerate deliverables for ${job.companyName}.`;
+      const refined = `Engineered and executed ${customBulletInput.replace(/^[â€¢\-\*]\s*/, '').trim()}, integrating ${topJobSkill} and ${secondarySkill} to enhance operational efficiency and accelerate deliverables for ${job.companyName}.`;
 
       setCustomTailoredResult({
         original: customBulletInput.trim(),
@@ -129,12 +129,12 @@ export const AiResumeTailor: React.FC<AiResumeTailorProps> = ({
         keywords: [topJobSkill, secondarySkill, 'Measurable Impact']
       });
       setIsGeneratingCustom(false);
-      if (onToast) onToast('✨ Custom bullet successfully tailored for this role!');
+      if (onToast) onToast('âœ¨ Custom bullet successfully tailored for this role!');
     }, 600);
   };
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-indigo-50/70 via-blue-50/50 to-white dark:from-slate-900 dark:via-slate-850 dark:to-slate-900 border border-blue-200 dark:border-blue-900/60 p-4 sm:p-5 space-y-4 shadow-xs">
+    <div className="rounded-2xl bg-gradient-to-br from-indigo-50/70 via-blue-50/50 to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 border border-blue-200 dark:border-blue-900/60 p-4 sm:p-5 space-y-4 shadow-xs">
       
       {/* Header & Alignment Score */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-blue-100 dark:border-slate-800">
@@ -180,7 +180,7 @@ export const AiResumeTailor: React.FC<AiResumeTailorProps> = ({
             <span>Target Role Keywords Identified ({jobKeywords.length}):</span>
           </span>
           <span className="text-slate-400 text-[10px]">
-            {matchedKeywords.length} aligned · {missingKeywords.length} suggested to emphasize
+            {matchedKeywords.length} aligned Â· {missingKeywords.length} suggested to emphasize
           </span>
         </div>
 
@@ -242,7 +242,7 @@ export const AiResumeTailor: React.FC<AiResumeTailorProps> = ({
               </div>
 
               {/* Keywords & Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-750">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-700">
                 <div className="flex flex-wrap items-center gap-1">
                   <span className="text-[10px] text-slate-400 font-medium">Keywords inserted:</span>
                   {bullet.keywordsAdded.map((kw, i) => (

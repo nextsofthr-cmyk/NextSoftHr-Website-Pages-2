@@ -148,7 +148,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
         }
 
         if (onToast) {
-          onToast(`⚡ Mock NLP Engine extracted ${parsed.extractedSkills.length} skills & experience from "${file.name}"!`);
+          onToast(`âš¡ Mock NLP Engine extracted ${parsed.extractedSkills.length} skills & experience from "${file.name}"!`);
         }
       } catch {
         if (onToast) onToast('Failed to parse resume document.');
@@ -168,7 +168,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
     setExtractedSkills(parsedProfile.extractedSkills);
     setCoverNote(generateTailoredCoverNote(parsedProfile, job.title, job.companyName));
     if (onToast) {
-      onToast(`⚡ Pre-filled form with parsed resume for ${parsedProfile.fullName}!`);
+      onToast(`âš¡ Pre-filled form with parsed resume for ${parsedProfile.fullName}!`);
     }
   };
 
@@ -202,9 +202,9 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const shareUrl = `${origin}${pathname}?job=${job.id}`;
 
-  const twitterShareText = `Hiring: ${job.title} at ${job.companyName} (${job.location} · ${job.workArrangement})! Remuneration: ${job.salaryRange || 'Competitive'}. Check specifications & apply on @NextSoftHR:`;
+  const twitterShareText = `Hiring: ${job.title} at ${job.companyName} (${job.location} Â· ${job.workArrangement})! Remuneration: ${job.salaryRange || 'Competitive'}. Check specifications & apply on @NextSoftHR:`;
 
-  const whatsappShareText = `💼 *Job Opening: ${job.title}*\n🏢 *Company:* ${job.companyName}\n📍 *Location:* ${job.location} (${job.workArrangement})\n💰 *Compensation:* ${job.salaryRange || 'Competitive'}\n\n👉 *View details & apply on NextSoftHR:*\n${shareUrl}`;
+  const whatsappShareText = `ðŸ’¼ *Job Opening: ${job.title}*\nðŸ¢ *Company:* ${job.companyName}\nðŸ“ *Location:* ${job.location} (${job.workArrangement})\nðŸ’° *Compensation:* ${job.salaryRange || 'Competitive'}\n\nðŸ‘‰ *View details & apply on NextSoftHR:*\n${shareUrl}`;
 
   const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
   const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(twitterShareText)}&url=${encodeURIComponent(shareUrl)}&hashtags=${encodeURIComponent(`jobs,hiring,NextSoftHR,${job.category?.replace(/[^a-zA-Z0-9]/g, '') || 'careers'}`)}`;
@@ -218,7 +218,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
-      if (onToast) onToast(`📋 Job URL copied to clipboard: ${job.title}`);
+      if (onToast) onToast(`ðŸ“‹ Job URL copied to clipboard: ${job.title}`);
       setTimeout(() => setCopiedLink(false), 2000);
     }
   };
@@ -297,7 +297,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                       onClick={() => setShareMenuOpen(false)}
                       className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs cursor-pointer"
                     >
-                      ×
+                      Ã—
                     </button>
                   </div>
 
@@ -499,13 +499,13 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 <MapPin className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                 {job.location}
               </span>
-              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span className="text-slate-300 dark:text-slate-700">Â·</span>
               <span className="font-semibold text-slate-800 dark:text-slate-200">{job.workArrangement}</span>
-              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span className="text-slate-300 dark:text-slate-700">Â·</span>
               <span>{job.employmentType}</span>
-              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span className="text-slate-300 dark:text-slate-700">Â·</span>
               <span>Experience: {job.experienceLevel}</span>
-              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span className="text-slate-300 dark:text-slate-700">Â·</span>
               <span>Posted {job.datePosted}</span>
             </div>
 
@@ -533,7 +533,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 ) : job.posterType === 'headhunter' || job.recruiterSource === 'Executive Headhunter' ? (
                   <>
                     <Target className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                    <span>Executive Headhunter · Retained Search</span>
+                    <span>Executive Headhunter Â· Retained Search</span>
                   </>
                 ) : (
                   <>
@@ -603,7 +603,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 </span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">
                   {currentCurrency !== job.currency ? (
-                    <span>Original: {job.salaryRange} ({job.currency}) · Converted to {currencyConfig.name} ({currencyConfig.code})</span>
+                    <span>Original: {job.salaryRange} ({job.currency}) Â· Converted to {currencyConfig.name} ({currencyConfig.code})</span>
                   ) : (
                     <span>{job.currency === 'NGN' ? 'Nigerian Naira (Monthly Gross)' : `${currencyConfig.name} (${currencyConfig.code})`}</span>
                   )}
@@ -766,7 +766,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                     <span>Total Rewards & Perks In Scope</span>
                   </span>
                   <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Beyond the base pay of <strong className="text-slate-800 dark:text-white">{job.salaryRange}</strong>, this role includes {job.benefits.length} verified employer benefits (e.g. {job.benefits.slice(0, 2).join(', ')}), enhancing the candidate’s overall financial and healthcare package.
+                    Beyond the base pay of <strong className="text-slate-800 dark:text-white">{job.salaryRange}</strong>, this role includes {job.benefits.length} verified employer benefits (e.g. {job.benefits.slice(0, 2).join(', ')}), enhancing the candidateâ€™s overall financial and healthcare package.
                   </p>
                 </div>
               </div>
@@ -776,9 +776,9 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveModalTab('overview')}
-                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                 >
-                  ← Back to Role Specifications
+                  â† Back to Role Specifications
                 </button>
 
                 {!isApplying && !isSubmitted && (
@@ -805,7 +805,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                     <div>
                       <span className="font-bold">You flagged this job posting for administrative review</span>
                       <span className="block text-[11px] text-red-600/90 dark:text-red-400">
-                        Case {currentReport?.caseId} · Awaiting trust & safety audit
+                        Case {currentReport?.caseId} Â· Awaiting trust & safety audit
                       </span>
                     </div>
                   </div>
@@ -822,7 +822,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 return (
                   <div 
                     onClick={() => setActiveModalTab('scheduler')}
-                    className="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-slate-800/80 border border-blue-200 dark:border-blue-900/50 flex items-center justify-between gap-3 cursor-pointer hover:bg-blue-100/60 dark:hover:bg-slate-750 transition-all group"
+                    className="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-slate-800/80 border border-blue-200 dark:border-blue-900/50 flex items-center justify-between gap-3 cursor-pointer hover:bg-blue-100/60 dark:hover:bg-slate-700 transition-all group"
                   >
                     <div className="flex items-center gap-3">
                       <div className="p-2 rounded-xl bg-blue-600 text-white shadow-xs">
@@ -869,7 +869,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
               />
 
               {/* Direct Social Media Sharing Card (LinkedIn, Twitter, WhatsApp with pre-populated content) */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50/70 via-slate-50 to-lime-50/60 dark:from-slate-800/70 dark:via-slate-850 dark:to-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50/70 via-slate-50 to-lime-50/60 dark:from-slate-800/70 dark:via-slate-900 dark:to-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                 <div className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0 mt-0.5">
                     <Share2 className="w-4 h-4" />
@@ -945,7 +945,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsShareModalOpen(true)}
-                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
                     title="Customize & Preview Pre-populated Post"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
@@ -992,7 +992,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
 
                   {/* 1-Click Auto-Fill from Candidate Dashboard Parsed Profile */}
                   {parsedProfile && (
-                    <div className="p-3 bg-gradient-to-r from-lime-50 to-emerald-50 dark:from-slate-850 dark:to-lime-950/30 rounded-xl border border-lime-200 dark:border-lime-800 flex items-center justify-between gap-2">
+                    <div className="p-3 bg-gradient-to-r from-lime-50 to-emerald-50 dark:from-slate-900 dark:to-lime-950/30 rounded-xl border border-lime-200 dark:border-lime-800 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Zap className="w-4 h-4 text-lime-600 dark:text-lime-400 shrink-0" />
                         <div>
@@ -1000,7 +1000,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                             Parsed Resume Profile Available: {parsedProfile.fullName}
                           </span>
                           <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
-                            {parsedProfile.currentRole} · {parsedProfile.extractedSkills.length} skills identified
+                            {parsedProfile.currentRole} Â· {parsedProfile.extractedSkills.length} skills identified
                           </span>
                         </div>
                       </div>
@@ -1009,7 +1009,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                         onClick={handleApplyAutoFillFromProfile}
                         className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-xs transition-colors cursor-pointer shrink-0"
                       >
-                        ⚡ 1-Click Auto-Fill
+                        âš¡ 1-Click Auto-Fill
                       </button>
                     </div>
                   )}
@@ -1019,7 +1019,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                     <label className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                       Upload Resume PDF / CV (Extracts Skills & Pre-fills Form)
                     </label>
-                    <label className={`border-2 border-dashed rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer transition-colors bg-white dark:bg-slate-850 ${
+                    <label className={`border-2 border-dashed rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer transition-colors bg-white dark:bg-slate-900 ${
                       isNlpParsingCv
                         ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40'
                         : 'border-blue-300 dark:border-blue-800 hover:bg-blue-50/80 dark:hover:bg-slate-800'
@@ -1039,7 +1039,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                             {cvFileName ? cvFileName : 'Click to select or drop your resume (PDF, DOCX)'}
                           </span>
                           <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                            PDF or DOCX up to 5MB · Auto-analyzed by Mock NLP Engine
+                            PDF or DOCX up to 5MB Â· Auto-analyzed by Mock NLP Engine
                           </span>
                         </>
                       )}
@@ -1128,7 +1128,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                     candidateProfile={parsedProfile}
                     extractedSkills={extractedSkills}
                     onApplyBulletToCoverNote={(bullet) => {
-                      setCoverNote(prev => prev ? `${prev}\n• ${bullet}` : `• ${bullet}`);
+                      setCoverNote(prev => prev ? `${prev}\nâ€¢ ${bullet}` : `â€¢ ${bullet}`);
                     }}
                     onToast={onToast}
                   />
@@ -1284,7 +1284,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                             {simJob.title}
                           </h4>
                           <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
-                            {simJob.companyName} · {simJob.location}
+                            {simJob.companyName} Â· {simJob.location}
                           </p>
                         </div>
 
@@ -1305,7 +1305,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
 
               {/* Bottom Safety & Report Footer */}
               <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                <span>NextSoftHR Verified Pan-African Vacancy · Listing ID: {job.id}</span>
+                <span>NextSoftHR Verified Pan-African Vacancy Â· Listing ID: {job.id}</span>
                 <button
                   type="button"
                   onClick={() => setIsReportModalOpen(true)}

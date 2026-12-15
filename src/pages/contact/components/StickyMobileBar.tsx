@@ -15,7 +15,7 @@ export const StickyMobileBar: React.FC<StickyMobileBarProps> = ({
   const { t } = useLanguage();
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1F3A]/95 backdrop-blur-lg border-t border-white/15 p-3 px-4 flex items-center justify-between gap-3 shadow-2xl">
+    <div id="mobile-sticky-cta-bar-md" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1F3A]/95 backdrop-blur-lg border-t border-white/15 p-3 px-4 flex items-center justify-between gap-3 shadow-2xl">
       <a
         href={`tel:${BRAND.phoneRaw}`}
         className="flex items-center justify-center p-3 rounded-xl bg-white/10 text-[#C8F000] border border-white/20 hover:bg-white/20 shrink-0"

@@ -393,7 +393,7 @@ export const InterviewScheduler: React.FC<InterviewSchedulerProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <span>🎯 Candidate View</span>
+            <span>ðŸŽ¯ Candidate View</span>
           </button>
           <button
             type="button"
@@ -404,7 +404,7 @@ export const InterviewScheduler: React.FC<InterviewSchedulerProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <span>👔 Recruiter / Hiring Team</span>
+            <span>ðŸ‘” Recruiter / Hiring Team</span>
           </button>
         </div>
       </div>
@@ -652,7 +652,7 @@ export const InterviewScheduler: React.FC<InterviewSchedulerProps> = ({
                           className={`p-4 rounded-2xl border-2 transition-all cursor-pointer relative flex flex-col justify-between ${
                             isSelected
                               ? 'border-[#2563EB] bg-blue-50/50 dark:bg-blue-950/40 shadow-md shadow-blue-500/10'
-                              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 hover:border-slate-300 dark:hover:border-slate-700'
+                              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">

@@ -332,7 +332,7 @@ export const GlobalLiveChat = () => {
   );
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none" id="live-chat-widget-root">
+    <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 ${isOpen ? 'z-[60]' : 'z-40'} flex flex-col items-end pointer-events-none`} id="live-chat-widget-root">
       
       {/* Help Dialog Popover */}
       {isOpen && (

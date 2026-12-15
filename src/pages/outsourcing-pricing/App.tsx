@@ -81,9 +81,9 @@ function OutsourcingPricingContent() {
         onOpenGetStarted={() => handleOpenLead('Get Started with Outsourcing')}
       />
 
-      <main className="pt-20">
+      <main className="sm:pt-20">
         {/* 2. Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#0A1E4A] via-[#0F2D6B] to-[#0A1E4A] text-white pt-20 pb-24 px-4 sm:px-6 lg:px-8">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#0A1E4A] via-[#0F2D6B] to-[#0A1E4A] text-white pt-10 sm:pt-20 pb-24 px-4 sm:px-6 lg:px-8">
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-600/20 blur-[140px] pointer-events-none rounded-full" />
           <div className="absolute top-1/3 right-10 w-[350px] h-[250px] bg-lime-400/15 blur-[120px] pointer-events-none rounded-full" />
 

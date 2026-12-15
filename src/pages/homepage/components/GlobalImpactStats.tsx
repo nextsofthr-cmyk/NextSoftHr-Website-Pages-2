@@ -667,7 +667,7 @@ export const GlobalImpactStats = ({
       </div>
 
       {/* Cross-Platform Value Proposition Banner */}
-      <div className="mt-10 max-w-5xl mx-auto bg-gradient-to-r from-blue-900 via-blue-850 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-blue-800/80 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+      <div className="mt-10 max-w-5xl mx-auto bg-gradient-to-r from-blue-900 via-blue-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-blue-800/80 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-lime-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="space-y-2 text-center md:text-left">

@@ -19,10 +19,12 @@ import {
 import { PARTNER_TIERS, NEXTSOFTHR_MODULES, PartnerTier } from '../data/scheduleData';
 
 import { useCommissionLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../../homepage/context/CurrencyContext';
 type CalculationMode = 'recurring' | 'reseller' | 'distributor';
 
 export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => void }> = ({ onNavigateToSection }) => {
   const { t } = useCommissionLanguage();
+  const { formatMoney } = useCurrency();
   const [mode, setMode] = useState<CalculationMode>('recurring');
 
   // Recurring & Direct Parameters
@@ -622,7 +624,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                   </span>
                   <div className="flex items-center gap-2 mt-0.5">
                     <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
-                      ${recurringMetrics.monthlyCommission.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      {formatMoney(recurringMetrics.monthlyCommission, { showDecimals: true })}
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">/ month</span>
                   </div>
@@ -649,7 +651,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                     <div className="text-xs">
                       <span className="font-semibold text-emerald-700 dark:text-emerald-300">Meets Section 34 Payout Threshold</span>
                       <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
-                        Amount exceeds the required USD $100 minimum; eligible for regular monthly disbursement.
+                        Amount exceeds the required {formatMoney(100)} minimum; eligible for regular monthly disbursement.
                       </p>
                     </div>
                   </>
@@ -659,9 +661,9 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                       <ShieldAlert className="w-3.5 h-3.5" />
                     </div>
                     <div className="text-xs">
-                      <span className="font-semibold text-amber-700 dark:text-amber-300">Below Section 34 Threshold ($100 Min)</span>
+                      <span className="font-semibold text-amber-700 dark:text-amber-300">Below Section 34 Threshold ({formatMoney(100)} Min)</span>
                       <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
-                        Earned balance of ${recurringMetrics.monthlyCommission.toFixed(2)} will roll forward to subsequent accounting periods until reaching USD $100.
+                        Earned balance of {formatMoney(recurringMetrics.monthlyCommission, { showDecimals: true })} will roll forward to subsequent accounting periods until reaching {formatMoney(100)}.
                       </p>
                     </div>
                   </>
@@ -673,21 +675,21 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                 <div className="flex justify-between text-slate-600 dark:text-slate-300">
                   <span>Gross Client Billing (Monthly):</span>
                   <span className="font-mono font-medium text-slate-900 dark:text-white">
-                    ${recurringMetrics.totalMonthlyGross.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                    {formatMoney(recurringMetrics.totalMonthlyGross, { showDecimals: true })}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-slate-500 dark:text-slate-400">
                   <span className="pl-2">└ Less VAT & Taxes ({taxRatePercent}%):</span>
                   <span className="font-mono text-red-600 dark:text-red-400">
-                    -${recurringMetrics.taxDeduction.toFixed(2)}
+                    -{formatMoney(recurringMetrics.taxDeduction, { showDecimals: true })}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-slate-500 dark:text-slate-400">
                   <span className="pl-2">└ Less Payment Gateway ({paymentGatewayFeePct}%):</span>
                   <span className="font-mono text-red-600 dark:text-red-400">
-                    -${recurringMetrics.gatewayDeduction.toFixed(2)}
+                    -{formatMoney(recurringMetrics.gatewayDeduction, { showDecimals: true })}
                   </span>
                 </div>
 
@@ -695,7 +697,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                   <div className="flex justify-between text-slate-500 dark:text-slate-400">
                     <span className="pl-2">└ Less Refunds & Chargebacks:</span>
                     <span className="font-mono text-red-600 dark:text-red-400">
-                      -${(monthlyRefunds + monthlyChargebacks).toFixed(2)}
+                      -{formatMoney(monthlyRefunds + monthlyChargebacks, { showDecimals: true })}
                     </span>
                   </div>
                 )}
@@ -703,7 +705,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                 <div className="flex justify-between text-cyan-700 dark:text-cyan-300 font-semibold pt-1 border-t border-slate-200 dark:border-slate-800/80">
                   <span>Eligible Commissionable Net Revenue (Sec 11):</span>
                   <span className="font-mono">
-                    ${recurringMetrics.commissionableMonthly.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                    {formatMoney(recurringMetrics.commissionableMonthly, { showDecimals: true })}
                   </span>
                 </div>
               </div>
@@ -718,19 +720,19 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                   <div className="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-left">
                     <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Selected {durationMonths} Mo. Horizon</span>
                     <span className="text-lg font-bold text-slate-900 dark:text-white font-mono">
-                      ${recurringMetrics.projectedTotalPeriodCommission.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                      {formatMoney(recurringMetrics.projectedTotalPeriodCommission)}
                     </span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-left">
                     <span className="text-[11px] text-slate-500 dark:text-slate-400 block">12-Month Annual Run</span>
                     <span className="text-lg font-bold text-cyan-700 dark:text-cyan-300 font-mono">
-                      ${recurringMetrics.projectedAnnualCommission.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                      {formatMoney(recurringMetrics.projectedAnnualCommission)}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-gradient-to-r from-indigo-50 dark:from-indigo-950/40 to-white dark:to-slate-900 border border-indigo-200 dark:border-indigo-800/40 flex items-center justify-between">
+                <div className="p-3.5 rounded-xl bg-gradient-to-r from-indigo-50 dark:from-indigo-950/40 to-white dark:to-slate-900 border border-indigo-200 dark:border-indigo-800/40 flex items-center justify-between gap-2">
                   <div>
                     <span className="text-[11px] text-indigo-700 dark:text-indigo-300 font-semibold block">
                       3-Year Retained Customer Value (Sec 13)
@@ -739,8 +741,8 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                       Assuming maintained renewals & qualification
                     </span>
                   </div>
-                  <span className="text-xl font-extrabold text-indigo-700 dark:text-indigo-300 font-mono">
-                    ${recurringMetrics.projected3YearCommission.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                  <span className="text-xl font-extrabold text-indigo-700 dark:text-indigo-300 font-mono shrink-0">
+                    {formatMoney(recurringMetrics.projected3YearCommission)}
                   </span>
                 </div>
               </div>
@@ -755,7 +757,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                   <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-1">
                     Qualifying for Platinum (40%) on this same deal increases your annual recurring commission by{' '}
                     <strong className="text-slate-900 dark:text-white font-mono">
-                      +${((recurringMetrics.commissionableMonthly * 0.40 - recurringMetrics.monthlyCommission) * 12).toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                      +{formatMoney((recurringMetrics.commissionableMonthly * 0.40 - recurringMetrics.monthlyCommission) * 12)}
                     </strong>
                     .
                   </p>
@@ -885,7 +887,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                 <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 text-left">
                   <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Reseller Cost (Each)</span>
                   <span className="text-base font-bold text-slate-900 dark:text-white font-mono">
-                    ${resellerMetrics.wholesalePrice.toFixed(2)}
+                    {formatMoney(resellerMetrics.wholesalePrice, { showDecimals: true })}
                   </span>
                   <span className="text-[10px] text-slate-500 block">Wholesale Buy</span>
                 </div>
@@ -893,7 +895,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                 <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 text-left">
                   <span className="text-[11px] text-slate-500 dark:text-slate-400 block">End-User Price (Each)</span>
                   <span className="text-base font-bold text-cyan-700 dark:text-cyan-300 font-mono">
-                    ${resellerMetrics.endUserPrice.toFixed(2)}
+                    {formatMoney(resellerMetrics.endUserPrice, { showDecimals: true })}
                   </span>
                   <span className="text-[10px] text-slate-500 block">Retail Invoiced</span>
                 </div>
@@ -904,7 +906,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
                   <div>
                     <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 block">Unit Margin Profit</span>
                     <span className="text-2xl font-black text-slate-900 dark:text-white font-mono">
-                      ${resellerMetrics.unitMargin.toFixed(2)}
+                      {formatMoney(resellerMetrics.unitMargin, { showDecimals: true })}
                     </span>
                   </div>
                   <div className="text-right">
@@ -919,16 +921,16 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
               <div className="space-y-2.5 text-xs pt-2">
                 <div className="flex justify-between text-slate-600 dark:text-slate-300">
                   <span>Total Wholesale Spend ({resellerUnits} units):</span>
-                  <span className="font-mono text-slate-500 dark:text-slate-400">${resellerMetrics.totalWholesaleSpend.toLocaleString()}</span>
+                  <span className="font-mono text-slate-500 dark:text-slate-400">{formatMoney(resellerMetrics.totalWholesaleSpend)}</span>
                 </div>
                 <div className="flex justify-between text-slate-600 dark:text-slate-300">
                   <span>Total End-Customer Invoicing:</span>
-                  <span className="font-mono text-slate-900 dark:text-white">${resellerMetrics.totalCustomerRevenue.toLocaleString()}</span>
+                  <span className="font-mono text-slate-900 dark:text-white">{formatMoney(resellerMetrics.totalCustomerRevenue)}</span>
                 </div>
                 <div className="flex justify-between text-cyan-600 dark:text-cyan-400 font-bold pt-2 border-t border-slate-200 dark:border-slate-800">
                   <span>Net Reseller Margin Profit:</span>
                   <span className="font-mono text-base text-emerald-600 dark:text-emerald-400">
-                    ${resellerMetrics.totalResellerProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                    {formatMoney(resellerMetrics.totalResellerProfit, { showDecimals: true })}
                   </span>
                 </div>
               </div>
@@ -1054,7 +1056,7 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
               <div className="p-4 rounded-xl bg-gradient-to-r from-cyan-50 dark:from-cyan-950/60 to-blue-50 dark:to-blue-950/40 border border-cyan-500/40">
                 <span className="text-xs text-cyan-700 dark:text-cyan-300 font-semibold block">Combined Distributor Revenue</span>
                 <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
-                  ${distributorMetrics.totalDistributorIncome.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                  {formatMoney(distributorMetrics.totalDistributorIncome, { showDecimals: true })}
                 </span>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                   Override earnings plus direct customer sales commission.
@@ -1062,33 +1064,33 @@ export const CalculatorView: React.FC<{ onNavigateToSection: (id: number) => voi
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 flex justify-between items-center">
+                <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 flex justify-between items-center gap-2">
                   <div>
                     <span className="font-semibold text-slate-700 dark:text-slate-200 block">Sub-Reseller Override ({distributorOverrideRate}%):</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">On ${networkVolume.toLocaleString()} sub-reseller volume</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">On {formatMoney(networkVolume)} sub-reseller volume</span>
                   </div>
-                  <span className="text-sm font-bold text-cyan-700 dark:text-cyan-300 font-mono">
-                    +${distributorMetrics.overrideEarnings.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                  <span className="text-sm font-bold text-cyan-700 dark:text-cyan-300 font-mono shrink-0">
+                    +{formatMoney(distributorMetrics.overrideEarnings, { showDecimals: true })}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 flex justify-between items-center">
+                <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 flex justify-between items-center gap-2">
                   <div>
                     <span className="font-semibold text-slate-700 dark:text-slate-200 block">Direct Sales Commission ({directCommissionRate}%):</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">On ${directSalesVolume.toLocaleString()} direct volume</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">On {formatMoney(directSalesVolume)} direct volume</span>
                   </div>
-                  <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono">
-                    +${distributorMetrics.directEarnings.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                  <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono shrink-0">
+                    +{formatMoney(distributorMetrics.directEarnings, { showDecimals: true })}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex justify-between items-center text-slate-500 dark:text-slate-400">
+                <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex justify-between items-center gap-2 text-slate-500 dark:text-slate-400">
                   <div>
                     <span className="block text-slate-600 dark:text-slate-300">Paid to Sub-Resellers ({subResellerRate}%):</span>
                     <span className="text-[10px] text-slate-500 font-mono">Retained by sub-reseller partners</span>
                   </div>
-                  <span className="font-mono text-slate-600 dark:text-slate-300">
-                    ${distributorMetrics.subResellerEarnings.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                  <span className="font-mono text-slate-600 dark:text-slate-300 shrink-0">
+                    {formatMoney(distributorMetrics.subResellerEarnings, { showDecimals: true })}
                   </span>
                 </div>
               </div>

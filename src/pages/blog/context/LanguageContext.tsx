@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext } from 'react';
 import { Language, TRANSLATIONS, SUPPORTED_LANGUAGES, LanguageOption } from '../i18n/translations';
+import { useLanguage as useGlobalLanguage } from '../../homepage/context/LanguageContext';
 
 interface LanguageContextType {
   language: Language;
@@ -12,35 +13,12 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    try {
-      const saved = localStorage.getItem('nextsofthr_language') as Language;
-      if (saved && (saved === 'en' || saved === 'fr' || saved === 'pt' || saved === 'es')) {
-        return saved;
-      }
-      // Check browser language
-      const browserLang = navigator.language.slice(0, 2).toLowerCase();
-      if (browserLang === 'fr') return 'fr';
-      if (browserLang === 'pt') return 'pt';
-      if (browserLang === 'es') return 'es';
-      return 'en';
-    } catch {
-      return 'en';
-    }
-  });
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
+  const language: Language = globalLang;
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    try {
-      localStorage.setItem('nextsofthr_language', lang);
-    } catch {}
-    // Also set html lang attribute
-    document.documentElement.lang = lang;
+    setGlobalLang(lang);
   };
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
 
   const t = (key: string, fallback?: string): string => {
     const langDict = TRANSLATIONS[language];

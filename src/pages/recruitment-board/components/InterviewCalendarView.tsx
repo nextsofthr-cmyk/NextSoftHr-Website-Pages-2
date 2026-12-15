@@ -192,7 +192,7 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
     }
 
     if (onToast) {
-      onToast(`📅 Reschedule request with 3 alternative slots sent to ${rescheduleInterview.recruiterName} (${rescheduleInterview.companyName})!`);
+      onToast(`ðŸ“… Reschedule request with 3 alternative slots sent to ${rescheduleInterview.recruiterName} (${rescheduleInterview.companyName})!`);
     }
 
     setRescheduleInterview(null);
@@ -213,7 +213,7 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                  ⏰ 1-Hour Interview Alert Triggered
+                  â° 1-Hour Interview Alert Triggered
                 </span>
                 <span className="text-[10px] bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full font-bold">
                   Starts in &lt; 60 mins
@@ -259,7 +259,7 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
             onClick={handleSimulateOneHourTest}
             className="px-3 py-1 bg-lime-100 hover:bg-lime-200 dark:bg-lime-950/80 dark:hover:bg-lime-900 text-lime-900 dark:text-lime-300 border border-lime-300 dark:border-lime-800 text-[11px] font-bold rounded-lg transition-colors cursor-pointer shrink-0"
           >
-            ⚡ Test 1-Hour Alert
+            âš¡ Test 1-Hour Alert
           </button>
         </div>
       )}
@@ -332,7 +332,8 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
 
       {/* MONTH GRID VIEW */}
       {calendarView === 'month' ? (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-xs">
+          <div className="min-w-[600px]">
           {/* Days of week header */}
           <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-center text-xs font-bold text-slate-600 dark:text-slate-400 py-2.5">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
@@ -405,6 +406,7 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
                 </div>
               );
             })}
+          </div>
           </div>
         </div>
       ) : (
@@ -506,8 +508,8 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
                     Role: <strong>{inv.jobTitle}</strong> at <strong>{inv.companyName}</strong>
                   </p>
                   <div className="text-[11px] text-slate-500 flex items-center gap-3">
-                    <span>⏰ {inv.confirmedSlot?.formattedTime || '10:00 AM (WAT)'}</span>
-                    <span>👤 Recruiter: {inv.recruiterName}</span>
+                    <span>â° {inv.confirmedSlot?.formattedTime || '10:00 AM (WAT)'}</span>
+                    <span>ðŸ‘¤ Recruiter: {inv.recruiterName}</span>
                   </div>
                   {inv.notes && (
                     <p className="text-[11px] text-blue-700 dark:text-blue-300 italic bg-blue-50/70 dark:bg-blue-950/40 p-2 rounded-lg mt-1 border border-blue-100 dark:border-blue-900/40">
@@ -610,7 +612,7 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
                 onClick={() => setRescheduleInterview(null)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -621,7 +623,7 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
                   Currently Confirmed Interview
                 </span>
                 <div className="font-bold text-slate-900 dark:text-white text-sm">
-                  {rescheduleInterview.interviewType} · {rescheduleInterview.companyName}
+                  {rescheduleInterview.interviewType} Â· {rescheduleInterview.companyName}
                 </div>
                 <div className="text-slate-600 dark:text-slate-300">
                   Role: {rescheduleInterview.jobTitle}
@@ -652,14 +654,14 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
                         required
                         value={slot1Date}
                         onChange={(e) => setSlot1Date(e.target.value)}
-                        className="px-2.5 py-1.5 bg-white dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
+                        className="px-2.5 py-1.5 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
                       />
                       <input
                         type="time"
                         required
                         value={slot1Time}
                         onChange={(e) => setSlot1Time(e.target.value)}
-                        className="px-2.5 py-1.5 bg-white dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
+                        className="px-2.5 py-1.5 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
                       />
                     </div>
                   </div>
@@ -675,14 +677,14 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
                         required
                         value={slot2Date}
                         onChange={(e) => setSlot2Date(e.target.value)}
-                        className="px-2.5 py-1.5 bg-white dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
+                        className="px-2.5 py-1.5 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
                       />
                       <input
                         type="time"
                         required
                         value={slot2Time}
                         onChange={(e) => setSlot2Time(e.target.value)}
-                        className="px-2.5 py-1.5 bg-white dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
+                        className="px-2.5 py-1.5 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
                       />
                     </div>
                   </div>
@@ -698,14 +700,14 @@ export const InterviewCalendarView: React.FC<InterviewCalendarViewProps> = ({
                         required
                         value={slot3Date}
                         onChange={(e) => setSlot3Date(e.target.value)}
-                        className="px-2.5 py-1.5 bg-white dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
+                        className="px-2.5 py-1.5 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
                       />
                       <input
                         type="time"
                         required
                         value={slot3Time}
                         onChange={(e) => setSlot3Time(e.target.value)}
-                        className="px-2.5 py-1.5 bg-white dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
+                        className="px-2.5 py-1.5 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-800 dark:text-slate-100 text-xs"
                       />
                     </div>
                   </div>

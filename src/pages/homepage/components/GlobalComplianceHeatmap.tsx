@@ -958,11 +958,11 @@ export const GlobalComplianceHeatmap = ({ onOpenDemo }: GlobalComplianceHeatmapP
             <div className="flex items-center gap-3">
               <div className="text-3xl">{selectedCell.flag}</div>
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h4 className="text-lg font-bold text-white">
                     {selectedCell.regionName} — {selectedCell.categoryLabel}
                   </h4>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     {selectedCell.status}
                   </span>
                 </div>

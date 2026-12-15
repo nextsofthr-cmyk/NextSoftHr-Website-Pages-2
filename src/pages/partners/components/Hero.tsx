@@ -12,7 +12,7 @@ export const Hero: React.FC<HeroProps> = ({ onApplyClick, onExploreClick }) => {
   const h = strings.hero;
 
   return (
-    <section id="hero" className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-blue-50/50 via-slate-100 to-white dark:from-[#040E1F] dark:via-[#071D3E] dark:to-[#040E1F] transition-colors duration-300">
+    <section id="hero" className="relative pt-10 sm:pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-blue-50/50 via-slate-100 to-white dark:from-[#040E1F] dark:via-[#071D3E] dark:to-[#040E1F] transition-colors duration-300">
       {/* Subtle Background Glows & Grid */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-blue-600/10 rounded-full blur-[140px]" />
@@ -33,7 +33,7 @@ export const Hero: React.FC<HeroProps> = ({ onApplyClick, onExploreClick }) => {
           {/* Left Column: Messaging & CTAs */}
           <div className="lg:col-span-8 xl:col-span-7 flex flex-col items-start text-left w-full min-w-0">
             {/* Top Eyebrow Tag with Floating Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/90 border border-blue-200 dark:border-[#B8F010]/30 shadow-inner mb-6 animate-float">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/90 border border-blue-200 dark:border-[#B8F010]/30 shadow-inner mb-6 animate-float max-w-full">
               <span className="flex h-2 w-2 rounded-full bg-[#B8F010] animate-ping" />
               <span className="text-xs font-semibold text-blue-900 dark:text-blue-200">
                 {h.badge}
@@ -61,32 +61,32 @@ export const Hero: React.FC<HeroProps> = ({ onApplyClick, onExploreClick }) => {
             </p>
 
             {/* Hero CTAs - Standard height, equal width, and optimized internal spacing */}
-            <div className="relative z-20 flex flex-row items-center gap-2 sm:gap-2.5 flex-nowrap w-full max-w-2xl mb-10 pb-1 overflow-x-auto sm:overflow-x-visible no-scrollbar">
+            <div className="relative z-20 flex flex-wrap items-center gap-2 sm:gap-2.5 w-full max-w-2xl mb-10 pb-1">
               <button
                 id="hero-become-partner-btn"
                 onClick={onApplyClick}
-                className="flex-1 min-w-0 h-11 sm:h-12 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 rounded-xl bg-[#B8F010] text-[#040E1F] font-bold text-xs sm:text-sm hover:bg-[#CBFF1A] transition-all transform hover:-translate-y-0.5 shadow-md whitespace-nowrap cursor-pointer group"
+                className="flex-auto h-11 sm:h-12 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-3 rounded-xl bg-[#B8F010] text-[#040E1F] font-bold text-xs sm:text-sm hover:bg-[#CBFF1A] transition-all transform hover:-translate-y-0.5 shadow-md whitespace-nowrap cursor-pointer group"
               >
-                <span className="truncate">{h.ctaApply}</span>
+                <span>{h.ctaApply}</span>
                 <ArrowRight className={`w-4 h-4 text-[#040E1F] shrink-0 transition-transform ${isRTL ? 'group-hover:-translate-x-1 rotate-180' : 'group-hover:translate-x-1'}`} />
               </button>
 
               <button
                 id="hero-explore-btn"
                 onClick={onExploreClick}
-                className="flex-1 min-w-0 h-11 sm:h-12 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 rounded-xl bg-white dark:bg-blue-950/70 text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-semibold text-xs sm:text-sm border border-slate-300 dark:border-blue-700/60 hover:border-blue-500 transition-all hover:bg-slate-50 dark:hover:bg-blue-900/50 shadow-sm whitespace-nowrap cursor-pointer group"
+                className="flex-auto h-11 sm:h-12 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-3 rounded-xl bg-white dark:bg-blue-950/70 text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-semibold text-xs sm:text-sm border border-slate-300 dark:border-blue-700/60 hover:border-blue-500 transition-all hover:bg-slate-50 dark:hover:bg-blue-900/50 shadow-sm whitespace-nowrap cursor-pointer group"
               >
-                <span className="truncate">{h.ctaExplore}</span>
+                <span>{h.ctaExplore}</span>
                 <ChevronRight className={`w-4 h-4 text-blue-600 dark:text-blue-300 shrink-0 transition-transform ${isRTL ? 'rotate-180' : 'group-hover:translate-x-0.5'}`} />
               </button>
 
               <a
                 href="/partners-registry"
                 id="hero-explore-partner-registry-btn"
-                className="flex-1 min-w-0 h-11 sm:h-12 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 rounded-xl bg-blue-50/90 dark:bg-blue-900/40 text-blue-700 dark:text-[#B8F010] hover:bg-blue-100 dark:hover:bg-blue-900/60 font-semibold text-xs sm:text-sm border border-blue-300 dark:border-blue-600/60 transition-all shadow-sm group hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
+                className="flex-auto h-11 sm:h-12 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-3 rounded-xl bg-blue-50/90 dark:bg-blue-900/40 text-blue-700 dark:text-[#B8F010] hover:bg-blue-100 dark:hover:bg-blue-900/60 font-semibold text-xs sm:text-sm border border-blue-300 dark:border-blue-600/60 transition-all shadow-sm group hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
               >
                 <Award className="w-4 h-4 text-blue-600 dark:text-[#B8F010] shrink-0 transition-transform group-hover:scale-110" />
-                <span className="truncate">Explore Partner Registry</span>
+                <span>Explore Partner Registry</span>
               </a>
             </div>
 

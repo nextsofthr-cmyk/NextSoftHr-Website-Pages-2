@@ -54,7 +54,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [jobTitle, setJobTitle] = useState('Senior HR Officer');
 
   // Account creation fields
-  const [password, setPassword] = useState('••••••••••••');
+  const [password, setPassword] = useState('â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢');
   const [experienceLevel, setExperienceLevel] = useState('Mid-level (3-5 years)');
 
   // Payment fields
@@ -165,7 +165,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 >
                   {COURSES.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.title} — {c.category} ({formatPrice(c)})
+                      {c.title} â€” {c.category} ({formatPrice(c)})
                     </option>
                   ))}
                 </select>
@@ -185,7 +185,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                         className={`p-3 rounded-lg border text-left text-xs font-bold transition-all cursor-pointer ${
                           selectedFormat === fmt
                             ? 'bg-blue-50 dark:bg-blue-950 border-[#0F4C81] dark:border-blue-500 text-[#0F4C81] dark:text-[#84CC16]'
-                            : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750'
+                            : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
                         }`}
                       >
                         {fmt}
@@ -415,7 +415,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                         paymentMethod === m.id
                           ? 'bg-blue-50 dark:bg-blue-950 border-[#0F4C81] dark:border-blue-500 text-[#0F4C81] dark:text-[#84CC16]'
-                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750'
+                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
                       }`}
                     >
                       <div className="text-xs font-bold">{m.name}</div>

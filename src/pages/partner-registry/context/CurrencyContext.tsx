@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useCurrency as useGlobalCurrency, MajorCurrency } from '../../homepage/context/CurrencyContext';
 
 export interface CurrencyConfig {
   code: string;
@@ -188,9 +189,14 @@ const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined
 const LOCAL_STORAGE_KEY = 'nextsofthr_active_currency';
 
 export const CurrencyProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const { currency: globalCurrency, setCurrency: setGlobalCurrency } = useGlobalCurrency();
+
   const [currencyCode, setCurrencyCode] = useState<string>(() => {
+    if (SUPPORTED_CURRENCIES[globalCurrency]) {
+      return globalCurrency;
+    }
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+      const saved = localStorage.getItem('nextsoft_currency_preference') || localStorage.getItem(LOCAL_STORAGE_KEY);
       if (saved && SUPPORTED_CURRENCIES[saved]) {
         return saved;
       }
@@ -198,13 +204,33 @@ export const CurrencyProvider: React.FC<{ children: ReactNode }> = ({ children }
     return 'USD';
   });
 
+  useEffect(() => {
+    if (SUPPORTED_CURRENCIES[globalCurrency] && globalCurrency !== currencyCode) {
+      setCurrencyCode(globalCurrency);
+    }
+  }, [globalCurrency]);
+
+  useEffect(() => {
+    const onGlobalChange = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail;
+      if (code && SUPPORTED_CURRENCIES[code]) setCurrencyCode(code);
+    };
+    window.addEventListener('nextsoft-currency-change', onGlobalChange);
+    return () => window.removeEventListener('nextsoft-currency-change', onGlobalChange);
+  }, []);
+
   const currentCurrency = SUPPORTED_CURRENCIES[currencyCode] || SUPPORTED_CURRENCIES.USD;
 
   const setCurrency = (code: string) => {
     if (SUPPORTED_CURRENCIES[code]) {
       setCurrencyCode(code);
       if (typeof window !== 'undefined') {
-        localStorage.setItem(LOCAL_STORAGE_KEY, code);
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY, code);
+        } catch {}
+      }
+      if (code === 'USD' || code === 'NGN' || code === 'KES' || code === 'EUR' || code === 'GBP') {
+        setGlobalCurrency(code as MajorCurrency);
       }
     }
   };

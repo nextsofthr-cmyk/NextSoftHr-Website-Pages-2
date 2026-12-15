@@ -92,12 +92,12 @@ export const InterviewPrepReminderCard: React.FC<InterviewPrepReminderCardProps>
       : 'in 24 hours';
 
     if (onToast) {
-      onToast(`🔔 24-Hour Interview Prep Reminder: Your ${job.title} interview with ${job.companyName} is ${slotInfo}! Checklist: ${completedCount}/${roleTips.length} items prepped.`);
+      onToast(`ðŸ”” 24-Hour Interview Prep Reminder: Your ${job.title} interview with ${job.companyName} is ${slotInfo}! Checklist: ${completedCount}/${roleTips.length} items prepped.`);
     }
   };
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-amber-50/70 via-orange-50/30 to-white dark:from-slate-900 dark:via-slate-850 dark:to-slate-900 border border-amber-200/90 dark:border-amber-900/50 p-4 sm:p-5 space-y-4 shadow-xs">
+    <div className="rounded-2xl bg-gradient-to-br from-amber-50/70 via-orange-50/30 to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 border border-amber-200/90 dark:border-amber-900/50 p-4 sm:p-5 space-y-4 shadow-xs">
       
       {/* Top Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-100 dark:border-slate-800">
@@ -140,7 +140,7 @@ export const InterviewPrepReminderCard: React.FC<InterviewPrepReminderCardProps>
           <div>
             <span className="font-semibold text-slate-800 dark:text-slate-200">
               {interview?.confirmedSlot 
-                ? `Target Interview: ${interview.confirmedSlot.formattedDate} · ${interview.confirmedSlot.formattedTime}`
+                ? `Target Interview: ${interview.confirmedSlot.formattedDate} Â· ${interview.confirmedSlot.formattedTime}`
                 : `Interview Alert: Active for ${job.title} (${job.companyName})`}
             </span>
             <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
@@ -156,7 +156,7 @@ export const InterviewPrepReminderCard: React.FC<InterviewPrepReminderCardProps>
               checked={reminderEnabled}
               onChange={(e) => {
                 setReminderEnabled(e.target.checked);
-                if (onToast) onToast(e.target.checked ? '🔔 24-hour reminder alert enabled' : '🔕 24-hour reminder paused');
+                if (onToast) onToast(e.target.checked ? 'ðŸ”” 24-hour reminder alert enabled' : 'ðŸ”• 24-hour reminder paused');
               }}
               className="rounded text-amber-600 focus:ring-amber-500 w-3.5 h-3.5"
             />
@@ -171,7 +171,7 @@ export const InterviewPrepReminderCard: React.FC<InterviewPrepReminderCardProps>
           <span>Readiness Checklist ({completedCount}/{roleTips.length} completed)</span>
           <span className="text-amber-700 dark:text-amber-400 font-bold">{progressPercent}% Ready</span>
         </div>
-        <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-750 overflow-hidden">
+        <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
           <div 
             className="h-full bg-gradient-to-r from-amber-500 to-lime-500 rounded-full transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
@@ -190,7 +190,7 @@ export const InterviewPrepReminderCard: React.FC<InterviewPrepReminderCardProps>
               className={`p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-3 text-xs ${
                 isDone
                   ? 'bg-amber-50/60 dark:bg-amber-950/20 border-amber-300 dark:border-amber-800/80'
-                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-750 hover:border-amber-300'
+                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-amber-300'
               }`}
             >
               <button 

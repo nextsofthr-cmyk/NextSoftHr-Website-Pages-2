@@ -11,19 +11,11 @@ import { TERMS_SECTIONS } from './data/termsData';
 import { useLanguage, LanguageProvider } from './i18n/LanguageContext';
 import { ArrowUp, ChevronRight, ShieldCheck, Scale, Search, Check } from 'lucide-react';
 import { isPanelScrolling, scrollToSection, usePinnedScrollPanel } from '../../utils/scrollPanel';
+import { useTheme } from '../homepage/context/ThemeContext';
 
 function TermsContentPage() {
   const { t, sections } = useLanguage();
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('nextsofthr_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    }
-    return 'light';
-  });
+  const { theme, toggleTheme } = useTheme();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [summaryMode, setSummaryMode] = useState(false);
@@ -35,25 +27,6 @@ function TermsContentPage() {
   // Modals
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [contactModalOpen, setContactModalOpen] = useState(false);
-
-  // Sync theme with document element and localStorage
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem('nextsofthr_theme', theme);
-    } catch {
-      // ignore
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
 
   // Page scrolling drives the terms panel on desktop
   usePinnedScrollPanel(TERMS_PANEL_ID);

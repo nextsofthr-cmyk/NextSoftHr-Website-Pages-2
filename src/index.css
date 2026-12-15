@@ -364,3 +364,18 @@ body {
     transform: none !important;
   }
 }
+
+/* Lift the shared live-chat launcher above the pages' mobile sticky CTA bars */
+@media (max-width: 767.98px) {
+  body:has(#mobile-sticky-cta-bar-md) #live-chat-widget-root {
+    bottom: 5.25rem;
+  }
+}
+@media (max-width: 1023.98px) {
+  body:has(#mobile-sticky-cta-bar) #live-chat-widget-root {
+    bottom: 5.25rem;
+  }
+  body:has(#mobile-sticky-cta-bar) #ai-sales-assistant-widget {
+    bottom: 9.75rem;
+  }
+}

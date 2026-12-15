@@ -58,24 +58,24 @@ interface ChartItem {
 
 // Helper to parse salary string into numbers
 function parseSalaryString(salaryStr: string, defaultCurrency: string = 'NGN'): ParsedSalary {
-  let currencySymbol = '₦';
+  let currencySymbol = 'â‚¦';
   let currencyCode = defaultCurrency || 'NGN';
   let period: 'monthly' | 'annual' | 'hourly' = 'monthly';
 
   if (salaryStr.includes('$')) {
     currencySymbol = '$';
     currencyCode = 'USD';
-  } else if (salaryStr.includes('₦')) {
-    currencySymbol = '₦';
+  } else if (salaryStr.includes('â‚¦')) {
+    currencySymbol = 'â‚¦';
     currencyCode = 'NGN';
-  } else if (salaryStr.includes('£')) {
-    currencySymbol = '£';
+  } else if (salaryStr.includes('Â£')) {
+    currencySymbol = 'Â£';
     currencyCode = 'GBP';
-  } else if (salaryStr.includes('€')) {
-    currencySymbol = '€';
+  } else if (salaryStr.includes('â‚¬')) {
+    currencySymbol = 'â‚¬';
     currencyCode = 'EUR';
-  } else if (salaryStr.includes('GH₵') || salaryStr.includes('GHS')) {
-    currencySymbol = 'GH₵';
+  } else if (salaryStr.includes('GHâ‚µ') || salaryStr.includes('GHS')) {
+    currencySymbol = 'GHâ‚µ';
     currencyCode = 'GHS';
   } else if (salaryStr.includes('KSh') || salaryStr.includes('KES')) {
     currencySymbol = 'KSh';
@@ -149,7 +149,7 @@ function parseSalaryString(salaryStr: string, defaultCurrency: string = 'NGN'): 
   };
 }
 
-// Format numbers nicely e.g. ₦1.8M, $120k
+// Format numbers nicely e.g. â‚¦1.8M, $120k
 function formatSalaryVal(val: number, symbol: string): string {
   if (val >= 1000000) {
     return `${symbol}${(val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 2)}M`;
@@ -217,7 +217,7 @@ export const SalaryCompetitivenessChart: React.FC<SalaryCompetitivenessChartProp
 
       const isHigher = convMed > currentSalary.median;
       items.push({
-        name: job.title.length > 20 ? job.title.substring(0, 18) + '…' : job.title,
+        name: job.title.length > 20 ? job.title.substring(0, 18) + 'â€¦' : job.title,
         roleTitle: job.title,
         companyName: job.companyName,
         isCurrentJob: false,
@@ -344,7 +344,7 @@ export const SalaryCompetitivenessChart: React.FC<SalaryCompetitivenessChartProp
           <div className="text-[11px] flex items-center justify-between">
             <span className="text-slate-400">Salary Range:</span>
             <span className="font-semibold text-white">
-              {formatSalaryVal(data.min, currentSalary.currencySymbol)} – {formatSalaryVal(data.max, currentSalary.currencySymbol)}
+              {formatSalaryVal(data.min, currentSalary.currencySymbol)} â€“ {formatSalaryVal(data.max, currentSalary.currencySymbol)}
             </span>
           </div>
           <div className="text-[11px] flex items-center justify-between">
@@ -381,7 +381,7 @@ export const SalaryCompetitivenessChart: React.FC<SalaryCompetitivenessChartProp
   };
 
   return (
-    <div className="p-5 rounded-2xl bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-850 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+    <div className="p-5 rounded-2xl bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
       {/* Header with Title and Mode Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -398,7 +398,7 @@ export const SalaryCompetitivenessChart: React.FC<SalaryCompetitivenessChartProp
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
             <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
-            <span>Comparing peer roles in <strong className="text-slate-700 dark:text-slate-300">{currentJob.location}</strong> · <strong className="text-slate-700 dark:text-slate-300">{currentJob.industry || currentJob.category}</strong></span>
+            <span>Comparing peer roles in <strong className="text-slate-700 dark:text-slate-300">{currentJob.location}</strong> Â· <strong className="text-slate-700 dark:text-slate-300">{currentJob.industry || currentJob.category}</strong></span>
           </p>
         </div>
 
@@ -434,14 +434,14 @@ export const SalaryCompetitivenessChart: React.FC<SalaryCompetitivenessChartProp
       {/* Quick KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
         {/* Card 1: Current Offer vs Market */}
-        <div className="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-850 flex items-center justify-between">
+        <div className="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-900 flex items-center justify-between">
           <div>
             <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">This Role Midpoint</span>
             <span className="text-base font-extrabold text-[#142B4A] dark:text-white">
               {formatSalaryVal(currentSalary.median, currentSalary.currencySymbol)}
             </span>
             <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
-              Range: {formatSalaryVal(currentSalary.min, currentSalary.currencySymbol)} – {formatSalaryVal(currentSalary.max, currentSalary.currencySymbol)}
+              Range: {formatSalaryVal(currentSalary.min, currentSalary.currencySymbol)} â€“ {formatSalaryVal(currentSalary.max, currentSalary.currencySymbol)}
             </span>
           </div>
           <div className="p-2 rounded-xl bg-blue-600 text-white shadow-xs">
@@ -482,7 +482,7 @@ export const SalaryCompetitivenessChart: React.FC<SalaryCompetitivenessChartProp
               <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">vs Median</span>
             </div>
             <span className="text-[10px] text-slate-600 dark:text-slate-400 font-medium block">
-              {isAboveMarket ? '🚀 Top-tier compensation offer' : '⚖️ Market entry alignment'}
+              {isAboveMarket ? 'ðŸš€ Top-tier compensation offer' : 'âš–ï¸ Market entry alignment'}
             </span>
           </div>
           <div className={`p-2 rounded-xl ${

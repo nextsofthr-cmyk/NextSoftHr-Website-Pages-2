@@ -86,7 +86,7 @@ export const CategoryBrowser: React.FC<CategoryBrowserProps> = ({
               </div>
 
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-lime-400 transition-colors line-clamp-1">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-lime-400 transition-colors leading-snug break-words">
                   {cat.name}
                 </h3>
                 <span className="text-xs text-slate-500 dark:text-slate-400 mt-1 block tabular-nums group-hover:dark:text-slate-300">

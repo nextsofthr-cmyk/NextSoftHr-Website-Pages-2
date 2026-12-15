@@ -45,7 +45,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{company.industry} · {company.employeeCount}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{company.industry} Â· {company.employeeCount}</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
@@ -61,7 +61,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-750 text-slate-700 dark:text-slate-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-slate-400 dark:text-slate-500" />
               <span><strong>Headquarters:</strong> {company.headquarters}</span>
@@ -78,7 +78,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
             <div className="flex flex-wrap gap-2">
               {company.perks.map((perk, i) => (
                 <span key={i} className="px-3 py-1.5 bg-blue-50 dark:bg-slate-800 text-[#142B4A] dark:text-slate-200 font-semibold rounded-lg border border-blue-100 dark:border-slate-700">
-                  ✓ {perk}
+                  âœ“ {perk}
                 </span>
               ))}
             </div>
@@ -110,7 +110,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
                         {job.title}
                       </h4>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                        {job.location} · {job.workArrangement} · {job.employmentType}
+                        {job.location} Â· {job.workArrangement} Â· {job.employmentType}
                       </div>
                     </div>
                     <div className="flex items-center gap-3">

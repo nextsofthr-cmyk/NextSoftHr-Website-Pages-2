@@ -92,7 +92,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
       {/* Trigger Button in Header */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-200 transition-colors cursor-pointer shadow-2xs group"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors cursor-pointer shadow-2xs group"
         title="Toggle global currency"
         aria-expanded={isOpen}
       >
@@ -169,7 +169,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = ({
                           </span>
                         </div>
                         <div className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
-                          {c.name} · {c.country}
+                          {c.name} Â· {c.country}
                         </div>
                       </div>
                     </div>

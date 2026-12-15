@@ -445,7 +445,7 @@ export const SignInCard: React.FC<SignInCardProps> = ({
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>
-                <strong>Recognized Device:</strong> {deviceProfile.osName} • Trusted workstation
+                <strong>Recognized Device:</strong> {deviceProfile.osName} â€¢ Trusted workstation
               </span>
             </div>
             <button
@@ -661,7 +661,7 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                         className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${
                           passwordValidation.rules.every((r) => r.isValid)
                             ? 'bg-[#caff33]/30 text-[#003366] dark:text-[#caff33]'
-                            : 'bg-slate-200 dark:bg-slate-750 text-slate-600 dark:text-slate-400'
+                            : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'
                         }`}
                       >
                         {passwordValidation.rules.filter((r) => r.isValid).length} / {passwordValidation.rules.length} Met
@@ -847,7 +847,7 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
                     <ShieldCheck className="w-4 h-4 text-[#0056b3] dark:text-[#caff33]" />
-                    <span>🔒 {t.infoProtected}</span>
+                    <span>ðŸ”’ {t.infoProtected}</span>
                   </div>
                   <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                     ENCRYPTED
@@ -1057,7 +1057,7 @@ export const SignInCard: React.FC<SignInCardProps> = ({
               <Sparkles className="w-3.5 h-3.5 text-[#84b800] dark:text-[#caff33]" />
               <span>{t.startFreeTrial}</span>
               <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
-                • 14 days full access
+                â€¢ 14 days full access
               </span>
             </button>
           </div>

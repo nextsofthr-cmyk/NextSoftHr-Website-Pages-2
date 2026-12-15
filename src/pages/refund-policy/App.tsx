@@ -20,6 +20,8 @@ import { NextSoftLogo } from './components/NextSoftLogo';
 import { SupportedLanguage, TRANSLATIONS } from './data/translations';
 import { ArrowUp, FileText } from 'lucide-react';
 import { getReadingLine, usePinnedScrollPanel } from '../../utils/scrollPanel';
+import { useTheme } from '../homepage/context/ThemeContext';
+import { useLanguage as useGlobalLanguage } from '../homepage/context/LanguageContext';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -30,50 +32,18 @@ export default function App() {
   const [legalDocType, setLegalDocType] = useState<'terms' | 'privacy' | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  // Multi-Language state supporting English, French, Portuguese, Spanish
-  const [currentLang, setCurrentLang] = useState<SupportedLanguage>(() => {
-    if (typeof window !== 'undefined') {
-      const savedLang = localStorage.getItem('nextsoft_lang');
-      if (savedLang === 'fr' || savedLang === 'pt' || savedLang === 'es' || savedLang === 'en') {
-        return savedLang;
-      }
-      // Check browser language
-      const browserLang = navigator.language.slice(0, 2);
-      if (browserLang === 'fr' || browserLang === 'pt' || browserLang === 'es') {
-        return browserLang;
-      }
-    }
-    return 'en';
-  });
-
+  // Shared Global Language state (synced with GlobalHeader/GlobalFooter)
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
+  const currentLang = (globalLang in TRANSLATIONS ? globalLang : 'en') as SupportedLanguage;
   const handleSelectLang = (lang: SupportedLanguage) => {
-    setCurrentLang(lang);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('nextsoft_lang', lang);
-    }
+    setGlobalLang(lang);
   };
 
   const t = TRANSLATIONS[currentLang];
 
-  // Theme toggle state with system preference & localStorage sync
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDark]);
+  // Shared Global Theme state
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   // Page scrolling drives the policy panel on desktop
   usePinnedScrollPanel(POLICY_PANEL_ID);
@@ -163,7 +133,7 @@ export default function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         isDark={isDark}
-        onToggleTheme={() => setIsDark(!isDark)}
+        onToggleTheme={toggleTheme}
         currentLang={currentLang}
         onSelectLang={handleSelectLang}
       />

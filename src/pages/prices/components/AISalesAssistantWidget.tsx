@@ -285,7 +285,7 @@ export const AISalesAssistantWidget: React.FC<AISalesAssistantWidgetProps> = ({
     <div
       id="ai-sales-assistant-widget"
       ref={containerRef}
-      className={`fixed right-4 sm:right-6 z-50 flex flex-col items-end pointer-events-auto transition-all duration-200 ${
+      className={`fixed right-4 sm:right-6 ${isOpen ? 'z-50' : 'z-40'} flex flex-col items-end pointer-events-auto transition-all duration-200 ${
         hasFloatingCart ? 'bottom-40 sm:bottom-28' : 'bottom-36 sm:bottom-24'
       }`}
       aria-label="Floating AI Sales Assistant"

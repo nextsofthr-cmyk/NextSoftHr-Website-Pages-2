@@ -84,7 +84,7 @@ export const CommissionTiers: React.FC<CommissionTiersProps> = ({ onSelectTier, 
               <span className="text-blue-700 dark:text-[#B8F010]">15% → 20% → 30% → 40%</span>
             </div>
             
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-blue-950 border border-slate-200 dark:border-blue-800 text-center">
                 <span className="text-[11px] block text-slate-500 dark:text-slate-400 font-bold">BRONZE</span>
                 <span className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">15%</span>

@@ -229,7 +229,7 @@ export const PartnerTiers: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
                   Select Partner Tier:
                 </label>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 min-[440px]:grid-cols-4 gap-2">
                   {PARTNER_TIERS.map((t) => (
                     <button
                       key={t.id}

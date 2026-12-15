@@ -223,7 +223,7 @@ export function getJobDiversityBadges(job: Job, companies: Company[]): string[] 
   // 4. Pay Transparency & Equity: Explicit transparent salary ranges, equity, profit-sharing
   if (
     job.salaryRange && 
-    (job.salaryRange.includes('₦') || job.salaryRange.includes('$')) &&
+    (job.salaryRange.includes('â‚¦') || job.salaryRange.includes('$')) &&
     (allText.includes('bonus') || allText.includes('equity') || allText.includes('commission') || allText.includes('pension') || allText.includes('stock'))
   ) {
     badges.push('pay_transparency');
@@ -414,7 +414,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
       salaryTrendAlert,
       targetRoleOrIndustry: salaryTrendAlert ? (targetRoleOrIndustry || keyword || 'Target Role') : undefined,
       salaryShiftThresholdPercent: salaryTrendAlert ? salaryShiftThresholdPercent : 5,
-      currentBenchmarkSalary: salaryCurrency === 'USD' ? '$7,500/mo' : '₦1,850,000/mo',
+      currentBenchmarkSalary: salaryCurrency === 'USD' ? '$7,500/mo' : 'â‚¦1,850,000/mo',
       lastMarketShiftPercent: 6.4
     });
 
@@ -453,11 +453,11 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
   // Salary preset buttons
   const ngnSalaryPresets = [
     { label: 'Any', value: 0 },
-    { label: '₦800k+', value: 800000 },
-    { label: '₦1.2M+', value: 1200000 },
-    { label: '₦1.8M+', value: 1800000 },
-    { label: '₦2.5M+', value: 2500000 },
-    { label: '₦3.5M+', value: 3500000 }
+    { label: 'â‚¦800k+', value: 800000 },
+    { label: 'â‚¦1.2M+', value: 1200000 },
+    { label: 'â‚¦1.8M+', value: 1800000 },
+    { label: 'â‚¦2.5M+', value: 2500000 },
+    { label: 'â‚¦3.5M+', value: 3500000 }
   ];
 
   const usdSalaryPresets = [
@@ -574,7 +574,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">Alert Subscription Activated!</h3>
                   <p className="text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto">
                     We've registered your preferences for <strong>"{keyword}"</strong> in <strong>"{location || 'All Locations'}"</strong>
-                    {minSalary > 0 && ` with a minimum salary of ${salaryCurrency === 'NGN' ? '₦' : '$'}${minSalary.toLocaleString()}`}.
+                    {minSalary > 0 && ` with a minimum salary of ${salaryCurrency === 'NGN' ? 'â‚¦' : '$'}${minSalary.toLocaleString()}`}.
                     You'll receive notifications at <span className="font-semibold text-blue-600 dark:text-blue-400">{email}</span> whenever matching opportunities are published.
                   </p>
                   <div className="pt-2">
@@ -784,7 +784,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                                     : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
                                 }`}
                               >
-                                NGN (₦)
+                                NGN (â‚¦)
                               </button>
                               <button
                                 type="button"
@@ -810,7 +810,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                               </span>
                               <span className="font-extrabold text-sm text-[#2563EB] dark:text-blue-400 tabular-nums">
                                 {minSalary > 0 
-                                  ? `${salaryCurrency === 'NGN' ? '₦' : '$'}${minSalary.toLocaleString()} ${salaryCurrency === 'NGN' ? '/ month min' : '/ year min'}`
+                                  ? `${salaryCurrency === 'NGN' ? 'â‚¦' : '$'}${minSalary.toLocaleString()} ${salaryCurrency === 'NGN' ? '/ month min' : '/ year min'}`
                                   : 'No minimum threshold (All compensation packages)'}
                               </span>
                             </div>
@@ -970,7 +970,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                   </div>
 
                   {/* 4. SALARY TREND ALERTS MODULE (Requirement 2) */}
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/80 via-teal-50/50 to-blue-50/70 dark:from-slate-850 dark:via-emerald-950/20 dark:to-slate-850 border border-emerald-300 dark:border-emerald-800/80 space-y-3">
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/80 via-teal-50/50 to-blue-50/70 dark:from-slate-900 dark:via-emerald-950/20 dark:to-slate-900 border border-emerald-300 dark:border-emerald-800/80 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5">
                         <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
@@ -1047,7 +1047,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                               Current Benchmark for <strong>{targetRoleOrIndustry || keyword || 'Target Role'}</strong>:
                             </span>
                             <strong className="text-emerald-700 dark:text-emerald-300 tabular-nums">
-                              {salaryCurrency === 'USD' ? '$7,500/mo' : '₦1,850,000/mo'}
+                              {salaryCurrency === 'USD' ? '$7,500/mo' : 'â‚¦1,850,000/mo'}
                             </strong>
                           </div>
                           <span className="text-emerald-700 dark:text-emerald-400 font-bold tabular-nums">
@@ -1106,9 +1106,9 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                                 </div>
                                 <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap">
                                   <span>{job.companyName}</span>
-                                  <span>·</span>
+                                  <span>Â·</span>
                                   <span>{job.location}</span>
-                                  <span>·</span>
+                                  <span>Â·</span>
                                   <strong className="text-emerald-700 dark:text-emerald-400">{job.salaryRange}</strong>
                                 </div>
 
@@ -1122,7 +1122,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                                         key={badgeId}
                                         className="text-[9px] font-medium px-1.5 py-0.2 rounded bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800"
                                       >
-                                        ✓ {meta.shortTag}
+                                        âœ“ {meta.shortTag}
                                       </span>
                                     );
                                   })}
@@ -1245,7 +1245,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                       className={`p-4 rounded-2xl border transition-all ${
                         alert.isActive
                           ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 shadow-2xs'
-                          : 'bg-slate-50 dark:bg-slate-850 border-slate-200/60 dark:border-slate-800 opacity-75'
+                          : 'bg-slate-50 dark:bg-slate-900 border-slate-200/60 dark:border-slate-800 opacity-75'
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1271,12 +1271,12 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                               <MapPin className="w-3.5 h-3.5 text-slate-400" />
                               {alert.location || 'All Locations'}
                             </span>
-                            <span>·</span>
+                            <span>Â·</span>
                             <span className="flex items-center gap-1">
                               <Mail className="w-3.5 h-3.5 text-slate-400" />
                               {alert.email}
                             </span>
-                            <span>·</span>
+                            <span>Â·</span>
                             <span>Created {alert.createdAt}</span>
                           </div>
 
@@ -1292,7 +1292,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                               {alert.minSalary && alert.minSalary > 0 && (
                                 <span className="px-2 py-0.5 rounded-md font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
                                   <DollarSign className="w-2.5 h-2.5" />
-                                  Min: {alert.salaryCurrency === 'USD' ? '$' : '₦'}{alert.minSalary.toLocaleString()}/mo
+                                  Min: {alert.salaryCurrency === 'USD' ? '$' : 'â‚¦'}{alert.minSalary.toLocaleString()}/mo
                                 </span>
                               )}
 
@@ -1417,7 +1417,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                     <span><strong>To:</strong> {email || 'candidate@domain.com'}</span>
                   </div>
                   <div className="text-slate-900 dark:text-slate-100 font-semibold pt-1">
-                    <span>Subject: ⚡ {liveMatchingJobs.length > 0 ? liveMatchingJobs.length : 3} Verified "{keyword || 'Senior Lead'}" Roles Matching Your Preferences</span>
+                    <span>Subject: âš¡ {liveMatchingJobs.length > 0 ? liveMatchingJobs.length : 3} Verified "{keyword || 'Senior Lead'}" Roles Matching Your Preferences</span>
                   </div>
                 </div>
 
@@ -1457,7 +1457,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
                         <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-semibold">
-                          Min: {minSalary > 0 ? `${salaryCurrency === 'NGN' ? '₦' : '$'}${minSalary.toLocaleString()}/mo` : 'Market Baseline'}
+                          Min: {minSalary > 0 ? `${salaryCurrency === 'NGN' ? 'â‚¦' : '$'}${minSalary.toLocaleString()}/mo` : 'Market Baseline'}
                         </span>
                         <span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-semibold">
                           Sizes: {selectedCompanySizes.length > 0 ? selectedCompanySizes.join(', ') : 'All Scales'}
@@ -1471,7 +1471,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
 
                   {/* Salary Trend Alert Digest in Email Preview */}
                   {salaryTrendAlert && (
-                    <div className="p-3.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-slate-850 border border-emerald-300 dark:border-emerald-800 text-[11px] space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-slate-900 border border-emerald-300 dark:border-emerald-800 text-[11px] space-y-1.5">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5 font-bold text-emerald-900 dark:text-emerald-200">
                           <TrendingUp className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -1482,7 +1482,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                         </span>
                       </div>
                       <p className="text-slate-700 dark:text-slate-300 leading-snug">
-                        The verified median benchmark for <strong>{targetRoleOrIndustry || keyword || 'Target Role'}</strong> shifted from <strong>{salaryCurrency === 'USD' ? '$7,050/mo' : '₦1,738,000/mo'}</strong> to <strong>{salaryCurrency === 'USD' ? '$7,500/mo' : '₦1,850,000/mo'}</strong> over the last quarter.
+                        The verified median benchmark for <strong>{targetRoleOrIndustry || keyword || 'Target Role'}</strong> shifted from <strong>{salaryCurrency === 'USD' ? '$7,050/mo' : 'â‚¦1,738,000/mo'}</strong> to <strong>{salaryCurrency === 'USD' ? '$7,500/mo' : 'â‚¦1,850,000/mo'}</strong> over the last quarter.
                       </p>
                     </div>
                   )}
@@ -1508,7 +1508,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                                 </span>
                               </div>
                               <span className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
-                                {job.companyName} · {job.location} · {job.workArrangement}
+                                {job.companyName} Â· {job.location} Â· {job.workArrangement}
                               </span>
                             </div>
                             <span className="font-extrabold text-[#2563EB] dark:text-blue-400 text-xs tabular-nums">
@@ -1530,7 +1530,7 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                                   key={badgeId}
                                   className="text-[9px] font-medium px-1.5 py-0.2 rounded bg-white dark:bg-slate-700 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800"
                                 >
-                                  ✓ {meta.shortTag}
+                                  âœ“ {meta.shortTag}
                                 </span>
                               );
                             })}
@@ -1565,11 +1565,11 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                       <button onClick={() => setActiveTab('manage')} className="hover:underline cursor-pointer">
                         Manage Alert Preferences
                       </button>
-                      <span>·</span>
+                      <span>Â·</span>
                       <button onClick={() => onClose()} className="hover:underline cursor-pointer">
                         Unsubscribe
                       </button>
-                      <span>·</span>
+                      <span>Â·</span>
                       <span>NextSoftHR Nigeria Ltd, Victoria Island, Lagos</span>
                     </div>
                   </div>

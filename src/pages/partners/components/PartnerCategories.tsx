@@ -474,14 +474,14 @@ export const PartnerCategories: React.FC<PartnerCategoriesProps> = ({
                 <div>
                   
                   {/* Top Bar: Group Tag & Visual Partner Tier Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-blue-950 text-slate-700 dark:text-blue-300 border border-slate-200 dark:border-blue-800 truncate max-w-[110px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-blue-950 text-slate-700 dark:text-blue-300 border border-slate-200 dark:border-blue-800 whitespace-nowrap">
                       {cat.group}
                     </span>
 
                     {/* Dynamic Visual Partner Tier Badge with CSS Shimmer Hover Animation */}
                     <div 
-                      className={`shimmer-badge-container inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold border transition-all duration-300 ${catTierMeta.badgeContainerClass} ${catTierMeta.glowHoverClass}`}
+                      className={`shimmer-badge-container inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold border transition-all duration-300 ${catTierMeta.badgeContainerClass} ${catTierMeta.glowHoverClass}`}
                       title={`${catTierMeta.label} - ${catTierMeta.commission}`}
                     >
                       <CatTierIcon className={`w-3 h-3 ${catTierMeta.accentTextClass}`} />
@@ -516,7 +516,7 @@ export const PartnerCategories: React.FC<PartnerCategoriesProps> = ({
                 <div>
                   {/* Category Best Fit */}
                   <div className="pt-3 border-t border-slate-200 dark:border-blue-900/60 mb-3">
-                    <span className="text-[11px] text-slate-600 dark:text-blue-200/80 font-medium block truncate" title={cat.bestFit}>
+                    <span className="text-[11px] text-slate-600 dark:text-blue-200/80 font-medium block" title={cat.bestFit}>
                       <strong className="text-slate-500 dark:text-slate-400">Best fit:</strong> {cat.bestFit}
                     </span>
                   </div>

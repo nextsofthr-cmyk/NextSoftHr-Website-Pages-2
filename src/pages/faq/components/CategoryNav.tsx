@@ -105,7 +105,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({
                   isActive
                     ? 'bg-blue-50/80 dark:bg-blue-950/60 border-blue-600 dark:border-blue-500 ring-2 ring-blue-600/20 shadow-xs'
                     : isAI
-                    ? 'bg-slate-900 dark:bg-[#080E1E] text-white border-slate-800 dark:border-slate-750 hover:border-lime-400'
+                    ? 'bg-slate-900 dark:bg-[#080E1E] text-white border-slate-800 dark:border-slate-700 hover:border-lime-400'
                     : 'bg-white dark:bg-[#0F1D3D] hover:bg-slate-50/80 dark:hover:bg-[#162752] border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/50'
                 }`}
               >
