@@ -140,8 +140,8 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-lime-400 shrink-0" />
-                <a href="tel:+2349158482622" className="hover:text-white transition-colors">
-                  +2349158482622
+                <a href="tel:+2348152840762" className="hover:text-white transition-colors">
+                  +2348152840762
                 </a>
               </div>
             </div>

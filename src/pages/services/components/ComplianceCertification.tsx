@@ -295,7 +295,7 @@ export const ComplianceCertification: React.FC<ComplianceCertificationProps> = (
               </button>
 
               <a
-                href="https://wa.me/2349158482622?text=Hello%20NextSofthr%20DPO%20Team%2C%20we%20require%20your%20ISO%2027001%20and%20NDPR%20compliance%20documentation%20for%20our%20enterprise%20procurement%20audit."
+                href="https://wa.me/2348152840762?text=Hello%20NextSofthr%20DPO%20Team%2C%20we%20require%20your%20ISO%2027001%20and%20NDPR%20compliance%20documentation%20for%20our%20enterprise%20procurement%20audit."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2 px-3 rounded-xl bg-white dark:bg-blue-950/60 hover:bg-slate-100 dark:hover:bg-blue-900 text-slate-700 dark:text-slate-300 font-semibold text-[11px] border border-slate-200 dark:border-blue-800 flex items-center justify-center gap-1.5 transition-colors"

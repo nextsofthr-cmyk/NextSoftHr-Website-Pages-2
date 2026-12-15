@@ -826,7 +826,7 @@ export const FAQ_LIST: FAQItem[] = [
   {
     id: 18,
     question: 'Can I contact sales for enterprise requirements?',
-    answer: 'Yes. Our enterprise sales and solutions engineering team is available to discuss custom workflows, custom multi-country payroll rules, dedicated infrastructure, and tailored agreements. Contact us via phone (+2349158482622) or click Contact Sales.',
+    answer: 'Yes. Our enterprise sales and solutions engineering team is available to discuss custom workflows, custom multi-country payroll rules, dedicated infrastructure, and tailored agreements. Contact us via phone (+2348152840762) or click Contact Sales.',
     category: 'General',
   },
   {

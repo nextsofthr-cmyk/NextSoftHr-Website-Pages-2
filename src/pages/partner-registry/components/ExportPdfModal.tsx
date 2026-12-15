@@ -195,7 +195,7 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
 
                 <div className="text-right text-[10px] text-slate-300 leading-tight">
                   <div className="text-[#c8f526] font-bold">www.nextsofthr.org</div>
-                  <div>Tel: +234 915 848 2622</div>
+                  <div>Tel: +234 815 284 0762</div>
                   <div>partners@nextsofthr.org</div>
                 </div>
               </div>

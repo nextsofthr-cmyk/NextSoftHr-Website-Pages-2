@@ -93,7 +93,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenDemo, onOpenGetStarted
               {/* Direct Reach Card */}
               <div className="bg-slate-950/70 backdrop-blur-md rounded-2xl p-5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <a
-                  href="tel:+2349158482622"
+                  href="tel:+2348152840762"
                   className="flex items-center gap-3 text-left hover:text-[#84CC16] transition-colors"
                 >
                   <div className="w-10 h-10 rounded-xl bg-[#0256C4] text-white flex items-center justify-center shrink-0">
@@ -101,7 +101,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenDemo, onOpenGetStarted
                   </div>
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Call Us Directly</div>
-                    <div className="text-sm font-extrabold text-white">+234 915 848 2622</div>
+                    <div className="text-sm font-extrabold text-white">+234 815 284 0762</div>
                   </div>
                 </a>
 

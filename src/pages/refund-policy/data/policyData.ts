@@ -35,7 +35,7 @@ export const POLICY_META = {
   companyName: 'NextSoftHR',
   website: 'www.nextsofthr.org',
   websiteUrl: 'https://www.nextsofthr.org',
-  phone: '+2349158482622',
+  phone: '+2348152840762',
   email: 'billing@nextsofthr.org',
   partnerEmail: 'partners@nextsofthr.org',
   supportHours: 'Monday – Friday, 8:00 AM – 6:00 PM (WAT / UTC+1) with 24/7 Priority SLA for Enterprise Tier',
@@ -331,7 +331,7 @@ export const POLICY_SECTIONS: PolicySection[] = [
     subsections: [
       {
         subtitle: 'Obligation of Good-Faith Consultation',
-        body: 'Customers agree to contact billing@nextsofthr.org or call our billing desk at +2349158482622 with invoice numbers and transaction proofs before filing a dispute or chargeback with their credit card issuer, bank, or payment facilitator. Most discrepancies are audited and reconciled within two to three (2–3) business days without adversarial friction.',
+        body: 'Customers agree to contact billing@nextsofthr.org or call our billing desk at +2348152840762 with invoice numbers and transaction proofs before filing a dispute or chargeback with their credit card issuer, bank, or payment facilitator. Most discrepancies are audited and reconciled within two to three (2–3) business days without adversarial friction.',
       },
       {
         subtitle: 'Consequences of Unjustified or Fraudulent Chargebacks',
@@ -812,7 +812,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-12',
     category: 'Billing',
     question: 'What happens if I dispute a payment?',
-    answer: 'We strongly urge customers to contact our billing team (+2349158482622 / billing@nextsofthr.org) before filing a bank dispute or credit card chargeback. Most billing issues can be resolved amicably in 24–48 hours. Submitting fraudulent, unsubstantiated, or abusive chargebacks may lead to immediate account suspension and recovery of dispute fees.',
+    answer: 'We strongly urge customers to contact our billing team (+2348152840762 / billing@nextsofthr.org) before filing a bank dispute or credit card chargeback. Most billing issues can be resolved amicably in 24–48 hours. Submitting fraudulent, unsubstantiated, or abusive chargebacks may lead to immediate account suspension and recovery of dispute fees.',
   },
   {
     id: 'faq-13',

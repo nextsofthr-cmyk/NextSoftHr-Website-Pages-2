@@ -80,11 +80,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold uppercase text-slate-400 dark:text-slate-500">{t.contact.phoneLabel}</span>
                   <a
-                    href="tel:+2349158482622"
+                    href="tel:+2348152840762"
                     className="font-mono font-bold text-slate-800 dark:text-slate-200 hover:text-[#0A3B7B] dark:hover:text-[#38BDF8] flex items-center gap-1.5 tabular-nums"
                   >
                     <Phone className="w-4 h-4 text-[#84CC16]" />
-                    <span>+2349158482622</span>
+                    <span>+2348152840762</span>
                   </a>
                 </div>
               </div>

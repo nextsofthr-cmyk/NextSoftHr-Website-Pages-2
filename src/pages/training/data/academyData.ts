@@ -16,9 +16,9 @@ export const BRAND_INFO = {
   slogan: 'Powering People. Driving Businesses.',
   website: 'www.nextsofthr.org',
   websiteUrl: 'https://www.nextsofthr.org',
-  phone: '+2349158482622',
-  phoneDisplay: '+234 915 848 2622',
-  whatsappUrl: 'https://wa.me/2349158482622?text=Hello%20NextSoftHR%20Academy%2C%20I%20would%20like%20to%20inquire%20about%20your%20training%20courses',
+  phone: '+2348152840762',
+  phoneDisplay: '+234 815 284 0762',
+  whatsappUrl: 'https://wa.me/2348152840762?text=Hello%20NextSoftHR%20Academy%2C%20I%20would%20like%20to%20inquire%20about%20your%20training%20courses',
   email: 'training@nextsofthr.org',
   address: 'Victoria Island, Lagos, Nigeria & Global Digital Hub',
 };
@@ -202,7 +202,7 @@ export const COURSES: Course[] = [
       photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
       bio: 'Over 14 years driving enterprise human resource systems and modern talent management.',
     },
-    image: 'https://mehedi.asiandevelopers.com/demo/rosano/assets/images/blog/blog-v1-1.jpg',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
     description: 'Build a solid grounding in contemporary human resources: contracts, employee lifecycles, essential policies, and day-to-day HR operations.',
     longOverview:
       'This course delivers an immersive, practical foundation for anyone entering human resources or seeking structured operational competence. Designed for HR coordinators, office managers, and entrepreneurs, it blends fundamental labor standards with practical tools in the NextSoftHR platform ecosystem.',
@@ -1497,7 +1497,7 @@ export const FAQS = [
   },
   {
     q: 'How do I contact the training team?',
-    a: 'You can reach our dedicated training advisors directly via phone/WhatsApp at +2349158482622, email us at training@nextsofthr.org, or submit an inquiry through our Corporate Training Request form.',
+    a: 'You can reach our dedicated training advisors directly via phone/WhatsApp at +2348152840762, email us at training@nextsofthr.org, or submit an inquiry through our Corporate Training Request form.',
   },
 ];
 

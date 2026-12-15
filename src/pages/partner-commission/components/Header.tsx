@@ -61,11 +61,11 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
           <span className="text-slate-300 dark:text-slate-700">•</span>
           <a
-            href="tel:+2349158482622"
+            href="tel:+2348152840762"
             className="flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors"
           >
             <Phone className="w-3 h-3 text-blue-600 dark:text-cyan-400" />
-            <span>+2349158482622</span>
+            <span>+2348152840762</span>
           </a>
         </div>
       </div>

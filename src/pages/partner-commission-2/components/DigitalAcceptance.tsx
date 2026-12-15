@@ -479,7 +479,7 @@ export const DigitalAcceptance: React.FC<{ onPrint: () => void }> = ({ onPrint }
                   Title: Director of Global Channel Operations & Strategic Alliances
                 </div>
                 <div className="text-[10px] text-slate-500 font-mono mt-0.5">
-                  Web: www.nextsofthr.org • Phone: +2349158482622
+                  Web: www.nextsofthr.org • Phone: +2348152840762
                 </div>
               </div>
             </div>

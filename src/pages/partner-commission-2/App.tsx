@@ -148,11 +148,11 @@ export default function App() {
               </a>
               <span className="text-slate-700">•</span>
               <a 
-                href="tel:+2349158482622" 
+                href="tel:+2348152840762" 
                 className="flex items-center gap-1.5 text-slate-300 hover:text-cyan-400 transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-cyan-400" />
-                <span>+2349158482622</span>
+                <span>+2348152840762</span>
               </a>
             </div>
           </div>

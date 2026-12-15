@@ -223,7 +223,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
               We will contact you at <span className="font-semibold text-slate-900 dark:text-white">{formData.phone}</span> / {formData.workEmail} shortly.
             </p>
             <div className="p-4 bg-blue-50 dark:bg-blue-950/80 rounded-2xl text-xs text-[#0256C4] dark:text-[#84CC16] font-medium max-w-sm mx-auto border border-transparent dark:border-blue-800">
-              Direct telephone inquiries: <span className="font-bold">+234 915 848 2622</span>
+              Direct telephone inquiries: <span className="font-bold">+234 815 284 0762</span>
             </div>
             <button
               onClick={() => {
@@ -303,7 +303,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+234 915 848 2622"
+                      placeholder="+234 815 284 0762"
                       className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-blue-800 bg-white dark:bg-[#07182E] text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0256C4] dark:focus:ring-[#84CC16] focus:outline-none"
                     />
                   </div>
@@ -368,7 +368,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
               </div>
 
               <p className="text-[11px] text-slate-400 dark:text-slate-400 text-center">
-                Need urgent onboarding? Call <span className="text-slate-700 dark:text-slate-200 font-bold">+234 915 848 2622</span>.
+                Need urgent onboarding? Call <span className="text-slate-700 dark:text-slate-200 font-bold">+234 815 284 0762</span>.
               </p>
             </form>
           </div>

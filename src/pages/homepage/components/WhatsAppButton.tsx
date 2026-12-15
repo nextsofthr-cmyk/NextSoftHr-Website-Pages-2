@@ -29,7 +29,7 @@ const INQUIRY_TEMPLATES = [
 ];
 
 export const WhatsAppButton = ({
-  salesPhoneNumber = '15552347890',
+  salesPhoneNumber = '2348152840762',
   defaultMessage = "Hi MsmeBooks Sales Team, I have an inquiry about the NextSofthr platform and would like to learn more."
 }: WhatsAppButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);

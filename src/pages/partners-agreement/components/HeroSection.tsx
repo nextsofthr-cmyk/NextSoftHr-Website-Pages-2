@@ -145,7 +145,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
                   <div className="p-3 rounded-lg bg-slate-800/60 border border-slate-700/50">
                     <span className="text-slate-400 block mb-1">Global Support Phone</span>
-                    <span className="text-white font-semibold block text-sm">+2349158482622</span>
+                    <span className="text-white font-semibold block text-sm">+2348152840762</span>
                     <span className="text-slate-400 text-[11px] block mt-0.5">24/7 Channel Desk</span>
                   </div>
                 </div>

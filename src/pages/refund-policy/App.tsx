@@ -120,7 +120,7 @@ export default function App() {
           <NextSoftLogo size="lg" showTagline />
           <div className="text-right text-xs text-slate-600 space-y-0.5">
             <div className="font-bold text-slate-900 text-sm">Official Commercial Policy Document</div>
-            <div>www.nextsofthr.org | +2349158482622</div>
+            <div>www.nextsofthr.org | +2348152840762</div>
             <div>Effective: {POLICY_META.effectiveDate} | Version: {POLICY_META.version}</div>
           </div>
         </div>

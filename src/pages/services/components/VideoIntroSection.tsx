@@ -599,7 +599,7 @@ export const VideoIntroSection: React.FC<VideoIntroSectionProps> = ({
               </div>
 
               <a
-                href="https://wa.me/2349158482622?text=Hello%20NextSofthr%20Team%2C%20I%20just%20watched%20your%20video%20introduction%20and%20would%20like%20to%20schedule%20a%20personalized%20walkthrough."
+                href="https://wa.me/2348152840762?text=Hello%20NextSofthr%20Team%2C%20I%20just%20watched%20your%20video%20introduction%20and%20would%20like%20to%20schedule%20a%20personalized%20walkthrough."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2 px-3 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 font-semibold text-[11px] border border-emerald-800 flex items-center justify-center gap-1.5 transition-colors"

@@ -739,7 +739,7 @@ export const ClientSpotlight: React.FC<ClientSpotlightProps> = ({
                   </button>
 
                   <a
-                    href={`https://wa.me/2349158482622?text=Hello%20NextSofthr%20Team%2C%20I%20saw%20the%20case%20study%20for%20${encodeURIComponent(activeLeader.company)}%20and%20would%20like%20to%20learn%20how%20you%20can%20do%20the%20same%20for%20our%20business.`}
+                    href={`https://wa.me/2348152840762?text=Hello%20NextSofthr%20Team%2C%20I%20saw%20the%20case%20study%20for%20${encodeURIComponent(activeLeader.company)}%20and%20would%20like%20to%20learn%20how%20you%20can%20do%20the%20same%20for%20our%20business.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/15 transition-all flex items-center gap-1.5"

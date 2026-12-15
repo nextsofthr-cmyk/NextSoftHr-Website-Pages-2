@@ -690,7 +690,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Direct Call Button */}
                   <a
-                    href="tel:+2349158482622"
+                    href="tel:+2348152840762"
                     id="btn-direct-call"
                     className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 hover:border-blue-300 text-blue-950 transition-all group shadow-2xs"
                   >
@@ -703,7 +703,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                           <span>Direct Call</span>
                         </div>
                         <div className="text-[11px] font-semibold text-blue-700 truncate">
-                          +234 915 848 2622
+                          +234 815 284 0762
                         </div>
                       </div>
                     </div>
@@ -711,7 +711,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
 
                   {/* WhatsApp Direct Message Button */}
                   <a
-                    href="https://wa.me/2349158482622?text=Hello%20NextSoftHR%20Outsourcing%20Team%2C%20I%20would%20like%20to%20talk%20to%20an%20outsourcing%20expert."
+                    href="https://wa.me/2348152840762?text=Hello%20NextSoftHR%20Outsourcing%20Team%2C%20I%20would%20like%20to%20talk%20to%20an%20outsourcing%20expert."
                     target="_blank"
                     rel="noopener noreferrer"
                     id="btn-whatsapp-direct"
@@ -726,7 +726,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                           WhatsApp Direct Message
                         </div>
                         <div className="text-[11px] font-medium text-emerald-700 truncate">
-                          +234 915 848 2622
+                          +234 815 284 0762
                         </div>
                       </div>
                     </div>

@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-lime-400 shrink-0" />
-                <span>+2349158482622</span>
+                <span>+2348152840762</span>
               </div>
             </div>
 

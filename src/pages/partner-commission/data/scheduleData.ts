@@ -1227,7 +1227,7 @@ Commercial rates, eligibility criteria, payment procedures and program rules may
 The final document should be reviewed and approved by qualified legal and tax professionals in the relevant jurisdictions before implementation.
 
 © 2026 NextSoftHR. All Rights Reserved.
-Website: www.nextsofthr.org | Phone: +2349158482622
+Website: www.nextsofthr.org | Phone: +2348152840762
 Tagline: Powering People. Driving Businesses.`,
     tags: ['legal notice', 'disclaimer', 'copyright', 'jurisdiction'],
     highlightBadge: 'Official Legal Notice'

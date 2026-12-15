@@ -354,7 +354,7 @@ export const ElectronicAcceptanceModal: React.FC<ElectronicAcceptanceModalProps>
                     <input
                       type="tel"
                       required
-                      placeholder="+234 915 848 2622"
+                      placeholder="+234 815 284 0762"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0A1A30] border border-slate-200 dark:border-white/10 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-600 dark:focus:border-blue-400 focus:bg-white dark:focus:bg-[#0A1A30]"

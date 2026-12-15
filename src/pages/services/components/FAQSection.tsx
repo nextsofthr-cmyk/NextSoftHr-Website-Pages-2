@@ -103,11 +103,11 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenDemo, onOpenGetSta
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="tel:+2349158482622"
+              href="tel:+2348152840762"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0D2644] hover:bg-slate-200 dark:hover:bg-blue-900 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
             >
               <Phone className="w-4 h-4 text-[#84CC16]" />
-              <span>Call Us: +234 915 848 2622</span>
+              <span>Call Us: +234 815 284 0762</span>
             </a>
             <button
               onClick={onOpenDemo}

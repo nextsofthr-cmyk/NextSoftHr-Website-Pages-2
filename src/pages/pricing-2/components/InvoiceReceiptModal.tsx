@@ -135,7 +135,7 @@ export const InvoiceReceiptModal: React.FC<InvoiceReceiptModalProps> = ({
               <div className="text-xs text-slate-500 dark:text-slate-400 space-y-0.5 leading-relaxed">
                 <p>{tx("Tax Identification Number (TIN): 24891048-0001")}</p>
                 <p>{tx("Pan-African Headquarters • MsmeBooks Tech Center")}</p>
-                <p>{tx("Hotline: +234 915 848 2622 • billing@nextsofthr.org")}</p>
+                <p>{tx("Hotline: +234 815 284 0762 • billing@nextsofthr.org")}</p>
               </div>
             </div>
 

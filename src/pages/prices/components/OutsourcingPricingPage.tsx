@@ -289,12 +289,12 @@ export const OutsourcingPricingPage: React.FC<OutsourcingPricingPageProps> = ({
               Need a bespoke outsourcing agreement across multiple Nigerian states or countries?
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Speak directly with our outsourcing desk on <strong>+234 915 848 2622</strong> or request a tailored volume proposal.
+              Speak directly with our outsourcing desk on <strong>+234 815 284 0762</strong> or request a tailored volume proposal.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href="tel:+2349158482622"
+              href="tel:+2348152840762"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
             >
               <Phone className="w-4 h-4 text-[#0265DC] dark:text-[#A3E635]" />

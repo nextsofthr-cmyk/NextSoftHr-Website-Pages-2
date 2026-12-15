@@ -244,7 +244,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
               </button>
 
               <a
-                href={`https://wa.me/2349158482622?text=Hello%20NextSofthr%20Team,%20I%20would%20like%20to%20book%20a%20live%20product%20demo.`}
+                href={`https://wa.me/2348152840762?text=Hello%20NextSofthr%20Team,%20I%20would%20like%20to%20book%20a%20live%20product%20demo.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 px-4 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
@@ -336,7 +336,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </a>
 
               <a
-                href={`https://wa.me/2349158482622?text=Hello%20NextSofthr%20Team,%20I%20would%20like%20to%20learn%20more%20about%20your%20HR%20and%20Payroll%20platform.`}
+                href={`https://wa.me/2348152840762?text=Hello%20NextSofthr%20Team,%20I%20would%20like%20to%20learn%20more%20about%20your%20HR%20and%20Payroll%20platform.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/60 border border-emerald-100 dark:border-emerald-800/40 transition-colors text-emerald-900 dark:text-emerald-300"

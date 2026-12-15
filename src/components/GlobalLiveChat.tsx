@@ -274,7 +274,7 @@ export const GlobalLiveChat = () => {
     // Context-aware response simulation
     setTimeout(() => {
       setIsTyping(false);
-      let reply = "Thank you for providing that detail. Our support engineers have received your inquiry. If you need urgent assistance, feel free to use the 'Submit Ticket' tab or call our direct hotline at +1 (800) 555-6398.";
+      let reply = "Thank you for providing that detail. Our support engineers have received your inquiry. If you need urgent assistance, feel free to use the 'Submit Ticket' tab or call our direct hotline at +234 815 284 0762.";
       
       const lower = text.toLowerCase();
       if (lower.includes('price') || lower.includes('cost') || lower.includes('plan')) {
@@ -284,7 +284,7 @@ export const GlobalLiveChat = () => {
       } else if (lower.includes('tax') || lower.includes('payroll') || lower.includes('salary')) {
         reply = "Our payroll engine updates automated tax tables and statutory compliance monthly. It includes one-click payslip distribution via web and mobile ESS!";
       } else if (lower.includes('whatsapp') || lower.includes('phone') || lower.includes('call')) {
-        reply = "You can chat with our support team on WhatsApp at +1 555 234 7890 or request an instant callback by opening the 'Contact Agents' tab!";
+        reply = "You can chat with our support team on WhatsApp at +234 815 284 0762 or request an instant callback by opening the 'Contact Agents' tab!";
       }
 
       const agentMsg: ChatMessage = {
@@ -322,7 +322,7 @@ export const GlobalLiveChat = () => {
 
   const openWhatsApp = () => {
     const text = encodeURIComponent("Hi NextSofthr Support Team, I am requesting immediate support assistance with our platform.");
-    window.open(`https://wa.me/15552347890?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/2348152840762?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   const filteredArticles = KNOWLEDGE_BASE.filter(item => 
@@ -657,7 +657,7 @@ export const GlobalLiveChat = () => {
                       </button>
 
                       <a
-                        href="tel:18005556398"
+                        href="tel:+2348152840762"
                         className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/80 hover:border-blue-400 text-left transition-all group"
                       >
                         <div className="flex items-center justify-between mb-1">
@@ -667,7 +667,7 @@ export const GlobalLiveChat = () => {
                           <Phone className="w-3.5 h-3.5 text-blue-600" />
                         </div>
                         <p className="text-[10px] text-blue-700 dark:text-blue-400">
-                          +1 (800) 555-6398 (Toll Free)
+                          +234 815 284 0762
                         </p>
                       </a>
                     </div>

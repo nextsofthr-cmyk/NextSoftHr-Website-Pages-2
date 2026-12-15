@@ -739,10 +739,10 @@ export const PolicyContent: React.FC<PolicyContentProps> = ({
               <div className="space-y-1">
                 <span className="text-blue-200 block text-[11px]">{t.policy.sec16.hotlineLabel}</span>
                 <a
-                  href="tel:+2349158482622"
+                  href="tel:+2348152840762"
                   className="text-white hover:text-[#84CC16] font-semibold block"
                 >
-                  +2349158482622
+                  +2348152840762
                 </a>
               </div>
             </div>
