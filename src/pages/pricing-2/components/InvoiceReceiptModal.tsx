@@ -121,21 +121,20 @@ export const InvoiceReceiptModal: React.FC<InvoiceReceiptModalProps> = ({
           {/* Header row: Branding & Invoice Title */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800">
             <div>
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0265DC] to-[#004DB3] flex items-center justify-center text-white font-bold text-lg shadow-sm">
-                  N
-                </div>
-                <div>
-                  <span className="font-display font-extrabold text-xl text-[#0B132B] dark:text-white print:text-black">Next<span className="text-[#0265DC]">Soft</span>
-                    <span className="text-[#65A30D] dark:text-[#A3E635]">hr</span>
-                  </span>
-                  <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">{tx("Enterprise Cloud Technologies Ltd")}</div>
+              <div className="flex items-center gap-3 mb-2">
+                <img
+                  src="/next-soft-logo.png"
+                  alt="NextSoftHr — Powering People. Driving Businesses"
+                  className="h-9 w-auto object-contain"
+                />
+                <div className="font-display font-extrabold text-sm sm:text-base text-[#0B132B] dark:text-white print:text-black">
+                  {tx("Next Software & Technology Ltd.")}
                 </div>
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 space-y-0.5 leading-relaxed">
-                <p>{tx("Tax Identification Number (TIN): 24891048-0001")}</p>
-                <p>{tx("Pan-African Headquarters • MsmeBooks Tech Center")}</p>
-                <p>{tx("Hotline: +234 815 284 0762 • billing@nextsofthr.org")}</p>
+                <p>{tx("Tax Identification Number (TIN): 2622492766059")}</p>
+                <p>{tx("Ikeja Lagos, Nigeria. Pan-African Headquarters")}</p>
+                <p>{tx("Hotlines/WhatsApp: +2349158482622 • billing@nextsofthr.org")}</p>
               </div>
             </div>
 

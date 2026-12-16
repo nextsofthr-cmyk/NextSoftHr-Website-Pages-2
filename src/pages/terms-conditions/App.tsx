@@ -9,7 +9,7 @@ import { PrivacyModal } from './components/PrivacyModal';
 import { ContactModal } from './components/ContactModal';
 import { TERMS_SECTIONS } from './data/termsData';
 import { useLanguage, LanguageProvider } from './i18n/LanguageContext';
-import { ArrowUp, ChevronRight, ShieldCheck, Scale, Search, Check } from 'lucide-react';
+import { ChevronRight, ShieldCheck, Scale, Search, Check } from 'lucide-react';
 import { isPanelScrolling, scrollToSection, usePinnedScrollPanel } from '../../utils/scrollPanel';
 import { useTheme } from '../homepage/context/ThemeContext';
 
@@ -22,7 +22,6 @@ function TermsContentPage() {
   const [counselMode, setCounselMode] = useState(false);
   const [activeId, setActiveId] = useState(TERMS_SECTIONS[0].id);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [showBackToTop, setShowBackToTop] = useState(false);
 
   // Modals
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
@@ -36,13 +35,11 @@ function TermsContentPage() {
     const panel = document.getElementById(TERMS_PANEL_ID);
 
     const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollTop;
       // Reading progress follows the content panel on desktop, the window on mobile
       const scroller = isPanelScrolling(panel) ? panel : document.documentElement;
       const scrollable = scroller.scrollHeight - scroller.clientHeight;
       const scroll = scrollable > 0 ? (scroller.scrollTop / scrollable) * 100 : 0;
       setScrollProgress(Math.min(100, Math.max(0, scroll)));
-      setShowBackToTop(totalScroll > 500);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -114,10 +111,6 @@ function TermsContentPage() {
   const handleSelectSection = (id: string) => {
     setActiveId(id);
     scrollToSection(id, TERMS_PANEL_ID, 112);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -214,20 +207,6 @@ function TermsContentPage() {
         </div>
         </div>
       </main>
-
-      {/* Floating Back to Top Button (positioned neatly above the Live Chat button) */}
-      {showBackToTop && (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="fixed bottom-22 right-6 z-40 p-2.5 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-md hover:shadow-lg transition-all focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 no-print cursor-pointer active:scale-95"
-          title={t.floatingBackToTop}
-          aria-label={t.floatingBackToTop}
-        >
-          <ArrowUp className="w-4 h-4" />
-        </button>
-      )}
-
 
       {/* Premium Multi-Column SaaS Footer */}
       <Footer

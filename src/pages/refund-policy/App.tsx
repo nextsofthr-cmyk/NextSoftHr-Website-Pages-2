@@ -18,7 +18,7 @@ import { LegalDocModal } from './components/LegalDocModal';
 import { POLICY_SECTIONS, POLICY_META } from './data/policyData';
 import { NextSoftLogo } from './components/NextSoftLogo';
 import { SupportedLanguage, TRANSLATIONS } from './data/translations';
-import { ArrowUp, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { getReadingLine, usePinnedScrollPanel } from '../../utils/scrollPanel';
 import { useTheme } from '../homepage/context/ThemeContext';
 import { useLanguage as useGlobalLanguage } from '../homepage/context/LanguageContext';
@@ -30,7 +30,6 @@ export default function App() {
   const [refundModalOpen, setRefundModalOpen] = useState(false);
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
   const [legalDocType, setLegalDocType] = useState<'terms' | 'privacy' | null>(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Shared Global Language state (synced with GlobalHeader/GlobalFooter)
   const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
@@ -53,8 +52,6 @@ export default function App() {
     const panel = document.getElementById(POLICY_PANEL_ID);
 
     const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-
       // Find current section in view (content panel on desktop, window on mobile)
       const readingLine = getReadingLine(POLICY_PANEL_ID, 200);
       for (const section of POLICY_SECTIONS) {
@@ -79,10 +76,6 @@ export default function App() {
 
   const handlePrint = () => {
     window.print();
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleActionClick = (actionType: string) => {
@@ -265,20 +258,6 @@ export default function App() {
         onOpenPartnerModal={() => setPartnerModalOpen(true)}
         currentLang={currentLang}
       />
-
-      {/* Floating Back to Top Button */}
-      {showScrollTop && (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="fixed bottom-22 right-6 z-30 p-2.5 bg-white dark:bg-[#1E293B] text-[#0A3B7B] dark:text-[#38BDF8] border border-slate-200 dark:border-slate-700 rounded-full shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-[#0A3B7B] dark:hover:border-slate-600 transition-all focus:outline-none focus:ring-2 focus:ring-[#84CC16]"
-          aria-label="Back to top"
-          title="Back to top"
-        >
-          <ArrowUp className="w-4 h-4 text-[#84CC16]" />
-        </button>
-      )}
-
 
       {/* Interactive Modals */}
       <RefundRequestModal

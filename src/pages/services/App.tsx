@@ -25,7 +25,6 @@ import { HRSavingsCalculator } from './components/HRSavingsCalculator';
 import { FAQSection } from './components/FAQSection';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
-import { ScrollToTop } from './components/ScrollToTop';
 import { ServiceModal, IndustryModal, DemoModal, GetStartedModal } from './components/Modals';
 import { ThemeProvider } from './context/ThemeContext';
 import { ServiceItem, IndustryItem } from './types';
@@ -147,8 +146,6 @@ function ServicesContent() {
 
 
 
-      {/* Dynamic Scroll to Top Navigation Button */}
-      <ScrollToTop />
     </div>
   );
 }

@@ -35,10 +35,12 @@ export const PrintDocument: React.FC<PrintDocumentProps> = ({ onClose }) => {
       <div className="max-w-4xl mx-auto space-y-8 bg-white text-slate-900 leading-relaxed text-sm">
         {/* Document Header */}
         <div className="border-b-2 border-slate-900 pb-6 space-y-2">
-          <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-black tracking-tight text-slate-950 uppercase">
-              NextSoftHR
-            </h1>
+          <div className="flex items-center justify-between gap-4">
+            <img
+              src="/next-soft-logo.png"
+              alt="NextSoftHr — Powering People. Driving Businesses"
+              className="h-10 w-auto object-contain"
+            />
             <span className="text-xs font-mono font-semibold px-2 py-1 rounded bg-slate-100 border border-slate-300">
               Schedule Version: 1.0
             </span>

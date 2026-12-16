@@ -151,7 +151,7 @@ export const OutsourcingSubHeader: React.FC<OutsourcingSubHeaderProps> = ({
   }, []);
 
   return (
-    <div className="sticky top-0 z-30 bg-white/95 dark:bg-[#07132F]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-blue-900/60 shadow-xs transition-colors">
+    <div className="relative z-30 bg-white/95 dark:bg-[#07132F]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-blue-900/60 shadow-xs transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3">
         {/* Left: Breadcrumbs navigation */}
         <div className="flex items-center gap-2 min-w-0">

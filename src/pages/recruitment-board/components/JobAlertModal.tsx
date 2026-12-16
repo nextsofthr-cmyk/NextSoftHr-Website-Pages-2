@@ -1425,14 +1425,11 @@ export const JobAlertModal: React.FC<JobAlertModalProps> = ({
                 <div className="p-6 space-y-5 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
                   {/* Brand Wordmark */}
                   <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-[#142B4A] dark:bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
-                        N
-                      </div>
-                      <span className="font-extrabold text-base text-[#142B4A] dark:text-white">
-                        NextSoft<span className="text-[#2563EB] dark:text-blue-400">HR</span>
-                      </span>
-                    </div>
+                    <img
+                      src="/next-soft-logo.png"
+                      alt="NextSoftHr — Powering People. Driving Businesses"
+                      className="h-8 w-auto object-contain"
+                    />
                     <span className="text-[10px] text-slate-400 uppercase tracking-widest font-mono">
                       Smart Career Alert Digest
                     </span>

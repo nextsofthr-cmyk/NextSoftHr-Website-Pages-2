@@ -165,9 +165,9 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   ].some(p => location.pathname.startsWith(p));
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all">
-      {/* Top micro announcement bar */}
-      <div className="bg-slate-900 text-white text-xs py-1.5 border-b border-slate-800">
+    <>
+      {/* Top micro announcement bar (scrolls away naturally, not sticky) */}
+      <div className="bg-slate-900 text-white text-xs py-1.5 border-b border-slate-800 w-full shrink-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="bg-lime-400 text-slate-950 font-extrabold px-1.5 py-0.5 rounded text-[10px] tracking-wide uppercase">
@@ -197,12 +197,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
         </div>
       </div>
 
-      {/* Main navigation bar */}
-      <div className={`transition-all duration-200 ${
-        isScrolled 
-          ? 'bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 dark:border-slate-800 py-2.5' 
-          : 'bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 py-3.5'
-      }`}>
+      {/* Main sticky navigation bar (sticky for both desktop & mobile) */}
+      <header
+        className={`sticky top-0 z-50 w-full shrink-0 transition-all duration-200 ${
+          isScrolled
+            ? 'bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 dark:border-slate-800 py-2.5'
+            : 'bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 py-3.5'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 xl:gap-3">
           
           {/* Brand Logo (Clicking opens Homepage) */}
@@ -593,7 +595,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Mobile Navigation Drawer (portaled so the blurred header can't trap position:fixed) */}
       {typeof document !== 'undefined' && createPortal(
@@ -766,6 +768,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
         isOpen={localGetStartedOpen}
         onClose={() => setLocalGetStartedOpen(false)}
       />
-    </header>
+    </>
   );
 };

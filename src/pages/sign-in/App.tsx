@@ -92,7 +92,7 @@ function SignInContent() {
       className="min-h-screen w-full bg-slate-50 dark:bg-[#08101e] flex flex-col antialiased text-[#0b1528] dark:text-slate-100 selection:bg-[#caff33] selection:text-[#003366] relative transition-colors duration-200"
     >
       {/* Mobile Top Brand Header (Shown only on small screens < lg) */}
-      <header className="lg:hidden w-full bg-gradient-to-r from-[#002244] via-[#003366] to-[#004494] text-white px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center justify-between shadow-md animate-fade-in-down">
+      <header className="sticky top-0 z-40 lg:hidden w-full bg-gradient-to-r from-[#002244] via-[#003366] to-[#004494] text-white px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center justify-between shadow-md animate-fade-in-down">
         <NextSofthrLogo variant="light" size="sm" showTagline={true} />
         <div className="flex items-center gap-2">
           {/* Theme Toggle on mobile header */}

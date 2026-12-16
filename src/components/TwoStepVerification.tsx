@@ -208,21 +208,12 @@ export const TwoStepVerification: React.FC<TwoStepVerificationProps> = ({
   const cardContent = (
     <div className="w-full max-w-[460px] mx-auto bg-white dark:bg-[#0f1c33] rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 px-6 py-8 sm:px-9 sm:py-10 text-center transition-colors">
       {/* Top Brand Logo */}
-      <div className="flex items-center justify-center gap-2.5">
-        <div className="w-9 h-9 rounded-full bg-[#143a66] text-white flex items-center justify-center shadow-sm">
-          <img
-            src="/next-soft-logo.png"
-            alt="NextSoftHr"
-            className="w-6 h-6 object-contain brightness-0 invert"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).style.display = "none";
-            }}
-          />
-        </div>
-        <span className="text-xl font-black tracking-tight text-[#0b2545] dark:text-white flex items-center gap-1.5">
-          <span>NextSoftHr</span>
-          <span className="w-2.5 h-2.5 rounded-full bg-[#84cc16] inline-block" />
-        </span>
+      <div className="flex items-center justify-center">
+        <img
+          src="/next-soft-logo.png"
+          alt="NextSoftHr — Powering People. Driving Businesses"
+          className="h-10 w-auto object-contain"
+        />
       </div>
 
       {/* Shield Icon Circle */}

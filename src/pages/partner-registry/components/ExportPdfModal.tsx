@@ -177,15 +177,16 @@ export const ExportPdfModal: React.FC<ExportPdfModalProps> = ({
             <div className="p-6 bg-white text-slate-900 font-sans space-y-4 dark:bg-slate-900 dark:text-white">
               
               {/* PDF Header Mock */}
-              <div className="bg-[#071938] text-white p-4 rounded-lg flex items-center justify-between">
+              <div className="bg-[#071938] text-white p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#0c2b64] border border-[#c8f526] flex items-center justify-center text-sm font-black">
-                    <span className="text-white">N</span>
-                    <span className="text-[#c8f526]">S</span>
-                  </div>
+                  <img
+                    src="/next-soft-logo.png"
+                    alt="NextSoftHr — Powering People. Driving Businesses"
+                    className="h-9 w-auto object-contain shrink-0"
+                  />
                   <div>
                     <h4 className="text-sm font-black tracking-tight text-white leading-tight">
-                      Next<span className="text-[#c8f526]">Softhr</span> Global Partner Registry
+                      Global Partner Registry
                     </h4>
                     <p className="text-[10px] text-slate-300">
                       Official Verified Partner Directory Summary • Pan-African & Global Ecosystem

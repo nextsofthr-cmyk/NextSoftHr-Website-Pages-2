@@ -198,13 +198,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Left Side: Brand & Role Selector (4 cols on desktop) */}
         <div className="md:col-span-5 bg-[#142B4A] dark:bg-[#070e1b] text-white p-6 sm:p-8 flex flex-col justify-between border-r border-slate-800">
           <div className="space-y-6">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center font-bold text-white text-lg">
-                N
-              </div>
-              <span className="text-xl font-bold tracking-tight">
-                NextSoft<span className="text-[#2563EB]">HR</span>
-              </span>
+            <div className="flex items-center">
+              <img
+                src="/next-soft-logo.png"
+                alt="NextSoftHr — Powering People. Driving Businesses"
+                className="h-10 w-auto object-contain"
+              />
             </div>
 
             <div>
