@@ -104,6 +104,34 @@ interface CurrencyContextType {
   convertBetween: (amount: number, from: MajorCurrency, to: MajorCurrency) => number;
   formatMoney: (amountInUSD: number, options?: FormatOptions) => string;
   formatRaw: (amountInCurrentCurrency: number, options?: FormatOptions) => string;
+  /**
+   * Re-price every USD amount written inside a piece of copy ("Save $38,000", "$32k a year", "US$4M")
+   * into the selected currency. Returns the text untouched while USD is selected.
+   */
+  formatText: (text: string) => string;
+}
+
+/**
+ * Matches "$1,200", "$5,450.00", "$32k", "US$4M", "$ 240" and "$3,500 USD" (the "+" in "$240+" is left in place).
+ * Other dollars ("A$", "C$", "NZ$") are not USD and are skipped.
+ */
+export const USD_IN_TEXT = /(?<![A-Za-z])(?:US)?\$\s?(\d[\d,]*(?:\.\d+)?)(?:\s?([kKmMbB])(?![a-zA-Z]))?(\s?USD\b)?/g;
+
+export function convertUsdInText(
+  text: string,
+  formatMoney: (amountInUSD: number, options?: FormatOptions) => string
+): string {
+  return text.replace(USD_IN_TEXT, (match, num: string, suffix?: string, usdLabel?: string) => {
+    const value = parseFloat(num.replace(/,/g, ''));
+    if (!isFinite(value)) return match;
+    const unit = suffix?.toLowerCase();
+    const multiplier = unit === 'k' ? 1e3 : unit === 'm' ? 1e6 : unit === 'b' ? 1e9 : 1;
+    return formatMoney(value * multiplier, {
+      compact: multiplier > 1,
+      showDecimals: /\.\d/.test(num),
+      includeCode: !!usdLabel,
+    });
+  });
 }
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
@@ -234,6 +262,11 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
     return formatRaw(converted, options);
   };
 
+  const formatText = (text: string): string => {
+    if (currency === 'USD' || typeof text !== 'string' || !text.includes('$')) return text;
+    return convertUsdInText(text, formatMoney);
+  };
+
   return (
     <CurrencyContext.Provider
       value={{
@@ -246,7 +279,8 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
         convertToUSD,
         convertBetween,
         formatMoney,
-        formatRaw
+        formatRaw,
+        formatText
       }}
     >
       {children}

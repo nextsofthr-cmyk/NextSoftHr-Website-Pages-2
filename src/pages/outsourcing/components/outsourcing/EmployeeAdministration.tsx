@@ -93,7 +93,7 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
 
       {/* Centralized Employee Profile Interface */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden dark:bg-slate-900 dark:border-slate-700">
           {/* Top Profile Banner */}
           <div className="bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-5">
@@ -128,11 +128,11 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
           </div>
 
           {/* Tab Navigation */}
-          <div className="flex border-b border-slate-200 bg-slate-50 px-6 overflow-x-auto text-xs font-bold text-slate-600">
+          <div className="flex border-b border-slate-200 bg-slate-50 px-6 overflow-x-auto text-xs font-bold text-slate-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-400">
             <button
               onClick={() => setActiveTab('profile')}
               className={`py-3.5 px-4 border-b-2 transition-colors whitespace-nowrap ${
-                activeTab === 'profile' ? 'border-[#0F2D6B] text-[#0F2D6B]' : 'border-transparent hover:text-slate-900'
+                activeTab === 'profile' ? 'border-[#0F2D6B] text-[#0F2D6B] dark:text-blue-100' : 'border-transparent hover:text-slate-900'
               }`}
             >
               Personal & Employment
@@ -140,7 +140,7 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
             <button
               onClick={() => setActiveTab('contracts')}
               className={`py-3.5 px-4 border-b-2 transition-colors whitespace-nowrap ${
-                activeTab === 'contracts' ? 'border-[#0F2D6B] text-[#0F2D6B]' : 'border-transparent hover:text-slate-900'
+                activeTab === 'contracts' ? 'border-[#0F2D6B] text-[#0F2D6B] dark:text-blue-100' : 'border-transparent hover:text-slate-900'
               }`}
             >
               Contracts & Documents
@@ -148,7 +148,7 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
             <button
               onClick={() => setActiveTab('history')}
               className={`py-3.5 px-4 border-b-2 transition-colors whitespace-nowrap ${
-                activeTab === 'history' ? 'border-[#0F2D6B] text-[#0F2D6B]' : 'border-transparent hover:text-slate-900'
+                activeTab === 'history' ? 'border-[#0F2D6B] text-[#0F2D6B] dark:text-blue-100' : 'border-transparent hover:text-slate-900'
               }`}
             >
               Salary & Job History
@@ -156,7 +156,7 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
             <button
               onClick={() => setActiveTab('benefits')}
               className={`py-3.5 px-4 border-b-2 transition-colors whitespace-nowrap ${
-                activeTab === 'benefits' ? 'border-[#0F2D6B] text-[#0F2D6B]' : 'border-transparent hover:text-slate-900'
+                activeTab === 'benefits' ? 'border-[#0F2D6B] text-[#0F2D6B] dark:text-blue-100' : 'border-transparent hover:text-slate-900'
               }`}
             >
               Benefits & Entitlements
@@ -164,7 +164,7 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
             <button
               onClick={() => setActiveTab('records')}
               className={`py-3.5 px-4 border-b-2 transition-colors whitespace-nowrap ${
-                activeTab === 'records' ? 'border-[#0F2D6B] text-[#0F2D6B]' : 'border-transparent hover:text-slate-900'
+                activeTab === 'records' ? 'border-[#0F2D6B] text-[#0F2D6B] dark:text-blue-100' : 'border-transparent hover:text-slate-900'
               }`}
             >
               Leave & Attendance Stats
@@ -175,50 +175,50 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
           <div className="p-6 sm:p-8">
             {activeTab === 'profile' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
-                <div className="space-y-4 border border-slate-200 rounded-xl p-5 bg-slate-50/50">
-                  <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider text-[#0F2D6B]">
+                <div className="space-y-4 border border-slate-200 rounded-xl p-5 bg-slate-50/50 dark:border-slate-700 dark:bg-slate-800/60">
+                  <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider text-[#0F2D6B] dark:text-white">
                     Employment Information
                   </h4>
                   <div className="space-y-2.5">
-                    <div className="flex justify-between py-1 border-b border-slate-200">
+                    <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700">
                       <span className="text-slate-500">Department:</span>
-                      <strong className="text-slate-800">{employeeData.department}</strong>
+                      <strong className="text-slate-800 dark:text-slate-100">{employeeData.department}</strong>
                     </div>
-                    <div className="flex justify-between py-1 border-b border-slate-200">
+                    <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700">
                       <span className="text-slate-500">Location / Branch:</span>
-                      <strong className="text-slate-800">{employeeData.location}</strong>
+                      <strong className="text-slate-800 dark:text-slate-100">{employeeData.location}</strong>
                     </div>
-                    <div className="flex justify-between py-1 border-b border-slate-200">
+                    <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700">
                       <span className="text-slate-500">Employment Nature:</span>
-                      <strong className="text-slate-800">{employeeData.employmentType}</strong>
+                      <strong className="text-slate-800 dark:text-slate-100">{employeeData.employmentType}</strong>
                     </div>
                     <div className="flex justify-between py-1">
                       <span className="text-slate-500">Date of Joining:</span>
-                      <strong className="text-slate-800">{employeeData.joinDate}</strong>
+                      <strong className="text-slate-800 dark:text-slate-100">{employeeData.joinDate}</strong>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-4 border border-slate-200 rounded-xl p-5 bg-slate-50/50">
-                  <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider text-[#0F2D6B]">
+                <div className="space-y-4 border border-slate-200 rounded-xl p-5 bg-slate-50/50 dark:border-slate-700 dark:bg-slate-800/60">
+                  <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider text-[#0F2D6B] dark:text-white">
                     Contact & Emergency Details
                   </h4>
                   <div className="space-y-2.5">
-                    <div className="flex justify-between py-1 border-b border-slate-200">
+                    <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700">
                       <span className="text-slate-500">Work Email:</span>
-                      <strong className="text-slate-800">{employeeData.email}</strong>
+                      <strong className="text-slate-800 dark:text-slate-100">{employeeData.email}</strong>
                     </div>
-                    <div className="flex justify-between py-1 border-b border-slate-200">
+                    <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700">
                       <span className="text-slate-500">Direct Phone:</span>
-                      <strong className="text-slate-800">{employeeData.phone}</strong>
+                      <strong className="text-slate-800 dark:text-slate-100">{employeeData.phone}</strong>
                     </div>
-                    <div className="flex justify-between py-1 border-b border-slate-200">
+                    <div className="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700">
                       <span className="text-slate-500">Next of Kin / Contact:</span>
-                      <strong className="text-slate-800">{employeeData.emergencyContact}</strong>
+                      <strong className="text-slate-800 dark:text-slate-100">{employeeData.emergencyContact}</strong>
                     </div>
                     <div className="flex justify-between py-1">
                       <span className="text-slate-500">Verified KYC Documents:</span>
-                      <span className="text-emerald-700 font-semibold">National ID (NIN) & Proof of Address Validated</span>
+                      <span className="text-emerald-700 font-semibold dark:text-emerald-400">National ID (NIN) & Proof of Address Validated</span>
                     </div>
                   </div>
                 </div>
@@ -227,41 +227,41 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
 
             {activeTab === 'contracts' && (
               <div className="space-y-3">
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700">
                   <div className="flex items-center gap-3">
                     <FileText className="w-5 h-5 text-blue-600" />
                     <div>
-                      <div className="text-sm font-bold text-slate-900">Full-Time Indeterminate Employment Contract</div>
+                      <div className="text-sm font-bold text-slate-900 dark:text-white">Full-Time Indeterminate Employment Contract</div>
                       <div className="text-xs text-slate-500">Signed 12 March 2024 · Verified E-Signature</div>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full dark:bg-emerald-950/30 dark:text-emerald-400">
                     Active & Compliant
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700">
                   <div className="flex items-center gap-3">
                     <FileText className="w-5 h-5 text-blue-600" />
                     <div>
-                      <div className="text-sm font-bold text-slate-900">Intellectual Property & Non-Disclosure Agreement (NDA)</div>
+                      <div className="text-sm font-bold text-slate-900 dark:text-white">Intellectual Property & Non-Disclosure Agreement (NDA)</div>
                       <div className="text-xs text-slate-500">Signed 12 March 2024 · NextSofthr Standard Master Agreement</div>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full dark:bg-emerald-950/30 dark:text-emerald-400">
                     Active
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700">
                   <div className="flex items-center gap-3">
                     <FileText className="w-5 h-5 text-blue-600" />
                     <div>
-                      <div className="text-sm font-bold text-slate-900">Staff Code of Conduct & Anti-Bribery Declaration</div>
+                      <div className="text-sm font-bold text-slate-900 dark:text-white">Staff Code of Conduct & Anti-Bribery Declaration</div>
                       <div className="text-xs text-slate-500">Annual re-affirmation completed Jan 2026</div>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full dark:bg-emerald-950/30 dark:text-emerald-400">
                     Renewed
                   </span>
                 </div>
@@ -270,15 +270,15 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
 
             {activeTab === 'history' && (
               <div className="space-y-3">
-                <h4 className="text-xs font-bold text-slate-900 uppercase">Compensation & Progression Timeline</h4>
-                <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                <h4 className="text-xs font-bold text-slate-900 uppercase dark:text-white">Compensation & Progression Timeline</h4>
+                <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50 overflow-hidden dark:bg-slate-800/60 dark:border-slate-700 dark:divide-slate-800">
                   {employeeData.salaryHistory.map((item, idx) => (
                     <div key={idx} className="p-4 flex items-center justify-between text-xs sm:text-sm">
                       <div>
-                        <div className="font-bold text-slate-900">{item.amount}</div>
+                        <div className="font-bold text-slate-900 dark:text-white">{item.amount}</div>
                         <div className="text-xs text-slate-500 mt-0.5">{item.reason}</div>
                       </div>
-                      <div className="text-xs font-mono text-slate-400 bg-white px-2 py-1 rounded border border-slate-200">
+                      <div className="text-xs font-mono text-slate-400 bg-white px-2 py-1 rounded border border-slate-200 dark:bg-slate-900 dark:border-slate-700">
                         {item.date}
                       </div>
                     </div>
@@ -290,11 +290,11 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
             {activeTab === 'benefits' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {employeeData.benefits.map((benefit, i) => (
-                  <div key={i} className="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-lime-100 text-lime-700 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
+                  <div key={i} className="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3 dark:bg-slate-800/60 dark:border-slate-700">
+                    <div className="w-5 h-5 rounded-full bg-lime-100 text-lime-700 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5 dark:bg-lime-900/30 dark:text-lime-400">
                       ✓
                     </div>
-                    <span className="text-xs font-medium text-slate-800">{benefit}</span>
+                    <span className="text-xs font-medium text-slate-800 dark:text-slate-100">{benefit}</span>
                   </div>
                 ))}
               </div>
@@ -302,16 +302,16 @@ export const EmployeeAdministration: React.FC<EmployeeAdministrationProps> = ({
 
             {activeTab === 'records' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-5 bg-blue-50 border border-blue-200 rounded-xl space-y-2">
-                  <div className="text-xs font-bold text-blue-900 uppercase">Annual Leave Ledger</div>
-                  <div className="text-2xl font-bold text-[#0F2D6B]">{employeeData.leaveBalance}</div>
-                  <p className="text-xs text-blue-700">4.5 days taken in 2026 · Next accrual on 1st of next month</p>
+                <div className="p-5 bg-blue-50 border border-blue-200 rounded-xl space-y-2 dark:bg-blue-950/40 dark:border-blue-800/60">
+                  <div className="text-xs font-bold text-blue-900 uppercase dark:text-blue-300">Annual Leave Ledger</div>
+                  <div className="text-2xl font-bold text-[#0F2D6B] dark:text-blue-100">{employeeData.leaveBalance}</div>
+                  <p className="text-xs text-blue-700 dark:text-blue-300">4.5 days taken in 2026 · Next accrual on 1st of next month</p>
                 </div>
 
-                <div className="p-5 bg-lime-50 border border-lime-300 rounded-xl space-y-2">
-                  <div className="text-xs font-bold text-lime-900 uppercase">Attendance Consistency</div>
-                  <div className="text-2xl font-bold text-lime-800">{employeeData.attendanceRate}</div>
-                  <p className="text-xs text-lime-700">Synchronized via office biometric gate and mobile ESS</p>
+                <div className="p-5 bg-lime-50 border border-lime-300 rounded-xl space-y-2 dark:bg-lime-950/30">
+                  <div className="text-xs font-bold text-lime-900 uppercase dark:text-lime-400">Attendance Consistency</div>
+                  <div className="text-2xl font-bold text-lime-800 dark:text-lime-400">{employeeData.attendanceRate}</div>
+                  <p className="text-xs text-lime-700 dark:text-lime-400">Synchronized via office biometric gate and mobile ESS</p>
                 </div>
               </div>
             )}

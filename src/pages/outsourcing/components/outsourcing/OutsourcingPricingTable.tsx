@@ -446,7 +446,7 @@ export const OutsourcingPricingTable: React.FC<OutsourcingPricingTableProps> = (
                       id="badge-most-popular-outsourcing"
                       className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#A3E635] text-slate-950 text-xs font-extrabold tracking-wider uppercase shadow-md flex items-center gap-1.5 border border-[#84CC16]"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-slate-900 fill-slate-900" />
+                      <Sparkles className="w-3.5 h-3.5 text-slate-900 fill-slate-900 dark:text-white" />
                       <span>Most Popular</span>
                     </div>
                   )}

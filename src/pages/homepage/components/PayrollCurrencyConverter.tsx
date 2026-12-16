@@ -222,7 +222,7 @@ export const PayrollCurrencyConverter = ({ onOpenDemo }: PayrollCurrencyConverte
   };
 
   return (
-    <div className="max-w-5xl mx-auto bg-slate-800/90 rounded-3xl border border-slate-700/80 shadow-2xl p-6 sm:p-8 backdrop-blur-md mb-16 relative overflow-hidden" id="cross-border-payroll-converter">
+    <div className="max-w-5xl mx-auto bg-slate-800/90 rounded-3xl border border-slate-700/80 shadow-2xl p-6 sm:p-8 backdrop-blur-md mb-16 relative overflow-hidden" id="cross-border-payroll-converter" data-currency-fixed>
       {/* Subtle Glow Accent */}
       <div className="absolute -top-24 -right-24 w-60 h-60 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-blue-600/10 rounded-full blur-2xl pointer-events-none" />

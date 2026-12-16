@@ -16,7 +16,7 @@ export const CountryFlag: React.FC<{
 
   if (imgError) {
     return (
-      <span className="w-5 h-3.5 rounded-xs bg-slate-200 border border-slate-300 flex items-center justify-center text-[9px] font-bold uppercase text-slate-700 shrink-0">
+      <span className="w-5 h-3.5 rounded-xs bg-slate-200 border border-slate-300 flex items-center justify-center text-[9px] font-bold uppercase text-slate-700 shrink-0 dark:bg-slate-700 dark:border-slate-700 dark:text-slate-300">
         {cleanCode.slice(0, 2)}
       </span>
     );
@@ -28,7 +28,7 @@ export const CountryFlag: React.FC<{
       srcSet={`https://flagcdn.com/w80/${cleanCode}.png 2x`}
       alt={name ? `${name} flag` : 'Flag'}
       loading="lazy"
-      className={`${className} rounded-xs object-cover border border-slate-200/80 shadow-2xs inline-block shrink-0`}
+      className={`${className} rounded-xs object-cover border border-slate-200/80 shadow-2xs inline-block shrink-0 dark:border-slate-700`}
       onError={() => setImgError(true)}
     />
   );

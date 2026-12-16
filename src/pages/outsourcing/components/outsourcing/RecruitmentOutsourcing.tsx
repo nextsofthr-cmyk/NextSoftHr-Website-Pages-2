@@ -125,17 +125,17 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
       {/* Interactive Applicant Tracking Dashboard (ATS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-2 mb-8">
-          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Interactive ATS Pipeline</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Interactive ATS Pipeline</span>
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight dark:text-white">
             Live Candidate Pipeline Experience
           </h2>
-          <p className="text-sm text-slate-600 max-w-2xl mx-auto">
+          <p className="text-sm text-slate-600 max-w-2xl mx-auto dark:text-slate-400">
             Experience our 7-stage candidate progression pipeline: Applied → Screening → Shortlisted → Interview → Offer → Hired → Onboarding.
           </p>
         </div>
 
         {/* 7-Stage Pipeline Board */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden p-6 space-y-6">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden p-6 space-y-6 dark:bg-slate-900 dark:border-slate-700">
           {/* Pipeline Stage Bar */}
           <div className="overflow-x-auto pb-2">
             <div className="flex items-center min-w-[700px] gap-2">
@@ -144,11 +144,11 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
                 return (
                   <div 
                     key={stage}
-                    className="flex-1 p-3 bg-slate-50 rounded-xl border border-slate-200 text-center"
+                    className="flex-1 p-3 bg-slate-50 rounded-xl border border-slate-200 text-center dark:bg-slate-800/60 dark:border-slate-700"
                   >
                     <div className="text-[10px] font-mono text-slate-400 uppercase">Step 0{idx + 1}</div>
-                    <div className="text-xs font-bold text-slate-900 truncate">{stage}</div>
-                    <div className="text-xs font-mono font-bold text-blue-700 mt-0.5">{count} active</div>
+                    <div className="text-xs font-bold text-slate-900 truncate dark:text-white">{stage}</div>
+                    <div className="text-xs font-mono font-bold text-blue-700 mt-0.5 dark:text-blue-300">{count} active</div>
                   </div>
                 );
               })}
@@ -160,7 +160,7 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
             {/* Candidate List Column */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-900 uppercase">Candidates in Process</span>
+                <span className="text-xs font-bold text-slate-900 uppercase dark:text-white">Candidates in Process</span>
                 <span className="text-xs text-slate-500 font-mono">{candidates.length} profiles</span>
               </div>
 
@@ -173,19 +173,19 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
                       onClick={() => setSelectedCandidate(candidate)}
                       className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                         isSelected 
-                          ? 'bg-blue-50/80 border-blue-600 shadow-sm' 
-                          : 'bg-white border-slate-200 hover:border-slate-300'
+                          ? 'bg-blue-50/80 border-blue-600 shadow-sm dark:bg-blue-950/40' 
+                          : 'bg-white border-slate-200 hover:border-slate-300 dark:bg-slate-900 dark:border-slate-700'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="font-bold text-sm text-slate-900">{candidate.name}</div>
-                        <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">
+                        <div className="font-bold text-sm text-slate-900 dark:text-white">{candidate.name}</div>
+                        <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full dark:bg-blue-900/40 dark:text-blue-300">
                           {candidate.stage}
                         </span>
                       </div>
-                      <div className="text-xs text-slate-600 mt-0.5">{candidate.jobTitle}</div>
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100">
-                        <span>Match: <strong className="text-emerald-700">{candidate.matchScore}%</strong></span>
+                      <div className="text-xs text-slate-600 mt-0.5 dark:text-slate-400">{candidate.jobTitle}</div>
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-700">
+                        <span>Match: <strong className="text-emerald-700 dark:text-emerald-400">{candidate.matchScore}%</strong></span>
                         <span>Exp: {candidate.experienceYears} yrs</span>
                       </div>
                     </div>
@@ -195,10 +195,10 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
             </div>
 
             {/* Candidate Dossier & Move Stage Actions */}
-            <div className="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div className="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4 dark:bg-slate-800/60 dark:border-slate-700">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
                 <div>
-                  <h4 className="text-base font-bold text-slate-900">{selectedCandidate.name}</h4>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">{selectedCandidate.name}</h4>
                   <div className="text-xs text-slate-500">{selectedCandidate.jobTitle}</div>
                 </div>
                 <div className="flex items-center gap-1 text-amber-500 font-bold text-xs">
@@ -208,14 +208,14 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
               </div>
 
               <div className="space-y-2 text-xs">
-                <div><span className="text-slate-500">Current Stage:</span> <strong className="text-blue-700">{selectedCandidate.stage}</strong></div>
+                <div><span className="text-slate-500">Current Stage:</span> <strong className="text-blue-700 dark:text-blue-300">{selectedCandidate.stage}</strong></div>
                 <div><span className="text-slate-500">Applied Date:</span> {selectedCandidate.appliedDate}</div>
                 <div><span className="text-slate-500">Core Skills:</span> {selectedCandidate.keySkills.join(', ')}</div>
               </div>
 
               {/* Move to next stage button */}
               <div className="pt-2">
-                <label className="block text-[11px] font-semibold text-slate-700 uppercase mb-1.5">
+                <label className="block text-[11px] font-semibold text-slate-700 uppercase mb-1.5 dark:text-slate-300">
                   Advance Candidate Stage:
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -226,7 +226,7 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
                       className={`text-xs py-1.5 px-2 rounded-lg border text-center transition-all ${
                         selectedCandidate.stage === stage
                           ? 'bg-[#0F2D6B] text-white border-[#0F2D6B] font-bold'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300'
                       }`}
                     >
                       {stage}
@@ -304,15 +304,15 @@ export const RecruitmentOutsourcing: React.FC<RecruitmentOutsourcingProps> = ({
 
       {/* Scope Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 space-y-6">
+        <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 space-y-6 dark:bg-slate-800/60 dark:border-slate-700">
           <div className="text-center space-y-2">
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Features</span>
-            <h3 className="text-2xl font-bold text-slate-900">12 Pillars of Recruitment Outsourcing</h3>
+            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Features</span>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">12 Pillars of Recruitment Outsourcing</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {recruitmentFeatures.map(feat => (
-              <div key={feat} className="p-3 bg-white rounded-xl border border-slate-200 flex items-center gap-2.5 text-xs text-slate-800 font-medium">
+              <div key={feat} className="p-3 bg-white rounded-xl border border-slate-200 flex items-center gap-2.5 text-xs text-slate-800 font-medium dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100">
                 <CheckCircle2 className="w-4 h-4 text-lime-600 shrink-0" />
                 <span>{feat}</span>
               </div>

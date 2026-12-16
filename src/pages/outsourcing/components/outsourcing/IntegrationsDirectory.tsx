@@ -95,7 +95,7 @@ export const IntegrationsDirectory: React.FC<IntegrationsDirectoryProps> = ({ on
               className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
                 activeCategory === cat
                   ? 'bg-[#0F2D6B] text-white shadow-sm'
-                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300'
               }`}
             >
               {cat}
@@ -105,16 +105,16 @@ export const IntegrationsDirectory: React.FC<IntegrationsDirectoryProps> = ({ on
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((item, idx) => (
-            <div key={idx} className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow space-y-3 flex flex-col justify-between">
+            <div key={idx} className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow space-y-3 flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
               <div className="space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-lime-700 bg-lime-50 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-lime-700 bg-lime-50 px-2 py-0.5 rounded dark:bg-lime-950/30 dark:text-lime-400">
                   {item.category}
                 </span>
-                <h4 className="text-base font-bold text-slate-900">{item.name}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                <h4 className="text-base font-bold text-slate-900 dark:text-white">{item.name}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed dark:text-slate-400">{item.desc}</p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-blue-700 font-semibold">
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-blue-700 font-semibold dark:border-slate-700 dark:text-blue-300">
                 <span>Production Connector</span>
                 <span className="flex items-center gap-1 text-slate-400 font-normal">Active</span>
               </div>

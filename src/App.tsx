@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ScrollToTop } from './components/ScrollToTop';
 import { GlobalLiveChat } from './components/GlobalLiveChat';
+import { CurrencyTextSync } from './components/CurrencyTextSync';
 
 // Lazy-loaded pages for optimal performance & code splitting
 const Homepage = lazy(() => import('./pages/homepage/App'));
@@ -230,6 +231,9 @@ export default function App() {
 
             {/* One support chat for every page */}
             <GlobalLiveChat />
+
+            {/* Re-prices literal USD amounts in page copy whenever the currency changes */}
+            <CurrencyTextSync />
     </Router>
         </CurrencyProvider>
       </LanguageProvider>

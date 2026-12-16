@@ -246,7 +246,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
       <div
-        className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8"
+        className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8 dark:bg-slate-900 dark:border-slate-700"
         role="dialog"
         aria-modal="true"
       >
@@ -281,29 +281,29 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               <SuccessCheckmark size={60} triggerConfetti={true} />
 
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-slate-900">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                   Thank you. Our outsourcing team will review your requirements
                   and contact you.
                 </h3>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
+                <p className="text-sm text-slate-600 max-w-md mx-auto dark:text-slate-400">
                   A senior NextSofthr HR & Payroll Consultant has been assigned
                   to your inquiry and will reach out within 2 business hours.
                 </p>
               </div>
 
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 max-w-md mx-auto text-left text-xs text-slate-600 space-y-1.5 font-mono">
+              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 max-w-md mx-auto text-left text-xs text-slate-600 space-y-1.5 font-mono dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-400">
                 <div>
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-slate-900 dark:text-white">
                     Reference:
                   </span>{" "}
                   {refId}
                 </div>
                 <div>
-                  <span className="font-semibold text-slate-900">Company:</span>{" "}
+                  <span className="font-semibold text-slate-900 dark:text-white">Company:</span>{" "}
                   {formData.company || "Confidential"}
                 </div>
                 <div>
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-slate-900 dark:text-white">
                     Services:
                   </span>{" "}
                   {formData.services.join(", ")}
@@ -321,7 +321,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               {/* Top Warning Banner if user submitted with invalid fields */}
               {submitAttempted && hasErrors && (
-                <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2.5 text-xs text-rose-800 animate-in fade-in">
+                <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2.5 text-xs text-rose-800 animate-in fade-in dark:bg-rose-950/30 dark:text-rose-400">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
                   <span className="font-medium">
                     Please review and correct the highlighted fields before
@@ -336,7 +336,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="field-name"
-                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider"
+                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider dark:text-slate-300"
                     >
                       Full Name *
                     </label>
@@ -376,7 +376,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="field-company"
-                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider"
+                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider dark:text-slate-300"
                     >
                       Company Name *
                     </label>
@@ -432,7 +432,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="field-email"
-                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider"
+                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider dark:text-slate-300"
                     >
                       Work Email *
                     </label>
@@ -485,7 +485,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="field-phone"
-                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider"
+                      className="block text-xs font-semibold text-slate-700 uppercase tracking-wider dark:text-slate-300"
                     >
                       Phone Number *
                     </label>
@@ -540,7 +540,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 <div>
                   <label
                     htmlFor="field-country"
-                    className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5"
+                    className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300"
                   >
                     Primary Country *
                   </label>
@@ -554,7 +554,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 <div>
                   <label
                     htmlFor="field-employees"
-                    className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5"
+                    className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300"
                   >
                     Workforce Size *
                   </label>
@@ -565,7 +565,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       onChange={(e) =>
                         handleChange("employees", e.target.value)
                       }
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm pl-9"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm pl-9 dark:bg-slate-900 dark:border-slate-700"
                     >
                       <option value="1-19 employees">1 - 19 employees</option>
                       <option value="20-49 employees">20 - 49 employees</option>
@@ -587,7 +587,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               {/* Services Required Checkbox Buttons */}
               <div id="field-services">
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider dark:text-slate-300">
                     Services Required *
                   </label>
                   <span className="text-[11px] text-slate-400 font-medium">
@@ -630,7 +630,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               <div>
                 <label
                   htmlFor="field-message"
-                  className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 dark:text-slate-300"
                 >
                   Specific Requirements / Current Challenges (Optional)
                 </label>
@@ -640,7 +640,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   value={formData.message}
                   onChange={(e) => handleChange("message", e.target.value)}
                   placeholder="Tell us about your current payroll cycle, entities, software migration needs, or compliance deadlines..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-sm resize-none dark:border-slate-700"
                 ></textarea>
               </div>
 
@@ -652,11 +652,11 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               </div>
 
               {/* Actions */}
-              <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+              <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-100 dark:border-slate-700">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-800 transition-colors"
+                  className="px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-800 transition-colors dark:text-slate-400"
                 >
                   Cancel
                 </button>
@@ -677,12 +677,12 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               </div>
 
               {/* Direct Instant Channels: Direct Call & WhatsApp */}
-              <div className="pt-4 mt-1 border-t border-slate-200/80 space-y-2.5">
+              <div className="pt-4 mt-1 border-t border-slate-200/80 space-y-2.5 dark:border-slate-700">
                 <div className="relative flex items-center justify-center">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-slate-200"></div>
+                    <div className="w-full border-t border-slate-200 dark:border-slate-700"></div>
                   </div>
-                  <span className="relative bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="relative bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-900">
                     Prefer direct conversation?
                   </span>
                 </div>
@@ -692,17 +692,17 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   <a
                     href="tel:+2348152840762"
                     id="btn-direct-call"
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 hover:border-blue-300 text-blue-950 transition-all group shadow-2xs"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 hover:border-blue-300 text-blue-950 transition-all group shadow-2xs dark:border-blue-800/60 dark:text-blue-200 dark:bg-blue-950/40"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
                         <Phone className="w-4 h-4" />
                       </div>
                       <div className="text-left min-w-0">
-                        <div className="text-xs font-bold text-blue-950 flex items-center gap-1.5 truncate">
+                        <div className="text-xs font-bold text-blue-950 flex items-center gap-1.5 truncate dark:text-blue-200">
                           <span>Direct Call</span>
                         </div>
-                        <div className="text-[11px] font-semibold text-blue-700 truncate">
+                        <div className="text-[11px] font-semibold text-blue-700 truncate dark:text-blue-300">
                           +234 815 284 0762
                         </div>
                       </div>
@@ -715,7 +715,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     id="btn-whatsapp-direct"
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 hover:border-emerald-300 text-emerald-950 transition-all group shadow-2xs"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 hover:border-emerald-300 text-emerald-950 transition-all group shadow-2xs dark:border-emerald-800/50 dark:bg-emerald-950/30"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
@@ -725,7 +725,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                         <div className="text-xs font-bold text-emerald-950 truncate">
                           WhatsApp Direct Message
                         </div>
-                        <div className="text-[11px] font-medium text-emerald-700 truncate">
+                        <div className="text-[11px] font-medium text-emerald-700 truncate dark:text-emerald-400">
                           +234 815 284 0762
                         </div>
                       </div>

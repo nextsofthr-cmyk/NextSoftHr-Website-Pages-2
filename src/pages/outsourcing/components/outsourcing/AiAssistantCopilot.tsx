@@ -137,12 +137,12 @@ export const AiAssistantCopilot: React.FC = () => {
 
       {/* Main Copilot Workbench */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-4 min-h-[620px]">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-4 min-h-[620px] dark:bg-slate-900 dark:border-slate-700">
           {/* Sidebar / Role Control Panel */}
-          <div className="bg-slate-50 border-r border-slate-200 p-5 space-y-6 lg:col-span-1">
+          <div className="bg-slate-50 border-r border-slate-200 p-5 space-y-6 lg:col-span-1 dark:bg-slate-800/60 dark:border-slate-700">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 uppercase">
-                <Lock className="w-3.5 h-3.5 text-blue-700" />
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 uppercase dark:text-white">
+                <Lock className="w-3.5 h-3.5 text-blue-700 dark:text-blue-300" />
                 <span>Role-Based Access</span>
               </div>
               <p className="text-[11px] text-slate-500 leading-tight">
@@ -157,7 +157,7 @@ export const AiAssistantCopilot: React.FC = () => {
                     className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
                       role === r 
                         ? 'bg-[#0F2D6B] text-white shadow-sm' 
-                        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                        : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-slate-300'
                     }`}
                   >
                     {r}
@@ -167,14 +167,14 @@ export const AiAssistantCopilot: React.FC = () => {
             </div>
 
             {/* Quick Prompts */}
-            <div className="space-y-2 pt-2 border-t border-slate-200">
-              <div className="text-xs font-bold text-slate-900 uppercase">Suggested Prompts</div>
+            <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+              <div className="text-xs font-bold text-slate-900 uppercase dark:text-white">Suggested Prompts</div>
               <div className="space-y-1.5">
                 {examplePrompts.map((prompt, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSendMessage(prompt)}
-                    className="w-full text-left p-2 rounded-lg text-[11px] text-slate-600 hover:text-[#0F2D6B] hover:bg-blue-50/60 border border-transparent hover:border-blue-200 transition-colors leading-tight"
+                    className="w-full text-left p-2 rounded-lg text-[11px] text-slate-600 hover:text-[#0F2D6B] hover:bg-blue-50/60 border border-transparent hover:border-blue-200 transition-colors leading-tight dark:text-slate-400"
                   >
                     "{prompt}"
                   </button>
@@ -183,9 +183,9 @@ export const AiAssistantCopilot: React.FC = () => {
             </div>
 
             {/* Compliance Guarantee Note */}
-            <div className="p-3 bg-lime-50/70 border border-lime-200 rounded-xl text-[11px] text-slate-700 space-y-1">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-lime-700" />
+            <div className="p-3 bg-lime-50/70 border border-lime-200 rounded-xl text-[11px] text-slate-700 space-y-1 dark:border-lime-800/50 dark:text-slate-300 dark:bg-lime-950/30">
+              <div className="font-bold text-slate-900 flex items-center gap-1.5 dark:text-white">
+                <ShieldCheck className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" />
                 <span>Data Safeguards</span>
               </div>
               <div>NextSofthr AI acts as an assistant and never executes irrevocable employment decisions without human approval.</div>
@@ -193,20 +193,20 @@ export const AiAssistantCopilot: React.FC = () => {
           </div>
 
           {/* Chat Window Panel */}
-          <div className="lg:col-span-3 flex flex-col justify-between bg-white h-full">
+          <div className="lg:col-span-3 flex flex-col justify-between bg-white h-full dark:bg-slate-900">
             {/* Chat Header */}
-            <div className="p-4 px-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/40">
+            <div className="p-4 px-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/40 dark:border-slate-700 dark:bg-slate-800/60">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-lime-400 to-blue-600 text-slate-950 flex items-center justify-center font-bold">
                   <Bot className="w-5 h-5 text-slate-950" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <div className="text-sm font-bold text-slate-900 flex items-center gap-2 dark:text-white">
                     <span>Ask NextSofthr AI</span>
                     <span className="w-2 h-2 rounded-full bg-lime-500 animate-pulse"></span>
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    Active Session: <strong className="text-blue-700">{role}</strong> View
+                    Active Session: <strong className="text-blue-700 dark:text-blue-300">{role}</strong> View
                   </div>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export const AiAssistantCopilot: React.FC = () => {
 
                     <div className={`max-w-[85%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed ${
                       isAssistant 
-                        ? 'bg-slate-50 border border-slate-200 text-slate-800' 
+                        ? 'bg-slate-50 border border-slate-200 text-slate-800 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-100' 
                         : 'bg-[#0F2D6B] text-white shadow-sm'
                     }`}>
                       <div className="whitespace-pre-line prose prose-sm max-w-none prose-headings:text-slate-900 prose-headings:font-bold prose-headings:text-sm prose-p:my-1">
@@ -246,7 +246,7 @@ export const AiAssistantCopilot: React.FC = () => {
                       </div>
 
                       <div className={`flex items-center justify-between gap-4 mt-3 pt-2 text-[10px] border-t ${
-                        isAssistant ? 'border-slate-200 text-slate-400' : 'border-white/20 text-slate-300'
+                        isAssistant ? 'border-slate-200 text-slate-400 dark:border-slate-700' : 'border-white/20 text-slate-300'
                       }`}>
                         <span>{msg.timestamp} {msg.source ? `· ${msg.source}` : ''}</span>
                         {isAssistant && (
@@ -275,7 +275,7 @@ export const AiAssistantCopilot: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-[#0F2D6B] text-lime-300 flex items-center justify-center text-xs font-bold">
                     AI
                   </div>
-                  <div className="p-3 bg-slate-100 rounded-xl text-xs text-slate-500 flex items-center gap-1.5">
+                  <div className="p-3 bg-slate-100 rounded-xl text-xs text-slate-500 flex items-center gap-1.5 dark:bg-slate-800">
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span>
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce delay-100"></span>
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce delay-200"></span>
@@ -287,7 +287,7 @@ export const AiAssistantCopilot: React.FC = () => {
             </div>
 
             {/* Input Form */}
-            <div className="p-4 border-t border-slate-200 bg-white">
+            <div className="p-4 border-t border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700">
               <form 
                 onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
                 className="flex items-center gap-2"
@@ -297,7 +297,7 @@ export const AiAssistantCopilot: React.FC = () => {
                   value={inputQuery}
                   onChange={(e) => setInputQuery(e.target.value)}
                   placeholder={`Ask NextSofthr AI as ${role}... (e.g. "Draft an onboarding checklist")`}
-                  className="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
+                  className="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all dark:bg-slate-800/60 dark:border-slate-700"
                 />
                 <button
                   type="submit"

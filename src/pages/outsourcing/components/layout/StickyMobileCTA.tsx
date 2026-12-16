@@ -7,7 +7,7 @@ interface StickyMobileCTAProps {
 
 export const StickyMobileCTA: React.FC<StickyMobileCTAProps> = ({ onOpenLeadModal }) => {
   return (
-    <div id="mobile-sticky-cta-bar" className="fixed bottom-0 inset-x-0 z-40 p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl lg:hidden">
+    <div id="mobile-sticky-cta-bar" className="fixed bottom-0 inset-x-0 z-40 p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl lg:hidden dark:border-slate-700">
       <div className="flex items-center gap-2 max-w-md mx-auto">
         <button
           onClick={() => onOpenLeadModal('Mobile Quick Inquiry')}

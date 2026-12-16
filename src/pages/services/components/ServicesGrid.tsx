@@ -127,7 +127,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) =
                   <div className="flex items-center justify-between mb-5">
                     {/* Big Number badge like Timido reference */}
                     <div className="flex items-center gap-2">
-                      <span className="text-2xl sm:text-3xl font-black font-mono text-slate-300 dark:text-blue-950 group-hover:text-[#0256C4] dark:group-hover:text-blue-400 transition-colors">
+                      <span className="text-2xl sm:text-3xl font-black font-mono text-slate-400 dark:text-blue-400/60 group-hover:text-[#0256C4] dark:group-hover:text-blue-300 transition-colors">
                         {service.number}
                       </span>
                       {service.badge && (

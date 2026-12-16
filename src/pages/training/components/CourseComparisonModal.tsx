@@ -451,7 +451,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     {selectedCourses.map((c) => (
                       <div key={c.id} className="md:px-3 flex items-center gap-2">
                         <div
-                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-600 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
+                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-950 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
                           title={c.instructor.name}
                         >
                           {getInstructorInitials(c.instructor.name)}

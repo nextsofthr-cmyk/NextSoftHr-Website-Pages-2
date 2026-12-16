@@ -298,7 +298,7 @@ export const PopularCourses: React.FC<PopularCoursesProps> = ({
                       {/* Instructor Info */}
                       <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
                         <div
-                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-600 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
+                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-950 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
                           title={course.instructor.name}
                         >
                           {getInstructorInitials(course.instructor.name)}

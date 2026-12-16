@@ -73,15 +73,15 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ onOpenLeadModa
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {partnerTiers.map((tier, idx) => (
-            <div key={idx} className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all space-y-5 flex flex-col justify-between">
+            <div key={idx} className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all space-y-5 flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
               <div className="space-y-3">
-                <h3 className="text-xl font-bold text-slate-900">{tier.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{tier.desc}</p>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">{tier.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed dark:text-slate-400">{tier.desc}</p>
                 
-                <div className="pt-3 border-t border-slate-100 space-y-2">
-                  <span className="text-xs font-bold text-[#0F2D6B] uppercase tracking-wider">Partner Benefits:</span>
+                <div className="pt-3 border-t border-slate-100 space-y-2 dark:border-slate-700">
+                  <span className="text-xs font-bold text-[#0F2D6B] uppercase tracking-wider dark:text-blue-100">Partner Benefits:</span>
                   {tier.perks.map((p, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
+                    <div key={i} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
                       <CheckCircle2 className="w-3.5 h-3.5 text-lime-600 shrink-0" />
                       <span>{p}</span>
                     </div>
@@ -91,7 +91,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ onOpenLeadModa
 
               <button
                 onClick={() => onOpenLeadModal(`Partner: ${tier.title}`)}
-                className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white"
               >
                 <span>Apply as {tier.title}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

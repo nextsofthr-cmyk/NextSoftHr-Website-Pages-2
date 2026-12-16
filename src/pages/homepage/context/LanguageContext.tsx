@@ -10,7 +10,8 @@ import {
 import { 
   initTranslationManager, 
   setGlobalLanguage, 
-  getSavedLanguage 
+  getSavedLanguage,
+  syncTranslationLanguage
 } from '../../../utils/translationManager';
 
 interface LanguageContextType {
@@ -69,6 +70,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = language;
     }
+    // Keep the page-wide translation layer in step no matter which switcher changed the language
+    // (header, footer, or a page-specific selector that only broadcasts the change event).
+    syncTranslationLanguage(language);
   }, [language]);
 
   const dict = useMemo(() => {

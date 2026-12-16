@@ -56,21 +56,21 @@ export const MultiCountryPayroll: React.FC<MultiCountryPayrollProps> = ({ onOpen
       {/* Interactive African Map Visualization & Country Inspector */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-2 mb-10">
-          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Regional Coverage</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Regional Coverage</span>
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight dark:text-white">
             Interactive African Payroll Jurisdictions
           </h2>
-          <p className="text-sm text-slate-600 max-w-2xl mx-auto">
+          <p className="text-sm text-slate-600 max-w-2xl mx-auto dark:text-slate-400">
             Click any country below to inspect supported statutory authorities, payroll currencies, and verified filing schedules.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Countries Selector / Map list */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-md p-5 space-y-2 lg:col-span-1 max-h-[580px] overflow-y-auto">
-            <div className="text-xs font-bold text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100 flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-md p-5 space-y-2 lg:col-span-1 max-h-[580px] overflow-y-auto dark:bg-slate-900 dark:border-slate-700">
+            <div className="text-xs font-bold text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100 flex items-center justify-between dark:border-slate-700 dark:text-white">
               <span>Supported African Markets</span>
-              <span className="text-lime-700 font-mono text-[11px]">{AFRICAN_COUNTRIES.length} Live</span>
+              <span className="text-lime-700 font-mono text-[11px] dark:text-lime-400">{AFRICAN_COUNTRIES.length} Live</span>
             </div>
 
             {AFRICAN_COUNTRIES.map((country) => {
@@ -81,19 +81,19 @@ export const MultiCountryPayroll: React.FC<MultiCountryPayrollProps> = ({ onOpen
                   onClick={() => setSelectedCountry(country)}
                   className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                     isSelected
-                      ? 'bg-blue-50/80 border-blue-600 shadow-sm'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
+                      ? 'bg-blue-50/80 border-blue-600 shadow-sm dark:bg-blue-950/40'
+                      : 'bg-white border-slate-200 hover:border-slate-300 dark:bg-slate-900 dark:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">{country.flag}</span>
                     <div>
-                      <div className="font-bold text-sm text-slate-900">{country.name}</div>
+                      <div className="font-bold text-sm text-slate-900 dark:text-white">{country.name}</div>
                       <div className="text-xs text-slate-500 font-mono">{country.currency}</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-semibold text-blue-700 bg-blue-100/60 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold text-blue-700 bg-blue-100/60 px-2 py-0.5 rounded-full dark:text-blue-300 dark:bg-blue-900/40">
                       {country.activeClients} Clients
                     </span>
                   </div>
@@ -103,16 +103,16 @@ export const MultiCountryPayroll: React.FC<MultiCountryPayrollProps> = ({ onOpen
           </div>
 
           {/* Country Detailed Statutory Inspector */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6 lg:col-span-2 flex flex-col justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6 lg:col-span-2 flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
             <div className="space-y-6">
               {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4 dark:border-slate-700">
                 <div className="flex items-center gap-4">
                   <span className="text-4xl">{selectedCountry.flag}</span>
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900">{selectedCountry.name} Payroll Engine</h3>
+                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{selectedCountry.name} Payroll Engine</h3>
                     <div className="text-xs text-slate-500">
-                      Standard Currency: <strong className="text-slate-900 font-mono">{selectedCountry.currency}</strong> · Filing Cycle: {selectedCountry.statutoryFilingDay}
+                      Standard Currency: <strong className="text-slate-900 font-mono dark:text-white">{selectedCountry.currency}</strong> · Filing Cycle: {selectedCountry.statutoryFilingDay}
                     </div>
                   </div>
                 </div>
@@ -127,23 +127,23 @@ export const MultiCountryPayroll: React.FC<MultiCountryPayrollProps> = ({ onOpen
 
               {/* Statutory Framework Matrix */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                  <div className="text-xs font-bold text-blue-900 uppercase">PAYE Income Tax Formula</div>
-                  <p className="text-slate-700 leading-relaxed">{selectedCountry.payeRules}</p>
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 dark:bg-slate-800/60 dark:border-slate-700">
+                  <div className="text-xs font-bold text-blue-900 uppercase dark:text-blue-300">PAYE Income Tax Formula</div>
+                  <p className="text-slate-700 leading-relaxed dark:text-slate-300">{selectedCountry.payeRules}</p>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                  <div className="text-xs font-bold text-blue-900 uppercase">Statutory Pension & Social Funds</div>
-                  <p className="text-slate-700 leading-relaxed">{selectedCountry.pensionRules}</p>
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 dark:bg-slate-800/60 dark:border-slate-700">
+                  <div className="text-xs font-bold text-blue-900 uppercase dark:text-blue-300">Statutory Pension & Social Funds</div>
+                  <p className="text-slate-700 leading-relaxed dark:text-slate-300">{selectedCountry.pensionRules}</p>
                 </div>
               </div>
 
               {/* Supported Statutory Bodies */}
               <div className="space-y-2">
-                <span className="text-xs font-bold text-slate-900 uppercase">Direct Remittance Authorities</span>
+                <span className="text-xs font-bold text-slate-900 uppercase dark:text-white">Direct Remittance Authorities</span>
                 <div className="flex flex-wrap gap-2">
                   {selectedCountry.statutoryBodies.map((body, i) => (
-                    <span key={i} className="text-xs bg-blue-50 text-[#0F2D6B] font-semibold px-3 py-1.5 rounded-lg border border-blue-200">
+                    <span key={i} className="text-xs bg-blue-50 text-[#0F2D6B] font-semibold px-3 py-1.5 rounded-lg border border-blue-200 dark:bg-blue-950/40 dark:border-blue-800/60 dark:text-blue-100">
                       {body}
                     </span>
                   ))}
@@ -152,10 +152,10 @@ export const MultiCountryPayroll: React.FC<MultiCountryPayrollProps> = ({ onOpen
 
               {/* Additional Levies */}
               <div className="space-y-2">
-                <span className="text-xs font-bold text-slate-900 uppercase">Applicable Levies & Employer Contributions</span>
+                <span className="text-xs font-bold text-slate-900 uppercase dark:text-white">Applicable Levies & Employer Contributions</span>
                 <div className="flex flex-wrap gap-2">
                   {selectedCountry.additionalLevies.map((levy, i) => (
-                    <span key={i} className="text-xs bg-lime-50 text-lime-900 font-medium px-3 py-1.5 rounded-lg border border-lime-300">
+                    <span key={i} className="text-xs bg-lime-50 text-lime-900 font-medium px-3 py-1.5 rounded-lg border border-lime-300 dark:bg-lime-950/30 dark:text-lime-400">
                       {levy}
                     </span>
                   ))}
@@ -164,17 +164,17 @@ export const MultiCountryPayroll: React.FC<MultiCountryPayrollProps> = ({ onOpen
 
               {/* Supported Regional Hubs */}
               <div className="space-y-2">
-                <span className="text-xs font-bold text-slate-900 uppercase">Supported Metropolitan Centers</span>
-                <div className="flex items-center gap-2 text-xs text-slate-600">
+                <span className="text-xs font-bold text-slate-900 uppercase dark:text-white">Supported Metropolitan Centers</span>
+                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
                   <MapPin className="w-4 h-4 text-rose-600 shrink-0" />
                   <span>{selectedCountry.supportedCities.join(' · ')}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 dark:border-slate-700">
               <span>Automatic cross-border fx disbursement available</span>
-              <span className="text-emerald-700 font-semibold flex items-center gap-1">
+              <span className="text-emerald-700 font-semibold flex items-center gap-1 dark:text-emerald-400">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Fully Configured & Operational
               </span>
             </div>
