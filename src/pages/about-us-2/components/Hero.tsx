@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useCurrency } from '../../homepage/context/CurrencyContext';
 import {
   ArrowRight,
   Headphones,
@@ -21,6 +22,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'payroll' | 'attendance' | 'leave'>('overview');
+  const { formatMoney } = useCurrency();
 
   return (
     <section id="hero" className="relative overflow-hidden bg-gradient-to-b from-[#0A2540] via-[#0B3B73] to-[#0A2540] dark:from-[#050e18] dark:via-[#091f3c] dark:to-[#071322] text-white pt-12 pb-24 lg:pt-20 lg:pb-32 transition-colors duration-300">
@@ -30,12 +32,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) =
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Eyebrow Tag */}
-        <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-slate-100 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#84CC16] animate-pulse"></span>
-            <span>All-in-One African & Global Enterprise SaaS</span>
-            <span className="text-[#84CC16]">•</span>
-            <span className="text-slate-200">About NextSofthr</span>
+        <div className="flex justify-center mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2.5 max-w-full pl-1.5 pr-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 shadow-sm shadow-black/10">
+            <span className="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-full bg-[#84CC16] text-[#0A2540] text-[11px] font-extrabold uppercase tracking-wider leading-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0A2540] animate-pulse"></span>
+              About Us
+            </span>
+            <span className="text-xs sm:text-sm font-medium text-slate-100 truncate">
+              <span className="sm:hidden">All-in-One HR &amp; Payroll Platform</span>
+              <span className="hidden sm:inline">All-in-One HR, Payroll &amp; Business Platform for Africa &amp; Beyond</span>
+            </span>
           </div>
         </div>
 
@@ -98,22 +104,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) =
 
           <div className="relative bg-slate-900/90 rounded-2xl border border-white/20 shadow-2xl overflow-hidden backdrop-blur-xl">
             {/* Window Bar */}
-            <div className="bg-[#0A2540] px-4 py-3 border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-400/80"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-400/80"></div>
-                <div className="w-3 h-3 rounded-full bg-[#84CC16]"></div>
-                <span className="ml-2 text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#84CC16]"></span>
-                  app.nextsofthr.org / Executive Workspace
+            <div className="bg-[#0A2540] px-4 py-3 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-3 h-3 rounded-full bg-red-400/80 shrink-0"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-400/80 shrink-0"></div>
+                <div className="w-3 h-3 rounded-full bg-[#84CC16] shrink-0"></div>
+                <span className="ml-2 text-xs font-semibold text-slate-300 flex items-center gap-1.5 truncate">
+                  <span className="w-2 h-2 rounded-full bg-[#84CC16] shrink-0"></span>
+                  <span className="truncate">app.nextsofthr.org / Executive Workspace</span>
                 </span>
               </div>
 
               {/* View Switcher Tabs */}
-              <div className="hidden sm:flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/10 text-xs">
+              <div className="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/10 text-xs overflow-x-auto max-w-full">
                 <button
                   onClick={() => setActiveTab('overview')}
-                  className={`px-2.5 py-1 rounded font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeTab === 'overview'
                       ? 'bg-[#84CC16] text-[#0A2540] font-bold'
                       : 'text-slate-300 hover:text-white'
@@ -123,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) =
                 </button>
                 <button
                   onClick={() => setActiveTab('payroll')}
-                  className={`px-2.5 py-1 rounded font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeTab === 'payroll'
                       ? 'bg-[#84CC16] text-[#0A2540] font-bold'
                       : 'text-slate-300 hover:text-white'
@@ -133,7 +139,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) =
                 </button>
                 <button
                   onClick={() => setActiveTab('attendance')}
-                  className={`px-2.5 py-1 rounded font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeTab === 'attendance'
                       ? 'bg-[#84CC16] text-[#0A2540] font-bold'
                       : 'text-slate-300 hover:text-white'
@@ -143,7 +149,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) =
                 </button>
                 <button
                   onClick={() => setActiveTab('leave')}
-                  className={`px-2.5 py-1 rounded font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeTab === 'leave'
                       ? 'bg-[#84CC16] text-[#0A2540] font-bold'
                       : 'text-slate-300 hover:text-white'
@@ -288,18 +294,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) =
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs">
                       <div className="p-2 bg-slate-800/80 rounded-lg">
                         <div className="text-[10px] text-slate-400">Gross Salaries</div>
-                        <div className="font-bold text-white">₦52,400,000</div>
+                        <div className="font-bold text-white">{formatMoney(35286)}</div>
                       </div>
                       <div className="p-2 bg-slate-800/80 rounded-lg">
                         <div className="text-[10px] text-slate-400">Statutory PAYE/Pension</div>
-                        <div className="font-bold text-[#84CC16]">₦9,180,000</div>
+                        <div className="font-bold text-[#84CC16]">{formatMoney(6182)}</div>
                       </div>
                       <div className="p-2 bg-slate-800/80 rounded-lg">
                         <div className="text-[10px] text-slate-400">Net Disbursement</div>
-                        <div className="font-bold text-white">₦43,220,000</div>
+                        <div className="font-bold text-white">{formatMoney(29104)}</div>
                       </div>
                     </div>
 

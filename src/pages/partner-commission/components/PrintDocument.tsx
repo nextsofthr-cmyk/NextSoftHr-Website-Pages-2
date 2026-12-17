@@ -35,10 +35,12 @@ export const PrintDocument: React.FC<PrintDocumentProps> = ({ onClose }) => {
       <div className="max-w-4xl mx-auto space-y-8 bg-white text-slate-900 leading-relaxed text-sm">
         {/* Document Header */}
         <div className="border-b-2 border-slate-900 pb-6 space-y-2">
-          <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-black tracking-tight text-slate-950 uppercase">
-              NextSoftHR
-            </h1>
+          <div className="flex items-center justify-between gap-4">
+            <img
+              src="/next-soft-logo.png"
+              alt="NextSoftHr — Powering People. Driving Businesses"
+              className="h-10 w-auto object-contain"
+            />
             <span className="text-xs font-mono font-semibold px-2 py-1 rounded bg-slate-100 border border-slate-300">
               Schedule Version: 1.0
             </span>
@@ -54,7 +56,7 @@ export const PrintDocument: React.FC<PrintDocumentProps> = ({ onClose }) => {
           <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-slate-600 font-mono">
             <span>Website: <strong>www.nextsofthr.org</strong></span>
             <span>•</span>
-            <span>Phone: <strong>+2349158482622</strong></span>
+            <span>Phone: <strong>+2348152840762</strong></span>
             <span>•</span>
             <span className="italic">Tagline: "Powering People. Driving Businesses."</span>
           </div>
@@ -138,7 +140,7 @@ export const PrintDocument: React.FC<PrintDocumentProps> = ({ onClose }) => {
                 <div>Name: Engr. F. Erikefe</div>
                 <div>Title: Director of Global Channel Partnerships</div>
                 <div>Corporate Entity: NextSoftHR Technologies Ltd</div>
-                <div>Contact: www.nextsofthr.org | +2349158482622</div>
+                <div>Contact: www.nextsofthr.org | +2348152840762</div>
                 <div>Tagline: "Powering People. Driving Businesses."</div>
                 <div>Signature: ______________________ Date: __________________</div>
               </div>

@@ -20,7 +20,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         type="button"
         onClick={toggleTheme}
         className={`relative inline-flex items-center h-8 rounded-full p-1 w-15 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-lime-400 ${
-          isDark ? 'bg-[#0B1A3D] border border-blue-900/60' : 'bg-slate-200 border border-slate-300'
+          isDark ? 'bg-[#0B1A3D] border border-blue-900/60' : 'bg-slate-200 border border-slate-300 dark:bg-slate-700 dark:border-slate-700'
         } ${className}`}
         aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -29,7 +29,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           className={`transform transition-transform duration-300 ease-in-out flex items-center justify-center w-6 h-6 rounded-full shadow-sm ${
             isDark 
               ? 'translate-x-7 bg-lime-400 text-slate-950' 
-              : 'translate-x-0 bg-white text-slate-800'
+              : 'translate-x-0 bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100'
           }`}
         >
           {isDark ? (

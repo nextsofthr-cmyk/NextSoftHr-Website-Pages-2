@@ -167,7 +167,7 @@ export const CoreValues: React.FC = () => {
                         <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-[#162D4E] border border-blue-100/60 dark:border-blue-800/40 flex items-center justify-center group-hover:scale-110 transition-transform">
                           {getIcon(val.iconName)}
                         </div>
-                        <span className="font-mono text-2xl font-extrabold text-slate-300 dark:text-slate-600 group-hover:text-[#84CC16] transition-colors">
+                        <span className="font-mono text-2xl font-extrabold text-slate-400 dark:text-slate-500 group-hover:text-[#84CC16] transition-colors">
                           {val.number}
                         </span>
                       </div>

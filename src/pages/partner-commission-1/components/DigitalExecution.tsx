@@ -243,7 +243,7 @@ export const DigitalExecution: React.FC<DigitalExecutionProps> = ({
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>NextSoftHR Cryptographically Logged Certificate</span>
             </div>
-            <span>Support: +2349158482622 · www.nextsofthr.org</span>
+            <span>Support: +2348152840762 · www.nextsofthr.org</span>
           </div>
         </div>
       )}

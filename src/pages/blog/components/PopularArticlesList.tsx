@@ -24,7 +24,7 @@ export const PopularArticlesList: React.FC<PopularArticlesListProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-slate-50/80 dark:bg-[#081B30] rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200 dark:border-[#1E3656] transition-colors duration-300">
           {/* Header */}
-          <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200 dark:border-[#1E3656]">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-8 pb-4 border-b border-slate-200 dark:border-[#1E3656]">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-[#8EE000]/20 flex items-center justify-center text-slate-950 dark:text-[#8EE000] font-bold">
                 <Flame className="w-4 h-4 text-[#0A3F7E] dark:text-[#8EE000]" />
@@ -70,7 +70,7 @@ export const PopularArticlesList: React.FC<PopularArticlesListProps> = ({
                         <span className="font-mono text-slate-400 dark:text-slate-400">{article.views.toLocaleString()} views</span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0A3F7E] dark:group-hover:text-[#60A5FA] transition-colors line-clamp-1 font-heading">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0A3F7E] dark:group-hover:text-[#60A5FA] transition-colors line-clamp-2 sm:line-clamp-1 font-heading">
                         {article.title}
                       </h3>
                     </div>

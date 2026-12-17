@@ -20,7 +20,6 @@ import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
 import { TrialModal, DemoModal, ContactSalesModal, SecurityModal } from './components/Modals';
 import { MobileStickyCTA } from './components/MobileStickyCTA';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { LimitedTrialBonusBanner } from './components/LimitedTrialBonusBanner';
 import { PRICING_PLANS } from './data/pricingData';
 import { BillingCycle, CurrencyCode, PricingPlan, IndustrySolution, AddOnItem } from './types';
@@ -278,12 +277,6 @@ function PricingContent() {
         onOpenDemo={handleOpenDemo}
       />
 
-      {/* Floating Live Chat Action Widget to Contact Support Agents */}
-      <LiveChatWidget
-        selectedCurrency={selectedCurrency}
-        onOpenTrial={() => handleOpenTrial()}
-        onOpenDemo={handleOpenDemo}
-      />
 
       {/* Subtle Limited Time Trial Bonus Banner triggering at page bottom */}
       <LimitedTrialBonusBanner

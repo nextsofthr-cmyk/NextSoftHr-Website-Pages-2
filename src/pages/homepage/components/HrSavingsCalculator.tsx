@@ -453,7 +453,7 @@ Calculated via NextSofthr.com`;
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5">
                   {[
                     { rate: 50, label: 'Conservative', desc: 'Core payroll & leave auto' },
                     { rate: 75, label: 'Standard (Recommended)', desc: 'Full HR, shifts & self-service' },

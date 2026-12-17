@@ -532,11 +532,11 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ initialPartner
 
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
-                  href="tel:+2349158482622"
+                  href="tel:+2348152840762"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-blue-900 dark:hover:bg-blue-800 text-white text-xs font-bold transition-all border border-blue-500 dark:border-blue-700 shadow-sm"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-[#B8F010]" />
-                  <span>Call Partner Desk (+234 915 848 2622)</span>
+                  <span>Call Partner Desk (+234 815 284 0762)</span>
                 </a>
 
                 <button

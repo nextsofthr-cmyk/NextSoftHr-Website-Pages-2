@@ -382,7 +382,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     benefits: [
       "Go live in as little as 7 to 14 business days",
       "Zero loss of historical payroll and employee records",
-      "Direct phone support via our dedicated line: +2349158482622",
+      "Direct phone support via our dedicated line: +2348152840762",
     ],
     supportedInRegions:
       "On-site in major African commercial hubs & remote globally",
@@ -1862,7 +1862,7 @@ export const FAQ_LIST: FAQItem[] = [
     category: "Getting Started",
     question: "Can I request a demo?",
     answer:
-      'Yes! You can click the "Book a Demo" button anywhere on this page to schedule an interactive personalized walkthrough with one of our HR technology specialists, or call us directly at +2349158482622. We will demonstrate how NextSofthr can be tailored to your exact business size and industry requirements.',
+      'Yes! You can click the "Book a Demo" button anywhere on this page to schedule an interactive personalized walkthrough with one of our HR technology specialists, or call us directly at +2348152840762. We will demonstrate how NextSofthr can be tailored to your exact business size and industry requirements.',
   },
 ];
 

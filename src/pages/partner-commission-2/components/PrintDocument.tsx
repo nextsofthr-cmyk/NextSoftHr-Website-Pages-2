@@ -54,7 +54,7 @@ export const PrintDocument: React.FC<PrintDocumentProps> = ({ onClose }) => {
           <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-slate-600 font-mono">
             <span>Website: <strong>www.nextsofthr.org</strong></span>
             <span>•</span>
-            <span>Phone: <strong>+2349158482622</strong></span>
+            <span>Phone: <strong>+2348152840762</strong></span>
             <span>•</span>
             <span className="italic">Tagline: "Powering People. Driving Businesses."</span>
           </div>
@@ -138,7 +138,7 @@ export const PrintDocument: React.FC<PrintDocumentProps> = ({ onClose }) => {
                 <div>Name: Engr. F. Erikefe</div>
                 <div>Title: Director of Global Channel Partnerships</div>
                 <div>Corporate Entity: NextSoftHR Technologies Ltd</div>
-                <div>Contact: www.nextsofthr.org | +2349158482622</div>
+                <div>Contact: www.nextsofthr.org | +2348152840762</div>
                 <div>Tagline: "Powering People. Driving Businesses."</div>
                 <div>Signature: ______________________ Date: __________________</div>
               </div>

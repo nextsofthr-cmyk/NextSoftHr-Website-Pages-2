@@ -29,7 +29,7 @@ const INQUIRY_TEMPLATES = [
 ];
 
 export const WhatsAppButton = ({
-  salesPhoneNumber = '15552347890',
+  salesPhoneNumber = '2348152840762',
   defaultMessage = "Hi MsmeBooks Sales Team, I have an inquiry about the NextSofthr platform and would like to learn more."
 }: WhatsAppButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -86,13 +86,13 @@ export const WhatsAppButton = ({
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-none" id="whatsapp-widget-container">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none" id="whatsapp-widget-container">
       {/* Interactive Chat Card Popover */}
       {isOpen && (
         <div
           ref={chatCardRef}
           id="whatsapp-chat-card"
-          className="pointer-events-auto mb-4 w-[340px] sm:w-[380px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fadeIn transition-all duration-300"
+          className="pointer-events-auto mb-4 w-[calc(100vw-2rem)] max-w-[380px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-fadeIn transition-all duration-300"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-emerald-600 to-teal-700 p-4 sm:p-5 text-white relative">

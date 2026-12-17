@@ -97,7 +97,7 @@ export const LearnerPortal: React.FC<LearnerPortalProps> = ({
           <div className="flex items-center gap-3">
             <div className="text-right hidden sm:block">
               <span className="text-xs font-bold text-white block">Chidinma Osuagwu</span>
-              <span className="text-[10px] text-slate-400">Head of People Ops · FinBridge</span>
+              <span className="text-[10px] text-slate-400">Head of People Ops Â· FinBridge</span>
             </div>
 
             <button
@@ -239,13 +239,13 @@ export const LearnerPortal: React.FC<LearnerPortalProps> = ({
                       <PlayCircle className="w-10 h-10" />
                     </div>
                     <span className="text-xs font-semibold text-lime-300">
-                      Module 2 · Lesson {activeLessonIndex + 1}
+                      Module 2 Â· Lesson {activeLessonIndex + 1}
                     </span>
                     <h4 className="text-base sm:text-lg font-bold mt-1 max-w-md">
                       Calculating Statutory PAYE Allowances & Pension Remittances
                     </h4>
                     <p className="text-xs text-slate-300 mt-1">
-                      Faculty: Babatunde Adeleke, FCA · NextSoftHR Executive Suite
+                      Faculty: Babatunde Adeleke, FCA Â· NextSoftHR Executive Suite
                     </p>
 
                     <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800">
@@ -272,7 +272,7 @@ export const LearnerPortal: React.FC<LearnerPortalProps> = ({
                           className={`w-full p-2.5 rounded-lg text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
                             item.active
                               ? 'bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-[#0F4C81] dark:text-[#84CC16] font-bold'
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300'
+                              : 'hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
                           }`}
                         >
                           <div className="flex items-center gap-2">
@@ -504,7 +504,7 @@ export const LearnerPortal: React.FC<LearnerPortalProps> = ({
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">Chidinma Osuagwu</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">chidinma.o@finbridge.africa · Member ID #NSHR-58291</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">chidinma.o@finbridge.africa Â· Member ID #NSHR-58291</p>
                 </div>
               </div>
 

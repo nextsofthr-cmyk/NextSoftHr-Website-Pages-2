@@ -21,7 +21,6 @@ import { Footer } from './components/Footer';
 import { PortalModal, EventModal } from './components/Modals';
 import { PartnerBadgeModal } from './components/PartnerBadgeModal';
 import { FloatingAiAssistant } from './components/FloatingAiAssistant';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { ResourceItem } from './types';
 import { PartnerBadgeOptions } from './utils/badgeGenerator';
 import { CheckCircle2, Download, Globe } from 'lucide-react';
@@ -203,8 +202,6 @@ function PartnersContent() {
         selectedCategory={selectedPartnerCategory}
       />
 
-      {/* Floating Live Chat & Support Help Dialog */}
-      <LiveChatWidget onGoToApply={() => handleApplyClick()} />
 
       {/* Toast Notification for Downloads */}
       {downloadNotification && (

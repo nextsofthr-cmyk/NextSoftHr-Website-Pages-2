@@ -359,7 +359,7 @@ export const ContactSalesModal: React.FC<ModalProps> = ({ isOpen, onClose }) => 
               Contact Enterprise Sales
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Direct line: <a href="tel:+2349158482622" className="text-[#0265DC] dark:text-blue-300 font-bold">+2349158482622</a>
+              Direct line: <a href="tel:+2348152840762" className="text-[#0265DC] dark:text-blue-300 font-bold">+2348152840762</a>
             </p>
 
             <form

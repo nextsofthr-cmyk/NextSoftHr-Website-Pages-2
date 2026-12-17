@@ -79,7 +79,7 @@ export function generatePartnerDirectoryPdf(
   doc.text('www.nextsofthr.org', pageWidth - margin, 32, { align: 'right' });
   doc.setTextColor(226, 232, 240);
   doc.setFont('helvetica', 'normal');
-  doc.text('Tel: +234 915 848 2622', pageWidth - margin, 44, { align: 'right' });
+  doc.text('Tel: +234 815 284 0762', pageWidth - margin, 44, { align: 'right' });
   doc.text('partners@nextsofthr.org', pageWidth - margin, 56, { align: 'right' });
 
   // 2. Report Overview & Filter Metadata Box

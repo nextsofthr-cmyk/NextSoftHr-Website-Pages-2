@@ -88,11 +88,11 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onContactClick }) => {
 
           <div className="flex items-center gap-3">
             <a
-              href="tel:+2349158482622"
+              href="tel:+2348152840762"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-blue-950 hover:bg-slate-50 dark:hover:bg-blue-900 border border-slate-300 dark:border-blue-700 text-xs font-bold text-slate-800 dark:text-white transition-all shadow-xs"
             >
               <Phone className="w-3.5 h-3.5 text-blue-600 dark:text-[#B8F010]" />
-              <span>+234 915 848 2622</span>
+              <span>+234 815 284 0762</span>
             </a>
 
             <button

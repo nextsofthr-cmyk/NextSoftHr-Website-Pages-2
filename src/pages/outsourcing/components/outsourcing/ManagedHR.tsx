@@ -104,28 +104,28 @@ export const ManagedHR: React.FC<ManagedHRProps> = ({
       {/* Visual Operational Flow: Your Business -> NextSofthr HR Team -> NextSofthr Platform -> Employees & Managers */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-2 mb-12">
-          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Operating Model</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Operating Model</span>
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight dark:text-white">
             How Managed HR Operates Seamlessly
           </h2>
-          <p className="text-sm text-slate-600 max-w-2xl mx-auto">
+          <p className="text-sm text-slate-600 max-w-2xl mx-auto dark:text-slate-400">
             The modern operating architecture connecting executive leadership, specialized HR professionals, and daily team self-service.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
           {/* Node 1 */}
-          <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md relative flex flex-col justify-between">
+          <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md relative flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center font-bold text-sm mb-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center font-bold text-sm mb-3 dark:bg-blue-950/40 dark:text-blue-300">
                 01
               </div>
-              <h3 className="text-base font-bold text-slate-900">Your Business</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Your Business</h3>
               <p className="text-xs text-slate-500 mt-1">
                 Executive founders, directors, and operational heads set goals, approve budgets, and steer company culture.
               </p>
             </div>
-            <div className="pt-4 border-t border-slate-100 text-[11px] font-semibold text-blue-700">
+            <div className="pt-4 border-t border-slate-100 text-[11px] font-semibold text-blue-700 dark:border-slate-700 dark:text-blue-300">
               Strategic Intent & Leadership
             </div>
           </div>
@@ -150,33 +150,33 @@ export const ManagedHR: React.FC<ManagedHRProps> = ({
           </div>
 
           {/* Node 3 */}
-          <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md relative flex flex-col justify-between">
+          <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md relative flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-lime-50 text-lime-700 flex items-center justify-center font-bold text-sm mb-3">
+              <div className="w-10 h-10 rounded-xl bg-lime-50 text-lime-700 flex items-center justify-center font-bold text-sm mb-3 dark:bg-lime-950/30 dark:text-lime-400">
                 03
               </div>
-              <h3 className="text-base font-bold text-slate-900">NextSofthr Platform</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">NextSofthr Platform</h3>
               <p className="text-xs text-slate-500 mt-1">
                 Automated workflows, leave calendars, biometric attendance sync, audit logs, and AI copilot intelligence.
               </p>
             </div>
-            <div className="pt-4 border-t border-slate-100 text-[11px] font-semibold text-lime-700">
+            <div className="pt-4 border-t border-slate-100 text-[11px] font-semibold text-lime-700 dark:border-slate-700 dark:text-lime-400">
               Intelligent Cloud Engine
             </div>
           </div>
 
           {/* Node 4 */}
-          <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md relative flex flex-col justify-between">
+          <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md relative flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm mb-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm mb-3 dark:bg-emerald-950/30 dark:text-emerald-400">
                 04
               </div>
-              <h3 className="text-base font-bold text-slate-900">Employees & Managers</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Employees & Managers</h3>
               <p className="text-xs text-slate-500 mt-1">
                 Employees access mobile payslips, request time-off, and receive dedicated HR care. Line managers approve with 1 click.
               </p>
             </div>
-            <div className="pt-4 border-t border-slate-100 text-[11px] font-semibold text-emerald-700">
+            <div className="pt-4 border-t border-slate-100 text-[11px] font-semibold text-emerald-700 dark:border-slate-700 dark:text-emerald-400">
               Empowered & Supported Team
             </div>
           </div>
@@ -185,26 +185,26 @@ export const ManagedHR: React.FC<ManagedHRProps> = ({
 
       {/* Interactive Managed HR Solution Pod Builder */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-50 rounded-2xl p-6 sm:p-10 border border-slate-200 space-y-8">
+        <div className="bg-slate-50 rounded-2xl p-6 sm:p-10 border border-slate-200 space-y-8 dark:bg-slate-800/60 dark:border-slate-700">
           <div className="text-center space-y-2">
-            <span className="text-xs font-bold text-[#0F2D6B] uppercase tracking-wider">Solution Customizer</span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            <span className="text-xs font-bold text-[#0F2D6B] uppercase tracking-wider dark:text-blue-100">Solution Customizer</span>
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
               Configure Your Dedicated Managed HR Pod
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto dark:text-slate-400">
               Select your team size to view the recommended dedicated staffing structure and delivery scope.
             </p>
           </div>
 
           {/* Toggle buttons */}
           <div className="flex justify-center">
-            <div className="inline-flex p-1 bg-white rounded-xl border border-slate-200 shadow-2xs">
+            <div className="inline-flex p-1 bg-white rounded-xl border border-slate-200 shadow-2xs dark:bg-slate-900 dark:border-slate-700">
               <button
                 onClick={() => setTeamSize('growth')}
                 className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
                   teamSize === 'growth' 
                     ? 'bg-[#0F2D6B] text-white shadow-sm' 
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
                 }`}
               >
                 15 - 50 Employees
@@ -214,7 +214,7 @@ export const ManagedHR: React.FC<ManagedHRProps> = ({
                 className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
                   teamSize === 'midsize' 
                     ? 'bg-[#0F2D6B] text-white shadow-sm' 
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
                 }`}
               >
                 50 - 250 Employees (Recommended)
@@ -224,7 +224,7 @@ export const ManagedHR: React.FC<ManagedHRProps> = ({
                 className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
                   teamSize === 'enterprise' 
                     ? 'bg-[#0F2D6B] text-white shadow-sm' 
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
                 }`}
               >
                 250+ Enterprise Scale
@@ -233,33 +233,33 @@ export const ManagedHR: React.FC<ManagedHRProps> = ({
           </div>
 
           {/* Pod breakdown card */}
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-md max-w-3xl mx-auto space-y-5">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-md max-w-3xl mx-auto space-y-5 dark:bg-slate-900 dark:border-slate-700">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700">
               <div>
-                <span className="text-xs font-bold text-blue-700 uppercase">Target Scale</span>
-                <h4 className="text-lg font-bold text-slate-900">{podConfigs[teamSize].label}</h4>
+                <span className="text-xs font-bold text-blue-700 uppercase dark:text-blue-300">Target Scale</span>
+                <h4 className="text-lg font-bold text-slate-900 dark:text-white">{podConfigs[teamSize].label}</h4>
               </div>
-              <span className="text-xs font-mono bg-lime-100 text-lime-800 px-2.5 py-1 rounded-full font-semibold">
+              <span className="text-xs font-mono bg-lime-100 text-lime-800 px-2.5 py-1 rounded-full font-semibold dark:bg-lime-900/30 dark:text-lime-400">
                 {podConfigs[teamSize].sla}
               </span>
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm">
               <div className="flex items-start gap-3">
-                <span className="font-bold text-slate-900 w-36 shrink-0">Senior Leadership:</span>
-                <span className="text-slate-700">{podConfigs[teamSize].hrbp}</span>
+                <span className="font-bold text-slate-900 w-36 shrink-0 dark:text-white">Senior Leadership:</span>
+                <span className="text-slate-700 dark:text-slate-300">{podConfigs[teamSize].hrbp}</span>
               </div>
               <div className="flex items-start gap-3">
-                <span className="font-bold text-slate-900 w-36 shrink-0">Specialist Support:</span>
-                <span className="text-slate-700">{podConfigs[teamSize].specialists}</span>
+                <span className="font-bold text-slate-900 w-36 shrink-0 dark:text-white">Specialist Support:</span>
+                <span className="text-slate-700 dark:text-slate-300">{podConfigs[teamSize].specialists}</span>
               </div>
               <div className="flex items-start gap-3">
-                <span className="font-bold text-slate-900 w-36 shrink-0">Key Deliverables:</span>
-                <span className="text-slate-700">{podConfigs[teamSize].deliverables}</span>
+                <span className="font-bold text-slate-900 w-36 shrink-0 dark:text-white">Key Deliverables:</span>
+                <span className="text-slate-700 dark:text-slate-300">{podConfigs[teamSize].deliverables}</span>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-slate-100 flex items-center justify-between dark:border-slate-700">
               <span className="text-xs text-slate-500">Includes NextSofthr Cloud Platform & ESS/MSS access</span>
               <button
                 onClick={() => onOpenLeadModal(`Managed HR - ${podConfigs[teamSize].label}`)}
@@ -276,20 +276,20 @@ export const ManagedHR: React.FC<ManagedHRProps> = ({
       {/* 12 Managed Services Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-2 mb-10">
-          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Full Operational Scope</span>
-          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
+          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Full Operational Scope</span>
+          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             12 Essential Services Included in Managed HR
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {managedServices.map((svc) => (
-            <div key={svc.title} className="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-400 transition-colors shadow-2xs space-y-2">
+            <div key={svc.title} className="p-5 bg-white rounded-xl border border-slate-200 hover:border-blue-400 transition-colors shadow-2xs space-y-2 dark:bg-slate-900 dark:border-slate-700">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-lime-500"></div>
-                <h4 className="text-sm font-bold text-slate-900">{svc.title}</h4>
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white">{svc.title}</h4>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">{svc.desc}</p>
+              <p className="text-xs text-slate-600 leading-relaxed dark:text-slate-400">{svc.desc}</p>
             </div>
           ))}
         </div>

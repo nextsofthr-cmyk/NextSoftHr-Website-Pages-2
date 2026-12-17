@@ -23,12 +23,12 @@ import { PartnerPortalModal } from './components/PartnerPortalModal';
 import { AiPartnerMatchSection } from './components/AiPartnerMatchSection';
 import { AiPartnerMatchWidget } from './components/AiPartnerMatchWidget';
 import { FloatingAiMatchButton } from './components/FloatingAiMatchButton';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { Sparkles } from 'lucide-react';
 
 import { MOCK_PARTNERS } from './data/partners';
 import { Partner, FilterState, PartnerApplication, PartnerEnquiry } from './types';
 import { LanguageProvider } from './context/LanguageContext';
+import { useTheme } from '../homepage/context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 
 function PartnerRegistryContent() {
@@ -52,30 +52,9 @@ function PartnerRegistryContent() {
   const [isPortalModalOpen, setIsPortalModalOpen] = useState(false);
   const [isAiMatchModalOpen, setIsAiMatchModalOpen] = useState(false);
 
-  // Theme state: dark mode with localStorage support and system preference fallback
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('nextsofthr_theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDarkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('nextsofthr_theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('nextsofthr_theme', 'light');
-    }
-  }, [isDarkMode]);
-
-  const toggleTheme = () => {
-    setIsDarkMode(prev => !prev);
-  };
+  // Shared Global Theme State
+  const { theme, toggleTheme } = useTheme();
+  const isDarkMode = theme === 'dark';
 
   // Application and Enquiry logs
   const [applications, setApplications] = useState<PartnerApplication[]>([
@@ -301,17 +280,10 @@ function PartnerRegistryContent() {
       />
 
       {/* Floating Bottom-Right Action Cluster: Live Support Chat & AI Partner Match */}
-      <div className="fixed bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 sm:gap-3">
+      <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 flex items-center gap-2 sm:gap-3">
         {/* Floating AI Partner Match Launcher Button with Robust Custom Tooltip */}
         <FloatingAiMatchButton onClick={() => setIsAiMatchModalOpen(true)} />
 
-        {/* Floating Live Chat Icon & Support Help Dialog */}
-        <LiveChatWidget
-          allPartners={MOCK_PARTNERS}
-          onOpenDirectory={scrollToDirectory}
-          onOpenRegistration={scrollToRegistration}
-          onOpenAiMatch={() => setIsAiMatchModalOpen(true)}
-        />
       </div>
 
       {/* Floating AI Partner Match Modal */}

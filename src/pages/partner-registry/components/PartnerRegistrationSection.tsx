@@ -221,7 +221,7 @@ export const PartnerRegistrationSection: React.FC<PartnerRegistrationSectionProp
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                        placeholder="+234 915 848 2622"
+                        placeholder="+234 815 284 0762"
                         className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-[#061227] border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-700 dark:focus:border-[#c8f526]"
                       />
                     </div>
@@ -331,7 +331,7 @@ export const PartnerRegistrationSection: React.FC<PartnerRegistrationSectionProp
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                     Services You Intend to Deliver with NextSofthr (Select all that apply)
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {availableServices.map((service) => (
                       <label 
                         key={service}

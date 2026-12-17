@@ -70,7 +70,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
               {languageConfig.code}
             </span>
             <span className="text-slate-500 dark:text-slate-400 font-medium text-[11px] hidden xl:inline">
-              · {languageConfig.nativeName}
+              Â· {languageConfig.nativeName}
             </span>
           </div>
         ) : (
@@ -131,7 +131,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-blue-50 dark:bg-blue-950/70 text-[#2563EB] dark:text-blue-400 font-bold'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-850 text-slate-700 dark:text-slate-300'
+                        : 'hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">

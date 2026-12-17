@@ -127,14 +127,14 @@ export const FAQSection: React.FC = () => {
           <div>
             <div className="text-sm font-bold text-slate-900 dark:text-white">Have a specific or custom question?</div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Our workforce specialists are available via phone (+2349158482622) or email.
+              Our workforce specialists are available via phone (+2348152840762) or email.
             </div>
           </div>
           <a
-            href="tel:+2349158482622"
+            href="tel:+2348152840762"
             className="px-4 py-2 rounded-xl text-xs font-bold text-[#0265DC] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/80 hover:bg-blue-100 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800/60 whitespace-nowrap transition-colors"
           >
-            Call +2349158482622
+            Call +2348152840762
           </a>
         </div>
       </div>

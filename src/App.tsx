@@ -1,7 +1,9 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { GlobalPageSwitcher } from './components/GlobalPageSwitcher';
 import { ScrollToTop } from './components/ScrollToTop';
+import { GlobalLiveChat } from './components/GlobalLiveChat';
+import { GlobalScrollToTopButton } from './components/GlobalScrollToTopButton';
+import { CurrencyTextSync } from './components/CurrencyTextSync';
 
 // Lazy-loaded pages for optimal performance & code splitting
 const Homepage = lazy(() => import('./pages/homepage/App'));
@@ -36,9 +38,9 @@ const PageLoadingFallback: React.FC = () => (
       <div className="w-20 h-20 rounded-full border-4 border-blue-600/20 border-t-blue-600 border-r-lime-400 animate-spin"></div>
       {/* Branded NextSoftHr Favicon */}
       <img
-        src="/favicon.jpeg"
+        src="/nextsoft-new-icon.png"
         alt="NextSoftHr Logo"
-        className="absolute w-10 h-10 rounded-xl object-contain shadow-md"
+        className="absolute w-10 h-10 object-contain"
       />
     </div>
     <div className="text-center space-y-1 font-sans">
@@ -228,8 +230,12 @@ export default function App() {
               </Suspense>
             </PageErrorBoundary>
 
-      {/* Omnipresent Page Switcher and Directory */}
-      <GlobalPageSwitcher />
+            {/* Global Scroll to Top Button & Support Chat */}
+            <GlobalScrollToTopButton />
+            <GlobalLiveChat />
+
+            {/* Re-prices literal USD amounts in page copy whenever the currency changes */}
+            <CurrencyTextSync />
     </Router>
         </CurrencyProvider>
       </LanguageProvider>

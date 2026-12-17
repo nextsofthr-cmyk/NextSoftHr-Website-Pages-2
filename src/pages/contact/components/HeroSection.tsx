@@ -12,7 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTalkToTeam, onBookDe
   const { t } = useLanguage();
 
   return (
-    <section id="hero-section" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-b from-[#0B1F3A] via-[#0D2547] to-[#0B1F3A] text-white">
+    <section id="hero-section" className="relative pt-10 sm:pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-b from-[#0B1F3A] via-[#0D2547] to-[#0B1F3A] text-white">
       {/* Background Animated Gradient Blobs */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-tr from-[#1769E0]/20 via-[#C8F000]/10 to-transparent rounded-full blur-3xl pointer-events-none -z-0"></div>
       <div className="absolute -top-24 right-0 w-96 h-96 bg-[#1769E0]/25 rounded-full blur-3xl pointer-events-none"></div>

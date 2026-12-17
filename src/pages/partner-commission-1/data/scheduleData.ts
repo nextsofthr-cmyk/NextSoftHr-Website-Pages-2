@@ -27,7 +27,7 @@ export const SCHEDULE_METADATA: ScheduleMetadata = {
   title: "NEXTSOFTHR PARTNER COMMISSION & REVENUE SHARE SCHEDULE",
   subtitle: "Schedule B to the NextSoftHR Reseller, Partner, Distributor, Affiliate & Associate Agreement",
   website: "www.nextsofthr.org",
-  phone: "+2349158482622",
+  phone: "+2348152840762",
   tagline: "Powering People. Driving Businesses.",
   version: "1.0",
   effectiveDate: "March 2026",

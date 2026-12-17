@@ -87,7 +87,7 @@ export const ShiftScheduleSection = ({ onOpenDemo }: ShiftScheduleProps) => {
 
           {/* Calendar Roster Table */}
           <div className="p-4 sm:p-6 overflow-x-auto">
-            <table className="w-full text-xs">
+            <table className="w-full min-w-[920px] text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800">
                   <th className="text-left py-3 px-3 font-bold text-slate-700 dark:text-slate-300 w-48">Employee</th>

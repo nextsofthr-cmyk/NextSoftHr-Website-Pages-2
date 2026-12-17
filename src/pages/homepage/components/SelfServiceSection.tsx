@@ -79,7 +79,7 @@ export const SelfServiceSection = ({ onOpenDemo, onOpenPayslip }: SelfServicePro
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 text-xs">
                   {ESS_FEATURES.map((f, i) => (
                     <div key={i} className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
                       <CheckCircle2 className="w-3.5 h-3.5 text-lime-600 dark:text-lime-400 shrink-0" />
@@ -160,7 +160,7 @@ export const SelfServiceSection = ({ onOpenDemo, onOpenPayslip }: SelfServicePro
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 text-xs">
                   {MSS_FEATURES.map((f, i) => (
                     <div key={i} className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
                       <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />

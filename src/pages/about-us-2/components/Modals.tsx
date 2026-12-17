@@ -309,7 +309,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </a>
 
               <a
-                href={`https://wa.me/2349158482622?text=Hello%20NextSofthr%20Team,%20I%20would%20like%20to%20learn%20more%20about%20your%20HR%20and%20Payroll%20platform.`}
+                href={`https://wa.me/2348152840762?text=Hello%20NextSofthr%20Team,%20I%20would%20like%20to%20learn%20more%20about%20your%20HR%20and%20Payroll%20platform.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/60 border border-emerald-100 dark:border-emerald-800/40 transition-colors text-emerald-900 dark:text-emerald-300"

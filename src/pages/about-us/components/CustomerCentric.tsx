@@ -38,7 +38,7 @@ export const CustomerCentric: React.FC<CustomerCentricProps> = ({ onOpenContact 
     },
     {
       title: 'Human Support',
-      desc: 'Responsive in-app chat, dedicated account managers, and direct phone assistance (+2349158482622).',
+      desc: 'Responsive in-app chat, dedicated account managers, and direct phone assistance (+2348152840762).',
       icon: Headphones,
     },
     {

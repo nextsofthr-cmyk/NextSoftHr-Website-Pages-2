@@ -465,8 +465,8 @@ export const CustomerSuccessStories = ({
                         key={idx}
                         className="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-slate-700 transition-colors"
                       >
-                        <div className="flex items-baseline justify-between">
-                          <span className="text-2xl sm:text-3xl font-black font-mono text-emerald-400 tracking-tight">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                          <span className="whitespace-nowrap text-2xl sm:text-3xl font-black font-mono text-emerald-400 tracking-tight">
                             {res.metric}
                           </span>
                           <span className="text-[11px] font-semibold text-slate-400">

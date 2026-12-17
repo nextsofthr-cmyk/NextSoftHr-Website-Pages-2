@@ -147,10 +147,10 @@ export const AiInsightsInteractive: React.FC<AiInsightsInteractiveProps> = ({ on
                 >
                   <Icon className="w-4 h-4" />
                 </div>
-                <div className="truncate">
-                  <div className="text-xs font-bold truncate">{item.name}</div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold leading-snug">{item.name}</div>
                   <div
-                    className={`text-[10px] truncate ${
+                    className={`text-[10px] leading-snug ${
                       isSelected ? 'text-slate-300 dark:text-slate-200' : 'text-slate-400'
                     }`}
                   >
@@ -267,7 +267,7 @@ export const AiInsightsInteractive: React.FC<AiInsightsInteractiveProps> = ({ on
               </div>
 
               {/* Bottom Assistant CTA */}
-              <div className="pt-2 flex items-center justify-between">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs text-slate-500 dark:text-slate-400">Integrated into NextSoftHr Enterprise Suite</span>
                 <button
                   onClick={onExploreAi}

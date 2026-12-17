@@ -7,9 +7,11 @@ import {
   MapPin,
   ArrowRight,
   Coins,
+  Globe,
   Sparkles
 } from 'lucide-react';
 import { CurrencySelector } from '../pages/homepage/components/CurrencySelector';
+import { LanguageSelector } from '../pages/homepage/components/LanguageSelector';
 import { ThemeToggle } from '../pages/homepage/components/ThemeToggle';
 
 export interface GlobalFooterProps {
@@ -118,7 +120,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
               <img
                 src="/next-soft-logo.png"
                 alt="NextSoftHr — Powering People. Driving Businesses"
-                className="h-11 w-auto object-contain bg-white/95 rounded-lg p-1.5 shadow-sm transition-transform group-hover:scale-[1.02]"
+                className="h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
               />
             </Link>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -138,8 +140,8 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-lime-400 shrink-0" />
-                <a href="tel:+2349158482622" className="hover:text-white transition-colors">
-                  +2349158482622
+                <a href="tel:+2348152840762" className="hover:text-white transition-colors">
+                  +2348152840762
                 </a>
               </div>
             </div>
@@ -465,6 +467,16 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
 
             <div className="flex items-center gap-2">
               <span className="text-slate-300 font-semibold flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-lime-400" />
+                <span>Language:</span>
+              </span>
+              <LanguageSelector variant="footer" />
+            </div>
+
+            <div className="hidden sm:block h-4 w-px bg-slate-800" />
+
+            <div className="flex items-center gap-2">
+              <span className="text-slate-300 font-semibold flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-lime-400" />
                 <span>Appearance:</span>
               </span>
@@ -500,13 +512,13 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
         </div>
 
         {/* Copyright and Legal */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-4 flex flex-col lg:flex-row items-center justify-between text-xs text-slate-500 gap-4 text-center lg:text-left">
           <div className="flex items-center gap-3">
             <span>
               @2026 NextSoftHr. All Rights Reserved Trade Mark of NextSoft-Group
             </span>
           </div>
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link
               to="/privacy-policy"
               className="hover:text-slate-400 transition-colors cursor-pointer"

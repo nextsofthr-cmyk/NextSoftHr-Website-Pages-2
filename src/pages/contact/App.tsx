@@ -13,7 +13,6 @@ import { FAQSection } from './components/FAQSection';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
 import { StickyMobileBar } from './components/StickyMobileBar';
-import { LiveChatBubble } from './components/LiveChatBubble';
 import { EnquiryType } from './types';
 import { LanguageProvider } from './context/LanguageContext';
 
@@ -154,11 +153,6 @@ function ContactContent() {
         onTalkToSales={handleTalkToSales}
       />
 
-      {/* Floating Live Chat Bubble with Real-time Engagement Modal */}
-      <LiveChatBubble
-        onOpenDemo={handleBookDemo}
-        onOpenSales={handleTalkToSales}
-      />
     </div>
   );
 }

@@ -57,7 +57,7 @@ export const PolicySummaryCard: React.FC<PolicySummaryCardProps> = ({ currentLan
   };
 
   return (
-    <div id="policy-summary" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12 relative z-10">
+    <div id="policy-summary" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12 relative z-10">
       <div className="bg-white dark:bg-[#131D31] rounded-2xl shadow-lg border border-slate-200/90 dark:border-slate-800 overflow-hidden transition-colors duration-200">
         {/* Top Interactive Selector Tabs */}
         <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0F172A] px-4 sm:px-6 pt-3">

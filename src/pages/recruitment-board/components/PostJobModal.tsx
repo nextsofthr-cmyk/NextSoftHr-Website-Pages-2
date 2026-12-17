@@ -70,7 +70,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
   const [employmentType, setEmploymentType] = useState<JobType>('Full-Time');
   const [experienceLevel, setExperienceLevel] = useState<ExperienceLevel>('Mid Level');
   const [category, setCategory] = useState('Information Technology');
-  const [salaryRange, setSalaryRange] = useState('₦1,800,000 - ₦2,500,000');
+  const [salaryRange, setSalaryRange] = useState('â‚¦1,800,000 - â‚¦2,500,000');
   const [currency, setCurrency] = useState(currentCurrency || 'NGN');
   const [department, setDepartment] = useState('Engineering');
   const [description, setDescription] = useState('');
@@ -205,7 +205,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
       } catch {}
     }
     if (onToast) {
-      onToast('✨ Free Starter Plan activated! You can now publish 1 job per week and 4 free jobs a month across all categories.');
+      onToast('âœ¨ Free Starter Plan activated! You can now publish 1 job per week and 4 free jobs a month across all categories.');
     }
   };
 
@@ -228,12 +228,12 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
       setEmploymentType('Full-Time');
       setExperienceLevel('Mid Level');
       setCategory('Administration');
-      setSalaryRange('₦850,000 - ₦1,400,000 / month');
+      setSalaryRange('â‚¦850,000 - â‚¦1,400,000 / month');
       setCurrency('NGN');
       setDepartment('Private Office');
       setDescription('Directly support the Principal across venture investments, international travel arrangements, diary coordination, and strategic business initiatives.');
       setResponsibilitiesText('Manage executive calendar, private engagements, and flight itineraries\nPrepare briefing documents, board packs, and investment summaries\nCoordinate personal property and vendor operational contracts');
-      setRequirementsText('3+ years assisting high-net-worth individuals or C-suite founders\nExceptional discretion, confidential record management, and punctuality\nBachelor’s degree and mastery of Google Workspace / Microsoft 365');
+      setRequirementsText('3+ years assisting high-net-worth individuals or C-suite founders\nExceptional discretion, confidential record management, and punctuality\nBachelorâ€™s degree and mastery of Google Workspace / Microsoft 365');
     } else if (type === 'company') {
       setTitle('Senior Lead Backend Engineer (Payment Rails)');
       setCompanyName('Paystack Financial');
@@ -243,10 +243,10 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
       setEmploymentType('Full-Time');
       setExperienceLevel('Senior Level');
       setCategory('Information Technology');
-      setSalaryRange('₦2,500,000 - ₦3,800,000 / month');
+      setSalaryRange('â‚¦2,500,000 - â‚¦3,800,000 / month');
       setCurrency('NGN');
       setDepartment('Core Infrastructure');
-      setDescription('Join Paystack’s core banking infrastructure squad building fault-tolerant transaction switches processing billions in monthly volume.');
+      setDescription('Join Paystackâ€™s core banking infrastructure squad building fault-tolerant transaction switches processing billions in monthly volume.');
       setResponsibilitiesText('Architect low-latency payment reconciliation pipelines\nCollaborate with product and compliance on PCI-DSS level 1 standards\nMentor mid-level engineers and conduct deep architectural reviews');
       setRequirementsText('5+ years building distributed backend services in TypeScript/Node or Go\nDeep experience with PostgreSQL, Redis, Kafka, and AWS\nDemonstrated understanding of financial transaction ledgers');
     } else if (type === 'agency') {
@@ -275,7 +275,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
       setEmploymentType('Full-Time');
       setExperienceLevel('Executive');
       setCategory('Information Technology');
-      setSalaryRange('£140,000 - £185,000 / year + Equity');
+      setSalaryRange('Â£140,000 - Â£185,000 / year + Equity');
       setCurrency('GBP');
       setDepartment('Executive C-Suite');
       setDescription('Confidential retained executive headhunting search for a Chief Technology Officer leading a 150-person engineering organization across Europe and Africa.');
@@ -293,7 +293,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
     // Strict quota verification for free plan
     if (!effectiveSubscription.isPaid && !quotaStats.canPostFree) {
       if (onToast) {
-        onToast(`⚠️ Free post limit reached! ${quotaStats.usedThisWeek >= 1 ? 'Max 1 post per week' : 'Max 4 posts per month'}. Please upgrade to a Paid Plan to post immediately.`);
+        onToast(`âš ï¸ Free post limit reached! ${quotaStats.usedThisWeek >= 1 ? 'Max 1 post per week' : 'Max 4 posts per month'}. Please upgrade to a Paid Plan to post immediately.`);
       }
       return;
     }
@@ -402,11 +402,11 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
     setIsSuccess(true);
     if (onToast) {
       if (effectiveSubscription.isPaid) {
-        onToast(`🎉 Vacancy published successfully under Pro Plan!`);
+        onToast(`ðŸŽ‰ Vacancy published successfully under Pro Plan!`);
       } else {
         const remainingWeek = Math.max(0, quotaStats.weeklyRemaining - 1);
         const remainingMonth = Math.max(0, quotaStats.monthlyRemaining - 1);
-        onToast(`🎉 Free vacancy published! Quota remaining: ${remainingWeek}/1 this week, ${remainingMonth}/4 this month.`);
+        onToast(`ðŸŽ‰ Free vacancy published! Quota remaining: ${remainingWeek}/1 this week, ${remainingMonth}/4 this month.`);
       }
     }
     setTimeout(() => {
@@ -545,7 +545,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                     <div>
                       <h4 className="text-base font-bold text-slate-900 dark:text-white">Free Starter Plan</h4>
                       <p className="text-2xl font-extrabold text-[#142B4A] dark:text-white mt-1">
-                        ₦0 <span className="text-xs font-normal text-slate-500">/ forever</span>
+                        â‚¦0 <span className="text-xs font-normal text-slate-500">/ forever</span>
                       </p>
                     </div>
                     <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-3">
@@ -590,7 +590,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                     <div>
                       <h4 className="text-base font-bold text-slate-900 dark:text-white">Employer Growth Pro</h4>
                       <p className="text-2xl font-extrabold text-[#2563EB] dark:text-blue-400 mt-1">
-                        ₦45,000 <span className="text-xs font-normal text-slate-500">/ month</span>
+                        â‚¦45,000 <span className="text-xs font-normal text-slate-500">/ month</span>
                       </p>
                     </div>
                     <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300 border-t border-blue-200/60 dark:border-blue-800/60 pt-3">
@@ -652,7 +652,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-600 dark:text-slate-300">
-                        Weekly Limit: <strong className={quotaStats.usedThisWeek >= 1 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-800 dark:text-slate-100'}>{quotaStats.usedThisWeek}/1 used</strong> ({quotaStats.weeklyRemaining} remaining) · Monthly Limit: <strong className={quotaStats.usedThisMonth >= 4 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-800 dark:text-slate-100'}>{quotaStats.usedThisMonth}/4 used</strong> ({quotaStats.monthlyRemaining} remaining)
+                        Weekly Limit: <strong className={quotaStats.usedThisWeek >= 1 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-800 dark:text-slate-100'}>{quotaStats.usedThisWeek}/1 used</strong> ({quotaStats.weeklyRemaining} remaining) Â· Monthly Limit: <strong className={quotaStats.usedThisMonth >= 4 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-800 dark:text-slate-100'}>{quotaStats.usedThisMonth}/4 used</strong> ({quotaStats.monthlyRemaining} remaining)
                       </p>
                     </div>
 
@@ -743,7 +743,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                       </p>
                     </div>
                     <div className="mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-700 text-[10px] font-semibold text-[#2563EB] dark:text-blue-400">
-                      Direct hire · No agency
+                      Direct hire Â· No agency
                     </div>
                   </button>
 
@@ -837,7 +837,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                 </div>
 
                 {/* Quick Auto-Fill Template Helper */}
-                <div className="mt-2.5 flex items-center justify-between bg-slate-50 dark:bg-slate-850 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                <div className="mt-2.5 flex items-center justify-between bg-slate-50 dark:bg-slate-900 p-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
                   <span className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>Want an example? Load a realistic template:</span>
@@ -847,18 +847,18 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                     onClick={() => loadTemplate(posterType)}
                     className="text-[11px] font-bold text-[#2563EB] dark:text-blue-400 hover:underline cursor-pointer"
                   >
-                    Load {posterType.charAt(0).toUpperCase() + posterType.slice(1)} Template ⚡
+                    Load {posterType.charAt(0).toUpperCase() + posterType.slice(1)} Template âš¡
                   </button>
                 </div>
               </div>
 
               {/* --- Step 2: Persona-Specific Entity Fields --- */}
-              <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-850/80 border border-slate-200/80 dark:border-slate-800 space-y-3">
+              <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-3">
                 <span className="font-bold text-slate-800 dark:text-slate-200 block text-xs">
-                  {posterType === 'individual' && '👤 Individual / Private Client Details'}
-                  {posterType === 'company' && '🏢 Employer / Company Profile'}
-                  {posterType === 'agency' && '🤝 Staffing Agency & Client Representation'}
-                  {posterType === 'headhunter' && '🎯 Executive Search Mandate Details'}
+                  {posterType === 'individual' && 'ðŸ‘¤ Individual / Private Client Details'}
+                  {posterType === 'company' && 'ðŸ¢ Employer / Company Profile'}
+                  {posterType === 'agency' && 'ðŸ¤ Staffing Agency & Client Representation'}
+                  {posterType === 'headhunter' && 'ðŸŽ¯ Executive Search Mandate Details'}
                 </span>
 
                 {/* Individual specific fields */}
@@ -1125,7 +1125,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({
                         required
                         value={salaryRange}
                         onChange={(e) => setSalaryRange(e.target.value)}
-                        placeholder="e.g. ₦1,500,000 - ₦2,200,000"
+                        placeholder="e.g. â‚¦1,500,000 - â‚¦2,200,000"
                         className="flex-1 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 text-xs"
                       />
                     </div>

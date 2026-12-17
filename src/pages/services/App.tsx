@@ -25,9 +25,6 @@ import { HRSavingsCalculator } from './components/HRSavingsCalculator';
 import { FAQSection } from './components/FAQSection';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
-import { LiveChatWidget } from './components/LiveChatWidget';
-import { WhatsAppFAB } from './components/WhatsAppFAB';
-import { ScrollToTop } from './components/ScrollToTop';
 import { ServiceModal, IndustryModal, DemoModal, GetStartedModal } from './components/Modals';
 import { ThemeProvider } from './context/ThemeContext';
 import { ServiceItem, IndustryItem } from './types';
@@ -147,20 +144,8 @@ function ServicesContent() {
         onOpenDemo={handleOpenDemo}
       />
 
-      {/* Floating Action Button: WhatsApp Sales & Inquiry Desk */}
-      <WhatsAppFAB
-        phoneNumber="2349158482622"
-        displayPhone="+234 915 848 2622"
-      />
 
-      {/* Floating Live Chat & Support Agent Help Dialog */}
-      <LiveChatWidget
-        onOpenDemo={handleOpenDemo}
-        onOpenGetStarted={handleOpenGetStarted}
-      />
 
-      {/* Dynamic Scroll to Top Navigation Button */}
-      <ScrollToTop />
     </div>
   );
 }

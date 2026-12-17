@@ -111,7 +111,7 @@ export const AdminPolicyEditorModal: React.FC<AdminPolicyEditorModalProps> = ({
             </div>
             <div>
               <span className="font-semibold text-slate-700 dark:text-slate-300 block">{t.adminModal.hotlineLabel}</span>
-              <span>+2349158482622</span>
+              <span>+2348152840762</span>
             </div>
           </div>
 

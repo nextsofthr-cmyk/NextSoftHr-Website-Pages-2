@@ -31,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
   const { t } = useCommissionLanguage();
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 shadow-md dark:shadow-2xl transition-colors no-print">
+    <header className="relative z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 shadow-md dark:shadow-2xl transition-colors no-print">
       {/* Top Corporate Utility Bar */}
       <div className="bg-slate-100 dark:bg-gradient-to-r dark:from-slate-900 dark:via-indigo-950/60 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800/50 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 py-1.5 px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 transition-colors">
         <div className="flex items-center gap-3">
@@ -61,11 +61,11 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
           <span className="text-slate-300 dark:text-slate-700">•</span>
           <a
-            href="tel:+2349158482622"
+            href="tel:+2348152840762"
             className="flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors"
           >
             <Phone className="w-3 h-3 text-blue-600 dark:text-cyan-400" />
-            <span>+2349158482622</span>
+            <span>+2348152840762</span>
           </a>
         </div>
       </div>
@@ -80,21 +80,18 @@ export const Header: React.FC<HeaderProps> = ({
           }}
           className="cursor-pointer flex items-center gap-3 group select-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 p-0.5 shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
-            <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[10px] flex items-center justify-center">
-              <Building2 className="w-5 h-5 text-blue-600 dark:text-cyan-400" />
-            </div>
-          </div>
+          <img
+            src="/next-soft-logo.png"
+            alt="NextSoftHr — Powering People. Driving Businesses"
+            className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+          />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                Next<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-cyan-400 dark:to-blue-500">Soft</span>HR
-              </span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-cyan-950/80 dark:text-cyan-300 border border-blue-200 dark:border-cyan-800/60 uppercase tracking-wider">
                 Schedule B
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">
               {t('brand.doc_subtitle')}
             </p>
           </div>

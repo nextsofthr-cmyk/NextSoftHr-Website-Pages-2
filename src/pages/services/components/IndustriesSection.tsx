@@ -78,10 +78,10 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center justify-center gap-2 mb-10 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
           <button
             onClick={() => setFilterCategory("all")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               filterCategory === "all"
                 ? "bg-[#0256C4] text-white shadow-md"
                 : "bg-white dark:bg-[#0D2644] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-900/50 border border-slate-200 dark:border-blue-800"
@@ -91,7 +91,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({
           </button>
           <button
             onClick={() => setFilterCategory("corporate")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               filterCategory === "corporate"
                 ? "bg-[#0256C4] text-white shadow-md"
                 : "bg-white dark:bg-[#0D2644] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-900/50 border border-slate-200 dark:border-blue-800"
@@ -101,7 +101,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({
           </button>
           <button
             onClick={() => setFilterCategory("industrial")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               filterCategory === "industrial"
                 ? "bg-[#0256C4] text-white shadow-md"
                 : "bg-white dark:bg-[#0D2644] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-900/50 border border-slate-200 dark:border-blue-800"
@@ -111,7 +111,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({
           </button>
           <button
             onClick={() => setFilterCategory("service")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               filterCategory === "service"
                 ? "bg-[#0256C4] text-white shadow-md"
                 : "bg-white dark:bg-[#0D2644] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-900/50 border border-slate-200 dark:border-blue-800"

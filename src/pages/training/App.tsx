@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { openLiveChat } from '../../components/GlobalLiveChat';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { CurrencyProvider, useCurrency } from './context/CurrencyContext';
@@ -26,7 +27,6 @@ import { CorporateModal } from './components/CorporateModal';
 import { CertificateModal } from './components/CertificateModal';
 import { LearnerPortal } from './components/LearnerPortal';
 import { AITrainingAdvisorModal } from './components/AITrainingAdvisorModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 
 import { COURSES } from './data/academyData';
 import { Course, EnrolledCourse, CertificateData, LearningPath, TrainingBundle, UpcomingSession } from './types';
@@ -49,7 +49,6 @@ function AcademyApp() {
   const [isCorporateOpen, setIsCorporateOpen] = useState(false);
   const [isCertificateOpen, setIsCertificateOpen] = useState(false);
   const [isAIAdvisorOpen, setIsAIAdvisorOpen] = useState(false);
-  const [isLiveChatOpen, setIsLiveChatOpen] = useState(false);
   const [activeCertificate, setActiveCertificate] = useState<CertificateData | null>(null);
   const [isPortalOpen, setIsPortalOpen] = useState(false);
 
@@ -229,7 +228,7 @@ function AcademyApp() {
           setIsRegistrationOpen(true);
         }}
         onOpenAIAdvisor={() => setIsAIAdvisorOpen(true)}
-        onOpenLiveChat={() => setIsLiveChatOpen(true)}
+        onOpenLiveChat={openLiveChat}
         enrolledCount={enrolledCourses.length}
       />
 
@@ -280,7 +279,7 @@ function AcademyApp() {
           enrolledCourses={enrolledCourses}
           onSelectCourse={(c) => setDetailCourse(c)}
           onEnrollCourse={handleEnrollCourse}
-          onOpenLiveChat={() => setIsLiveChatOpen(true)}
+          onOpenLiveChat={openLiveChat}
           onOpenCorporate={() => setIsCorporateOpen(true)}
           currency={currency}
         />
@@ -325,7 +324,7 @@ function AcademyApp() {
         />
 
         {/* Section 20: Frequently Asked Questions */}
-        <FaqSection onOpenLiveChat={() => setIsLiveChatOpen(true)} />
+        <FaqSection onOpenLiveChat={openLiveChat} />
 
         {/* Section 21: Final CTA Section */}
         <FinalCtaSection
@@ -345,18 +344,6 @@ function AcademyApp() {
         onOpenCorporate={() => setIsCorporateOpen(true)}
       />
 
-      {/* Real-Time Live Chat & Admissions Widget */}
-      <LiveChatWidget
-        isOpen={isLiveChatOpen}
-        onToggle={() => setIsLiveChatOpen((prev) => !prev)}
-        onOpenRegister={(course) => {
-          setRegPreselectedCourse(course || COURSES[0]);
-          setIsRegistrationOpen(true);
-        }}
-        onViewCourse={(course) => {
-          setDetailCourse(course);
-        }}
-      />
 
       {/* MODAL 1: Course Details (Section 23) */}
       <CourseDetailModal

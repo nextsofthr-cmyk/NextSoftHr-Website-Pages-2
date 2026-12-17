@@ -65,20 +65,20 @@ export const DataMigrationCenter: React.FC<DataMigrationCenterProps> = ({ onOpen
       {/* Migration Process: Export -> Validate -> Clean -> Import -> Verify -> Go Live */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-2 mb-10">
-          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Flawless Data Transition</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Flawless Data Transition</span>
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight dark:text-white">
             The 6-Stage Migration Pipeline
           </h2>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {migrationPipeline.map((p) => (
-            <div key={p.step} className="p-4 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-              <div className="text-xs font-mono font-bold text-[#0F2D6B] bg-blue-50 px-2 py-0.5 rounded w-fit mb-2">
+            <div key={p.step} className="p-4 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between dark:bg-slate-900 dark:border-slate-700">
+              <div className="text-xs font-mono font-bold text-[#0F2D6B] bg-blue-50 px-2 py-0.5 rounded w-fit mb-2 dark:bg-blue-950/40 dark:text-blue-100">
                 {p.step}
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">{p.title}</h4>
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white">{p.title}</h4>
                 <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{p.desc}</p>
               </div>
             </div>
@@ -88,17 +88,17 @@ export const DataMigrationCenter: React.FC<DataMigrationCenterProps> = ({ onOpen
 
       {/* Interactive Migration Simulator & Validation Reports */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6 dark:bg-slate-900 dark:border-slate-700">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4 dark:border-slate-700">
             <div>
-              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Automated Pre-Flight Check</span>
-              <h3 className="text-2xl font-bold text-slate-900">Sample Ingestion Validation Report</h3>
+              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Automated Pre-Flight Check</span>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Sample Ingestion Validation Report</h3>
               <p className="text-xs text-slate-500">Dataset: 142 Employee Master Personnel Records from Legacy Excel</p>
             </div>
 
             <button
               onClick={handleSimulateValidation}
-              className="px-4 py-2 bg-blue-50 hover:bg-blue-100 text-[#0F2D6B] text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 bg-blue-50 hover:bg-blue-100 text-[#0F2D6B] text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors dark:bg-blue-950/40 dark:text-blue-100"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${validationState === 'validating' ? 'animate-spin' : ''}`} />
               <span>Re-Run Data Schema Validation</span>
@@ -111,21 +111,21 @@ export const DataMigrationCenter: React.FC<DataMigrationCenterProps> = ({ onOpen
               <div 
                 key={i} 
                 className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                  res.isError ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50 border-slate-200'
+                  res.isError ? 'bg-amber-50/70 border-amber-200 dark:border-amber-800/50 dark:bg-amber-950/30' : 'bg-slate-50 border-slate-200 dark:bg-slate-800/60 dark:border-slate-700'
                 }`}
               >
                 <div className="space-y-1">
-                  <div className="text-xs font-bold text-slate-900">{res.field}</div>
-                  <div className="text-[11px] text-slate-600">{res.count}</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">{res.field}</div>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400">{res.count}</div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   {res.isError ? (
-                    <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full flex items-center gap-1 dark:bg-amber-900/30 dark:text-amber-400">
                       <AlertTriangle className="w-3.5 h-3.5" /> NextSofthr Specialist Resolving
                     </span>
                   ) : (
-                    <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full flex items-center gap-1 dark:bg-emerald-900/30 dark:text-emerald-400">
                       <Check className="w-3.5 h-3.5" /> Verified
                     </span>
                   )}
@@ -134,7 +134,7 @@ export const DataMigrationCenter: React.FC<DataMigrationCenterProps> = ({ onOpen
             ))}
           </div>
 
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-900">
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-900 dark:bg-emerald-950/30 dark:border-emerald-800/50 dark:text-emerald-400">
             <span className="font-semibold">Ready for production cutover · 0 breaking schema errors</span>
             <button
               onClick={() => onOpenLeadModal('Data Migration Consultation')}

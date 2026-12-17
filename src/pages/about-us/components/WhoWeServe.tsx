@@ -100,10 +100,10 @@ export const WhoWeServe: React.FC<WhoWeServeProps> = ({ onOpenDemo }) => {
         {/* Controls: Category Filter & Search Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-white dark:bg-[#0E2038] p-3 rounded-2xl border border-slate-200 dark:border-blue-900/40 shadow-sm transition-colors duration-300">
           {/* Tab Filters */}
-          <div className="flex items-center gap-1.5 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
             <button
               onClick={() => setFilter('all')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 filter === 'all'
                   ? 'bg-[#0B3B73] dark:bg-[#84CC16] text-white dark:text-[#0A2540]'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -113,7 +113,7 @@ export const WhoWeServe: React.FC<WhoWeServeProps> = ({ onOpenDemo }) => {
             </button>
             <button
               onClick={() => setFilter('size')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 filter === 'size'
                   ? 'bg-[#0B3B73] dark:bg-[#84CC16] text-white dark:text-[#0A2540]'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -123,7 +123,7 @@ export const WhoWeServe: React.FC<WhoWeServeProps> = ({ onOpenDemo }) => {
             </button>
             <button
               onClick={() => setFilter('industry')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 filter === 'industry'
                   ? 'bg-[#0B3B73] dark:bg-[#84CC16] text-white dark:text-[#0A2540]'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'

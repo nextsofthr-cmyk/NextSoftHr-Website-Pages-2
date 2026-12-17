@@ -75,11 +75,11 @@ export const FAQSection: React.FC = () => {
             </p>
           </div>
           <a
-            href="tel:+2349158482622"
+            href="tel:+2348152840762"
             className="px-5 py-2.5 rounded-xl bg-[#0c2b64] dark:bg-[#c8f526] hover:bg-blue-800 dark:hover:bg-lime-300 text-white dark:text-[#071938] font-bold text-xs shadow-sm transition-colors shrink-0 flex items-center gap-1.5"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            <span>Call +234 915 848 2622</span>
+            <span>Call +234 815 284 0762</span>
           </a>
         </div>
 

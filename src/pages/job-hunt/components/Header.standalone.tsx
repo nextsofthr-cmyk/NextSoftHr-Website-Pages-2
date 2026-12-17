@@ -895,11 +895,11 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <a
-                    href="tel:+2349158482622"
+                    href="tel:+2348152840762"
                     className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-[#0265DC] font-medium"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#0265DC] dark:text-blue-400" />
-                    <span>+2349158482622</span>
+                    <span>+2348152840762</span>
                   </a>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

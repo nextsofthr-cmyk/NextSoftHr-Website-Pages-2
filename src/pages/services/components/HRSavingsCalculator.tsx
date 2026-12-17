@@ -155,7 +155,7 @@ export const HRSavingsCalculator: React.FC<HRSavingsCalculatorProps> = ({
 
   const handleWhatsAppQuote = () => {
     const text = `Hello NextSofthr Sales Team! We just used your HR Savings Calculator for our organization of ${headcount} employees. Our projected monthly savings is approx ${formatMoney(calculations.netMonthlySavings * currencyMultiplier)}. We would like to discuss deploying NextSofthr.`;
-    window.open(`https://wa.me/2349158482622?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/2348152840762?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

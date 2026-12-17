@@ -30,7 +30,7 @@ export const ComparisonSection = ({ onOpenDemo, onOpenGetStarted }: ComparisonSe
         <div className="max-w-5xl mx-auto bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg">
           
           {/* Table Header */}
-          <div className="grid grid-cols-12 bg-slate-900 dark:bg-slate-950 text-white p-4 sm:p-6 border-b border-slate-800 text-sm font-bold">
+          <div className="hidden sm:grid grid-cols-12 bg-slate-900 dark:bg-slate-950 text-white p-4 sm:p-6 border-b border-slate-800 text-sm font-bold">
             <div className="col-span-4 sm:col-span-3 text-slate-300">
               {dict.comparison.colDomain}
             </div>
@@ -49,21 +49,21 @@ export const ComparisonSection = ({ onOpenDemo, onOpenGetStarted }: ComparisonSe
             {COMPARISON_DATA.map((row, idx) => (
               <div 
                 key={idx}
-                className="grid grid-cols-12 p-4 sm:p-5 items-center text-xs sm:text-sm hover:bg-white dark:hover:bg-slate-800/60 transition-colors"
+                className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-0 p-4 sm:p-5 sm:items-center text-sm hover:bg-white dark:hover:bg-slate-800/60 transition-colors"
               >
                 {/* Domain */}
-                <div className="col-span-4 sm:col-span-3 font-bold text-slate-900 dark:text-white pr-2">
+                <div className="sm:col-span-3 font-bold text-base sm:text-sm text-slate-900 dark:text-white pr-2">
                   {row.feature}
                 </div>
 
                 {/* Traditional */}
-                <div className="col-span-4 sm:col-span-4 text-slate-500 dark:text-slate-400 pr-3 flex items-start gap-2">
+                <div className="sm:col-span-4 text-slate-500 dark:text-slate-400 px-2.5 sm:px-0 sm:pr-3 flex items-start gap-2">
                   <X className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                   <span className="leading-snug">{row.traditional}</span>
                 </div>
 
                 {/* NextSofthr */}
-                <div className="col-span-4 sm:col-span-5 text-slate-900 dark:text-slate-200 font-medium flex items-start gap-2 bg-lime-50/60 dark:bg-lime-950/20 p-2.5 rounded-xl border border-lime-200/60 dark:border-lime-900/40">
+                <div className="sm:col-span-5 text-slate-900 dark:text-slate-200 font-medium flex items-start gap-2 bg-lime-50/60 dark:bg-lime-950/20 p-2.5 rounded-xl border border-lime-200/60 dark:border-lime-900/40">
                   <Check className="w-4 h-4 text-lime-600 dark:text-lime-400 shrink-0 mt-0.5 stroke-[2.5]" />
                   <span className="leading-snug text-slate-800 dark:text-slate-200">{row.nextsoft}</span>
                 </div>

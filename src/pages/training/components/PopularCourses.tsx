@@ -47,6 +47,9 @@ const getInstructorInitials = (name: string): string => {
 };
 
 
+const FALLBACK_COURSE_IMAGE =
+  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80';
+
 export const PopularCourses: React.FC<PopularCoursesProps> = ({
   courses,
   onViewCourse,
@@ -198,6 +201,12 @@ export const PopularCourses: React.FC<PopularCoursesProps> = ({
                       <img
                         src={course.image}
                         alt={course.title}
+                        loading="lazy"
+                        onError={(e) => {
+                          if (e.currentTarget.src !== FALLBACK_COURSE_IMAGE) {
+                            e.currentTarget.src = FALLBACK_COURSE_IMAGE;
+                          }
+                        }}
                         className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
                       />
                       
@@ -205,7 +214,7 @@ export const PopularCourses: React.FC<PopularCoursesProps> = ({
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
 
                       {/* Category & Skill Level Badges */}
-                      <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap z-10">
+                      <div className="absolute top-3 left-3 pr-24 flex items-center gap-1.5 flex-wrap z-10">
                         <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-[#0F4C81] dark:bg-blue-600 text-white shadow-xs">
                           {course.category}
                         </span>
@@ -261,7 +270,7 @@ export const PopularCourses: React.FC<PopularCoursesProps> = ({
                     {/* Body Content */}
                     <div className="p-5">
                       {/* Duration & Certificate */}
-                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-2">
                         <div className="flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-slate-400" />
                           <span>{course.duration}</span>
@@ -289,7 +298,7 @@ export const PopularCourses: React.FC<PopularCoursesProps> = ({
                       {/* Instructor Info */}
                       <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
                         <div
-                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-600 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
+                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-950 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
                           title={course.instructor.name}
                         >
                           {getInstructorInitials(course.instructor.name)}
@@ -308,7 +317,7 @@ export const PopularCourses: React.FC<PopularCoursesProps> = ({
 
                   {/* Footer: Price & Actions */}
                   <div className="p-5 pt-0 mt-2">
-                    <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                       <div>
                         <div className="text-[10px] text-slate-400 uppercase font-semibold">Tuition</div>
                         <div className="text-lg font-extrabold text-[#0F4C81] dark:text-[#84CC16]">
@@ -359,6 +368,11 @@ export const PopularCourses: React.FC<PopularCoursesProps> = ({
                 <img
                   src={c.image}
                   alt={c.title}
+                  onError={(e) => {
+                    if (e.currentTarget.src !== FALLBACK_COURSE_IMAGE) {
+                      e.currentTarget.src = FALLBACK_COURSE_IMAGE;
+                    }
+                  }}
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg object-cover border-2 border-[#0F4C81] dark:border-[#84CC16]"
                   title={c.title}
                 />

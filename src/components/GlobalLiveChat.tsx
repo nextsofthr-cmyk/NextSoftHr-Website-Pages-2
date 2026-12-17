@@ -112,7 +112,13 @@ const KNOWLEDGE_BASE: KnowledgeArticle[] = [
   }
 ];
 
-export const LiveChatWidget = () => {
+const OPEN_EVENT = 'nextsofthr:open-live-chat';
+
+/** Open the site-wide live chat from anywhere (e.g. an "Ask an advisor" button). */
+export const openLiveChat = () => window.dispatchEvent(new Event(OPEN_EVENT));
+
+/** Site-wide support chat, mounted once in App.tsx. */
+export const GlobalLiveChat = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'chat' | 'ticket' | 'help'>('chat');
   const [hasUnreadAlert, setHasUnreadAlert] = useState(true);
@@ -175,6 +181,12 @@ export const LiveChatWidget = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
+
+  useEffect(() => {
+    const open = () => { setIsOpen(true); setHasUnreadAlert(false); };
+    window.addEventListener(OPEN_EVENT, open);
+    return () => window.removeEventListener(OPEN_EVENT, open);
+  }, []);
 
   const toggleDialog = () => {
     setIsOpen(prev => !prev);
@@ -262,7 +274,7 @@ export const LiveChatWidget = () => {
     // Context-aware response simulation
     setTimeout(() => {
       setIsTyping(false);
-      let reply = "Thank you for providing that detail. Our support engineers have received your inquiry. If you need urgent assistance, feel free to use the 'Submit Ticket' tab or call our direct hotline at +1 (800) 555-6398.";
+      let reply = "Thank you for providing that detail. Our support engineers have received your inquiry. If you need urgent assistance, feel free to use the 'Submit Ticket' tab or call our direct hotline at +234 815 284 0762.";
       
       const lower = text.toLowerCase();
       if (lower.includes('price') || lower.includes('cost') || lower.includes('plan')) {
@@ -272,7 +284,7 @@ export const LiveChatWidget = () => {
       } else if (lower.includes('tax') || lower.includes('payroll') || lower.includes('salary')) {
         reply = "Our payroll engine updates automated tax tables and statutory compliance monthly. It includes one-click payslip distribution via web and mobile ESS!";
       } else if (lower.includes('whatsapp') || lower.includes('phone') || lower.includes('call')) {
-        reply = "You can chat with our support team on WhatsApp at +1 555 234 7890 or request an instant callback by opening the 'Contact Agents' tab!";
+        reply = "You can chat with our support team on WhatsApp at +234 815 284 0762 or request an instant callback by opening the 'Contact Agents' tab!";
       }
 
       const agentMsg: ChatMessage = {
@@ -310,7 +322,7 @@ export const LiveChatWidget = () => {
 
   const openWhatsApp = () => {
     const text = encodeURIComponent("Hi NextSofthr Support Team, I am requesting immediate support assistance with our platform.");
-    window.open(`https://wa.me/15552347890?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/2348152840762?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   const filteredArticles = KNOWLEDGE_BASE.filter(item => 
@@ -320,7 +332,7 @@ export const LiveChatWidget = () => {
   );
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-none" id="live-chat-widget-root">
+    <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 ${isOpen ? 'z-[60]' : 'z-40'} flex flex-col items-end pointer-events-none`} id="live-chat-widget-root">
       
       {/* Help Dialog Popover */}
       {isOpen && (
@@ -329,7 +341,7 @@ export const LiveChatWidget = () => {
           id="live-chat-help-dialog"
           role="dialog"
           aria-labelledby="live-chat-heading"
-          className="pointer-events-auto mb-4 w-[92vw] sm:w-[420px] max-h-[85vh] sm:max-h-[640px] flex flex-col bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden animate-fadeIn transition-all duration-300"
+          className="pointer-events-auto mb-4 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[calc(100dvh-7rem)] sm:max-h-[640px] flex flex-col bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden animate-fadeIn transition-all duration-300"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 p-4 sm:p-5 text-white relative shrink-0">
@@ -645,7 +657,7 @@ export const LiveChatWidget = () => {
                       </button>
 
                       <a
-                        href="tel:18005556398"
+                        href="tel:+2348152840762"
                         className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/80 hover:border-blue-400 text-left transition-all group"
                       >
                         <div className="flex items-center justify-between mb-1">
@@ -655,7 +667,7 @@ export const LiveChatWidget = () => {
                           <Phone className="w-3.5 h-3.5 text-blue-600" />
                         </div>
                         <p className="text-[10px] text-blue-700 dark:text-blue-400">
-                          +1 (800) 555-6398 (Toll Free)
+                          +234 815 284 0762
                         </p>
                       </a>
                     </div>
@@ -961,7 +973,7 @@ export const LiveChatWidget = () => {
           onClick={toggleDialog}
           aria-expanded={isOpen}
           aria-label="Open Live Chat to contact support agents"
-          className={`relative group p-4 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-blue-500/40 ${
+          className={`relative group p-3.5 sm:p-4 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-blue-500/40 ${
             isOpen 
               ? 'bg-slate-900 text-white rotate-90 scale-95 ring-2 ring-slate-700' 
               : 'bg-gradient-to-tr from-blue-700 via-indigo-600 to-blue-600 hover:from-blue-800 hover:to-indigo-700 text-white hover:scale-105 active:scale-95 ring-4 ring-blue-600/20'

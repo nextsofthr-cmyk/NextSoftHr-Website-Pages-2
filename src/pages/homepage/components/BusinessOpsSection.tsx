@@ -32,10 +32,10 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
 
         {/* Tab Selector */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
+          <div className="flex flex-col sm:flex-row w-full sm:w-auto p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
             <button
               onClick={() => setActiveTab('finance')}
-              className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+              className={`whitespace-nowrap px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'finance' 
                   ? 'bg-blue-600 text-white shadow-md' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -47,7 +47,7 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
 
             <button
               onClick={() => setActiveTab('crm')}
-              className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+              className={`whitespace-nowrap px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'crm' 
                   ? 'bg-blue-600 text-white shadow-md' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -59,7 +59,7 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
 
             <button
               onClick={() => setActiveTab('projects')}
-              className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+              className={`whitespace-nowrap px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'projects' 
                   ? 'bg-blue-600 text-white shadow-md' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -114,19 +114,19 @@ export const BusinessOpsSection = ({ onOpenDemo }: BusinessOpsProps) => {
               </div>
 
               {/* Ledger Preview */}
-              <div className="bg-white dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 text-xs font-mono">
-                <div className="flex justify-between font-bold text-slate-700 dark:text-slate-300 pb-2 border-b border-slate-200 dark:border-slate-700">
+              <div className="bg-white dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/80 text-xs font-mono overflow-x-auto">
+                <div className="flex justify-between gap-4 min-w-[460px] font-bold text-slate-700 dark:text-slate-300 pb-2 border-b border-slate-200 dark:border-slate-700">
                   <span>General Ledger Code</span>
                   <span>Debit / Credit</span>
                   <span>Status</span>
                 </div>
                 <div className="divide-y divide-slate-100 dark:divide-slate-700/60 text-slate-600 dark:text-slate-400">
-                  <div className="py-2.5 flex justify-between">
+                  <div className="py-2.5 flex justify-between gap-4 min-w-[460px]">
                     <span>GL-5100: Salaries & Wages</span>
                     <span className="text-slate-900 dark:text-white font-bold">{formatMoney(627220, { showDecimals: true })} DR</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-sans font-bold">Auto-Posted</span>
                   </div>
-                  <div className="py-2.5 flex justify-between">
+                  <div className="py-2.5 flex justify-between gap-4 min-w-[460px]">
                     <span>GL-2100: Payroll Taxes Withheld</span>
                     <span className="text-slate-900 dark:text-white font-bold">{formatMoney(182410, { showDecimals: true })} CR</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-sans font-bold">Auto-Posted</span>

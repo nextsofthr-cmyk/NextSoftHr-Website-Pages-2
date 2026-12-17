@@ -21,8 +21,8 @@ import { GetStartedModal } from './components/GetStartedModal';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
 import { CmsAdminModal } from './components/CmsAdminModal';
 import { SeoSitemapModal } from './components/SeoSitemapModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { LanguageProvider } from './context/LanguageContext';
+import { useTheme } from '../homepage/context/ThemeContext';
 
 function BlogContent() {
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES);
@@ -33,33 +33,8 @@ function BlogContent() {
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [selectedAuthor, setSelectedAuthor] = useState<string | null>(null);
 
-  // Theme state: 'light' or 'dark'
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      const saved = localStorage.getItem('nextsofthr_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    } catch {}
-    return 'light';
-  });
-
-  // Apply dark class to document root element
-  useEffect(() => {
-    try {
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      localStorage.setItem('nextsofthr_theme', theme);
-    } catch {}
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  // Shared Global Theme State
+  const { theme, toggleTheme } = useTheme();
 
   // Bookmarking with local state
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => {
@@ -406,11 +381,6 @@ function BlogContent() {
         />
       )}
 
-      {/* Floating Live Chat & Help Dialog */}
-      <LiveChatWidget
-        onOpenBookDemo={() => setIsBookDemoOpen(true)}
-        onOpenGetStarted={() => setIsGetStartedOpen(true)}
-      />
     </div>
   );
 }

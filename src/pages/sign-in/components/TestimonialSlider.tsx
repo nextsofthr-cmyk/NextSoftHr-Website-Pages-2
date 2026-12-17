@@ -234,7 +234,7 @@ export const TestimonialSlider: React.FC<TestimonialSliderProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#caff33] shrink-0" />
               </div>
               <div
-                className={`text-[11px] truncate ${
+                className={`text-[11px] ${
                   isDarkVariant ? 'text-blue-200/80' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >

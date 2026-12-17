@@ -173,7 +173,7 @@ Interview Date: ${evaluation.interviewDate} (${evaluation.interviewType})
 Overall Score: ${evaluation.overallScore} / 5.0 (${evaluation.recommendation})
 
 Criteria Ratings:
-${evaluation.criteriaRatings.map(c => `• ${c.criterion}: ${c.score}/5 - ${c.description}`).join('\n')}
+${evaluation.criteriaRatings.map(c => `â€¢ ${c.criterion}: ${c.score}/5 - ${c.description}`).join('\n')}
 
 Key Strengths:
 ${evaluation.keyStrengths.map(s => `+ ${s}`).join('\n')}
@@ -190,7 +190,7 @@ Next Steps: ${evaluation.nextSteps}`;
       navigator.clipboard.writeText(text);
     }
     setCopiedId(evaluation.id);
-    if (onToast) onToast(`📋 Copied official interview evaluation for ${evaluation.companyName}!`);
+    if (onToast) onToast(`ðŸ“‹ Copied official interview evaluation for ${evaluation.companyName}!`);
     setTimeout(() => setCopiedId(null), 2500);
   };
 
@@ -232,7 +232,7 @@ Next Steps: ${evaluation.nextSteps}`;
 
     setCommunityReviews(prev => [newFeedback, ...prev]);
     if (onSubmitFeedback) onSubmitFeedback(newFeedback);
-    if (onToast) onToast('✨ Interview feedback submitted anonymously to improve hiring transparency!');
+    if (onToast) onToast('âœ¨ Interview feedback submitted anonymously to improve hiring transparency!');
 
     setWhatWentWell('');
     setConstructiveFeedback('');
@@ -407,7 +407,7 @@ Next Steps: ${evaluation.nextSteps}`;
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-750">
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-700">
                         <div className="flex items-center gap-1.5">
                           <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 font-bold text-[10px] flex items-center justify-center text-slate-700 dark:text-slate-300">
                             {ev.recruiterAvatar || ev.recruiterName.slice(0, 2).toUpperCase()}
@@ -440,10 +440,10 @@ Next Steps: ${evaluation.nextSteps}`;
             {/* Right Column: Detailed Recruiter Evaluation Scorecard (7 Cols) */}
             <div className="lg:col-span-7">
               {activeEvaluation ? (
-                <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-700 space-y-6 shadow-sm">
+                <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-6 shadow-sm">
                   
                   {/* Scorecard Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-750 pb-5">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-700 pb-5">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
@@ -459,9 +459,9 @@ Next Steps: ${evaluation.nextSteps}`;
                       <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                         <Building2 className="w-3.5 h-3.5 text-slate-400" />
                         <span className="font-semibold">{activeEvaluation.companyName}</span>
-                        <span>·</span>
+                        <span>Â·</span>
                         <span>{activeEvaluation.interviewType}</span>
-                        <span>·</span>
+                        <span>Â·</span>
                         <span className="text-slate-400">{activeEvaluation.interviewDate}</span>
                       </div>
                     </div>
@@ -499,7 +499,7 @@ Next Steps: ${evaluation.nextSteps}`;
                           </span>
                         </div>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
-                          {activeEvaluation.recruiterRole} · {activeEvaluation.companyName}
+                          {activeEvaluation.recruiterRole} Â· {activeEvaluation.companyName}
                         </span>
                       </div>
                     </div>
@@ -579,7 +579,7 @@ Next Steps: ${evaluation.nextSteps}`;
                       <ul className="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
                         {activeEvaluation.keyStrengths.map((str, i) => (
                           <li key={i} className="flex items-start gap-1.5 leading-snug">
-                            <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
+                            <span className="text-emerald-500 font-bold shrink-0 mt-0.5">âœ“</span>
                             <span>{str}</span>
                           </li>
                         ))}
@@ -595,7 +595,7 @@ Next Steps: ${evaluation.nextSteps}`;
                       <ul className="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
                         {activeEvaluation.growthAreas.map((gr, i) => (
                           <li key={i} className="flex items-start gap-1.5 leading-snug">
-                            <span className="text-amber-500 font-bold shrink-0 mt-0.5">•</span>
+                            <span className="text-amber-500 font-bold shrink-0 mt-0.5">â€¢</span>
                             <span>{gr}</span>
                           </li>
                         ))}
@@ -668,7 +668,7 @@ Next Steps: ${evaluation.nextSteps}`;
         <div className="space-y-6 animate-in fade-in duration-150">
 
           {/* Overview Stats Bar */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 dark:from-slate-800/80 dark:via-emerald-950/20 dark:to-slate-850 border border-emerald-200 dark:border-emerald-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 dark:from-slate-800/80 dark:via-emerald-950/20 dark:to-slate-900 border border-emerald-200 dark:border-emerald-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
@@ -729,11 +729,11 @@ Next Steps: ${evaluation.nextSteps}`;
                   <select
                     value={targetJobId}
                     onChange={(e) => setTargetJobId(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
                   >
                     {jobs.map((j) => (
                       <option key={j.id} value={j.id}>
-                        {j.companyName} · {j.title}
+                        {j.companyName} Â· {j.title}
                       </option>
                     ))}
                   </select>
@@ -746,7 +746,7 @@ Next Steps: ${evaluation.nextSteps}`;
                   <select
                     value={difficulty}
                     onChange={(e) => setDifficulty(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
                   >
                     <option value="Easy">Easy</option>
                     <option value="Fair & Balanced">Fair & Balanced</option>
@@ -762,7 +762,7 @@ Next Steps: ${evaluation.nextSteps}`;
                   <select
                     value={feedbackTimeline}
                     onChange={(e) => setFeedbackTimeline(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
                   >
                     <option value="Prompt (< 48 hrs)">Prompt (&lt; 48 hrs)</option>
                     <option value="Reasonable (3-5 days)">Reasonable (3-5 days)</option>
@@ -808,7 +808,7 @@ Next Steps: ${evaluation.nextSteps}`;
                     value={whatWentWell}
                     onChange={(e) => setWhatWentWell(e.target.value)}
                     placeholder="e.g. Panel was respectful, clear explanation of technical challenge..."
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 resize-none"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 resize-none"
                   />
                 </div>
 
@@ -822,7 +822,7 @@ Next Steps: ${evaluation.nextSteps}`;
                     value={constructiveFeedback}
                     onChange={(e) => setConstructiveFeedback(e.target.value)}
                     placeholder="e.g. Would appreciate clearer timeline on when next round decisions are announced..."
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 resize-none"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 resize-none"
                   />
                 </div>
               </div>
@@ -836,7 +836,7 @@ Next Steps: ${evaluation.nextSteps}`;
                   value={adviceForCandidates}
                   onChange={(e) => setAdviceForCandidates(e.target.value)}
                   placeholder="e.g. Focus on practical system design case studies and live coding..."
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-750 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -894,7 +894,7 @@ Next Steps: ${evaluation.nextSteps}`;
                           )}
                         </div>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
-                          Interviewed for <strong>{rev.jobTitle}</strong> at <strong>{rev.companyName}</strong> · {rev.submittedAt}
+                          Interviewed for <strong>{rev.jobTitle}</strong> at <strong>{rev.companyName}</strong> Â· {rev.submittedAt}
                         </span>
                       </div>
                     </div>
@@ -918,19 +918,19 @@ Next Steps: ${evaluation.nextSteps}`;
 
                   {/* Review details grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
-                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-750">
+                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-700">
                       <span className="text-slate-400 block">Difficulty:</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200">{rev.difficulty}</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-750">
+                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-700">
                       <span className="text-slate-400 block">Decision Speed:</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200">{rev.feedbackTimeline}</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-750">
+                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-700">
                       <span className="text-slate-400 block">Professionalism:</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200">{rev.professionalismRating} / 5</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-750">
+                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-700">
                       <span className="text-slate-400 block">Recommend Process:</span>
                       <span className="font-semibold text-emerald-600 dark:text-emerald-400">{rev.wouldRecommend ? 'Yes, Recommended' : 'Neutral'}</span>
                     </div>

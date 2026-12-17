@@ -299,7 +299,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     <div className="relative w-full max-w-[240px]">
                       <button
                         onClick={() => setDropdownOpen(!dropdownOpen)}
-                        className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                       >
                         <span className="truncate">Select from catalog...</span>
                         <ChevronDown className="w-3.5 h-3.5 ml-1 text-slate-400 flex-shrink-0" />
@@ -318,7 +318,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                             >
                               <div className="font-semibold truncate">{avail.title}</div>
                               <div className="text-[10px] text-slate-400">
-                                {avail.category} · {formatCoursePrice(avail)}
+                                {avail.category} Â· {formatCoursePrice(avail)}
                               </div>
                             </button>
                           ))}
@@ -351,14 +351,14 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                           {c.duration}
                         </span>
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                          {c.modules.length} modules ·{' '}
+                          {c.modules.length} modules Â·{' '}
                           {c.modules.reduce((sum, m) => sum + m.lessons.length, 0)} interactive lessons
                         </div>
                       </div>
                     ))}
                     {Array.from({ length: 3 - selectedCourses.length }).map((_, idx) => (
                       <div key={idx} className="hidden md:block md:px-3 text-slate-400 text-center">
-                        —
+                        â€”
                       </div>
                     ))}
                   </div>
@@ -388,7 +388,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     })}
                     {Array.from({ length: 3 - selectedCourses.length }).map((_, idx) => (
                       <div key={idx} className="hidden md:block md:px-3 text-slate-400 text-center">
-                        —
+                        â€”
                       </div>
                     ))}
                   </div>
@@ -411,7 +411,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     ))}
                     {Array.from({ length: 3 - selectedCourses.length }).map((_, idx) => (
                       <div key={idx} className="hidden md:block md:px-3 text-slate-400 text-center">
-                        —
+                        â€”
                       </div>
                     ))}
                   </div>
@@ -437,7 +437,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     ))}
                     {Array.from({ length: 3 - selectedCourses.length }).map((_, idx) => (
                       <div key={idx} className="hidden md:block md:px-3 text-slate-400 text-center">
-                        —
+                        â€”
                       </div>
                     ))}
                   </div>
@@ -451,7 +451,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     {selectedCourses.map((c) => (
                       <div key={c.id} className="md:px-3 flex items-center gap-2">
                         <div
-                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-600 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
+                          className="w-7 h-7 rounded-full bg-[#0F4C81] dark:bg-blue-950 text-[#84CC16] font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
                           title={c.instructor.name}
                         >
                           {getInstructorInitials(c.instructor.name)}
@@ -468,7 +468,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     ))}
                     {Array.from({ length: 3 - selectedCourses.length }).map((_, idx) => (
                       <div key={idx} className="hidden md:block md:px-3 text-slate-400 text-center">
-                        —
+                        â€”
                       </div>
                     ))}
                   </div>
@@ -494,7 +494,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     ))}
                     {Array.from({ length: 3 - selectedCourses.length }).map((_, idx) => (
                       <div key={idx} className="hidden md:block md:px-3 text-slate-400 text-center">
-                        —
+                        â€”
                       </div>
                     ))}
                   </div>
@@ -519,7 +519,7 @@ export const CourseComparisonModal: React.FC<CourseComparisonModalProps> = ({
                     ))}
                     {Array.from({ length: 3 - selectedCourses.length }).map((_, idx) => (
                       <div key={idx} className="hidden md:block md:px-3 text-slate-400 text-center">
-                        —
+                        â€”
                       </div>
                     ))}
                   </div>

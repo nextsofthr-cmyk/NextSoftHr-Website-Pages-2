@@ -78,11 +78,11 @@ export const ComplianceCenter: React.FC<ComplianceCenterProps> = ({ onOpenLeadMo
 
       {/* Compliance Task Tracking Board */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden p-6 sm:p-8 space-y-6 dark:bg-slate-900 dark:border-slate-700">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4 dark:border-slate-700">
             <div>
-              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Statutory Obligations</span>
-              <h3 className="text-2xl font-bold text-slate-900">Active Regulatory Filing Schedules</h3>
+              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Statutory Obligations</span>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Active Regulatory Filing Schedules</h3>
             </div>
 
             <div className="flex items-center gap-2">
@@ -90,7 +90,7 @@ export const ComplianceCenter: React.FC<ComplianceCenterProps> = ({ onOpenLeadMo
               <select
                 value={selectedCountry}
                 onChange={e => setSelectedCountry(e.target.value)}
-                className="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none"
+                className="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none dark:bg-slate-800/60 dark:border-slate-700"
               >
                 <option value="All">All African Jurisdictions</option>
                 <option value="Nigeria">Nigeria (FIRS/LIRS/PenCom)</option>
@@ -102,25 +102,25 @@ export const ComplianceCenter: React.FC<ComplianceCenterProps> = ({ onOpenLeadMo
           </div>
 
           {/* Task List */}
-          <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+          <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden dark:border-slate-700 dark:divide-slate-800">
             {filteredTasks.map(task => (
-              <div key={task.id} className="p-4 bg-slate-50/60 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div key={task.id} className="p-4 bg-slate-50/60 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 dark:hover:bg-slate-800 dark:bg-slate-800/60">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-slate-900">{task.title}</span>
-                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">
+                    <span className="font-bold text-sm text-slate-900 dark:text-white">{task.title}</span>
+                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full dark:bg-blue-900/40 dark:text-blue-300">
                       {task.country}
                     </span>
                     <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                      task.status === 'Submitted' ? 'bg-emerald-100 text-emerald-800' :
-                      task.status === 'Ready to File' ? 'bg-amber-100 text-amber-800' :
-                      'bg-slate-200 text-slate-700'
+                      task.status === 'Submitted' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' :
+                      task.status === 'Ready to File' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400' :
+                      'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
                     }`}>
                       {task.status}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-600">
-                    Statutory Authority: <strong className="text-slate-900">{task.authority}</strong> · Due Date: <strong className="font-mono text-rose-700">{task.dueDate}</strong>
+                  <div className="text-xs text-slate-600 dark:text-slate-400">
+                    Statutory Authority: <strong className="text-slate-900 dark:text-white">{task.authority}</strong> · Due Date: <strong className="font-mono text-rose-700 dark:text-rose-400">{task.dueDate}</strong>
                   </div>
                 </div>
 
@@ -134,7 +134,7 @@ export const ComplianceCenter: React.FC<ComplianceCenterProps> = ({ onOpenLeadMo
                       <span>Prepare Statutory File</span>
                     </button>
                   ) : (
-                    <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                    <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1 dark:text-emerald-400">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Filed & Documented
                     </span>
                   )}
@@ -149,10 +149,10 @@ export const ComplianceCenter: React.FC<ComplianceCenterProps> = ({ onOpenLeadMo
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Expiry Alerts */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-md space-y-4">
-            <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-md space-y-4 dark:bg-slate-900 dark:border-slate-700">
+            <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-700">
               <Clock className="w-5 h-5 text-amber-600" />
-              <h3 className="font-bold text-slate-900 text-base">Document Expiry & Renewal Alerts</h3>
+              <h3 className="font-bold text-slate-900 text-base dark:text-white">Document Expiry & Renewal Alerts</h3>
             </div>
             <p className="text-xs text-slate-500">
               Automated reminders prevent lapse of expatriate quotas, medical clearances, and operating permits.
@@ -160,9 +160,9 @@ export const ComplianceCenter: React.FC<ComplianceCenterProps> = ({ onOpenLeadMo
 
             <div className="space-y-2.5">
               {expiryAlerts.map((item, idx) => (
-                <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between text-xs dark:bg-slate-800/60 dark:border-slate-700">
                   <div>
-                    <div className="font-bold text-slate-900">{item.title}</div>
+                    <div className="font-bold text-slate-900 dark:text-white">{item.title}</div>
                     <div className="text-slate-500 text-[11px]">{item.employee}</div>
                   </div>
                   <div className="text-right">

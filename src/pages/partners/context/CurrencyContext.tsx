@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useCurrency as useGlobalCurrency, MajorCurrency } from '../../homepage/context/CurrencyContext';
 
 export type CurrencyCode =
   | 'USD'
@@ -217,9 +218,14 @@ interface CurrencyContextType {
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { currency: globalCurrency, setCurrency: setGlobalCurrency } = useGlobalCurrency();
+
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
+    if (SUPPORTED_CURRENCIES.some((c) => c.code === globalCurrency)) {
+      return globalCurrency as CurrencyCode;
+    }
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('nextsofthr_currency') as CurrencyCode;
+      const saved = (localStorage.getItem('nextsoft_currency_preference') || localStorage.getItem('nextsofthr_currency')) as CurrencyCode;
       if (saved && SUPPORTED_CURRENCIES.some((c) => c.code === saved)) {
         return saved;
       }
@@ -227,16 +233,36 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return 'USD';
   });
 
+  useEffect(() => {
+    if (SUPPORTED_CURRENCIES.some((c) => c.code === globalCurrency) && globalCurrency !== currency) {
+      setCurrencyState(globalCurrency as CurrencyCode);
+    }
+  }, [globalCurrency]);
+
+  useEffect(() => {
+    const onGlobalChange = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail as CurrencyCode;
+      if (code && SUPPORTED_CURRENCIES.some((c) => c.code === code)) setCurrencyState(code);
+    };
+    window.addEventListener('nextsoft-currency-change', onGlobalChange);
+    return () => window.removeEventListener('nextsoft-currency-change', onGlobalChange);
+  }, []);
+
   const currentCurrency =
     SUPPORTED_CURRENCIES.find((c) => c.code === currency) || SUPPORTED_CURRENCIES[0];
 
   useEffect(() => {
-    localStorage.setItem('nextsofthr_currency', currency);
+    try {
+      localStorage.setItem('nextsofthr_currency', currency);
+    } catch {}
   }, [currency]);
 
   const setCurrency = (code: CurrencyCode) => {
     if (SUPPORTED_CURRENCIES.some((c) => c.code === code)) {
       setCurrencyState(code);
+      if (code === 'USD' || code === 'NGN' || code === 'KES' || code === 'EUR' || code === 'GBP') {
+        setGlobalCurrency(code as MajorCurrency);
+      }
     }
   };
 

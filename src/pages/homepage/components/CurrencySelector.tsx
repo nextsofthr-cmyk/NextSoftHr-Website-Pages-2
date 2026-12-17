@@ -86,7 +86,7 @@ export const CurrencySelector = ({
           onClick={() => setIsOpen(!isOpen)}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-850 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold transition-all shadow-xs cursor-pointer"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold transition-all shadow-xs cursor-pointer"
         >
           <Coins className="w-3.5 h-3.5 text-lime-400" />
           <span className="text-sm leading-none">{currencyInfo.flag}</span>
@@ -157,7 +157,7 @@ export const CurrencySelector = ({
           onClick={() => setIsOpen(!isOpen)}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-850 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-xs font-bold text-slate-800 dark:text-slate-200 shadow-2xs cursor-pointer transition-colors"
         >
           <span>{currencyInfo.flag}</span>
           <span className="font-mono">{currencyInfo.code}</span>
@@ -207,7 +207,7 @@ export const CurrencySelector = ({
             ? 'bg-blue-50 dark:bg-slate-900 border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm'
             : justChanged
             ? 'bg-lime-50 dark:bg-lime-950/40 border-lime-400 text-lime-800 dark:text-lime-300 ring-2 ring-lime-400/30'
-            : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-850 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-2xs'
+            : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-2xs'
         }`}
       >
         <span className="text-sm leading-none">{currencyInfo.flag}</span>

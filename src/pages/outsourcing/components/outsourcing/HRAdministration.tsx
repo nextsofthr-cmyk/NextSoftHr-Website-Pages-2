@@ -172,17 +172,17 @@ export const HRAdministration: React.FC<HRAdministrationProps> = ({
       {/* Interactive Employee Lifecycle: Recruit -> Onboard -> Manage -> Develop -> Retain -> Offboard */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-2 mb-10">
-          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Complete Employee Journey</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Complete Employee Journey</span>
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight dark:text-white">
             Interactive Employee Lifecycle Administration
           </h2>
-          <p className="text-sm text-slate-600 max-w-2xl mx-auto">
+          <p className="text-sm text-slate-600 max-w-2xl mx-auto dark:text-slate-400">
             Click through each phase below to see how NextSofthr manages documentation, approvals, and compliance from hiring to retirement.
           </p>
         </div>
 
         {/* Lifecycle Stage Switcher Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-1.5 bg-slate-100/80 rounded-2xl border border-slate-200 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 p-1.5 bg-slate-100/80 rounded-2xl border border-slate-200 mb-8 dark:border-slate-700 dark:bg-slate-800">
           {lifecycleStages.map((stage) => {
             const Icon = stage.icon;
             const isActive = activeStage === stage.id;
@@ -192,11 +192,11 @@ export const HRAdministration: React.FC<HRAdministrationProps> = ({
                 onClick={() => setActiveStage(stage.id)}
                 className={`py-3 px-3 rounded-xl text-left transition-all flex flex-col items-center sm:items-start gap-1.5 ${
                   isActive 
-                    ? 'bg-white shadow-md text-[#0F2D6B] font-bold border-b-2 border-lime-500' 
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-medium'
+                    ? 'bg-white shadow-md text-[#0F2D6B] font-bold border-b-2 border-lime-500 dark:bg-slate-900 dark:text-blue-100' 
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-medium dark:text-slate-400'
                 }`}
               >
-                <div className={`p-2 rounded-lg ${isActive ? 'bg-blue-50 text-[#0F2D6B]' : 'bg-slate-200/60 text-slate-600'}`}>
+                <div className={`p-2 rounded-lg ${isActive ? 'bg-blue-50 text-[#0F2D6B] dark:bg-blue-950/40 dark:text-blue-100' : 'bg-slate-200/60 text-slate-600 dark:text-slate-400 dark:bg-slate-700'}`}>
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="text-xs sm:text-sm">{stage.name}</div>
@@ -206,22 +206,22 @@ export const HRAdministration: React.FC<HRAdministrationProps> = ({
         </div>
 
         {/* Active Stage Detailed Panel */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-100 gap-4">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6 dark:bg-slate-900 dark:border-slate-700">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-100 gap-4 dark:border-slate-700">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold text-lime-600 uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-lime-500"></span>
                 Phase: {currentLifecycle.name} Lifecycle Operations
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mt-1">
+              <h3 className="text-2xl font-bold text-slate-900 mt-1 dark:text-white">
                 {currentLifecycle.name} Management
               </h3>
-              <p className="text-sm text-slate-600 mt-0.5">{currentLifecycle.summary}</p>
+              <p className="text-sm text-slate-600 mt-0.5 dark:text-slate-400">{currentLifecycle.summary}</p>
             </div>
 
             <button
               onClick={() => onOpenLeadModal(`HR Admin - ${currentLifecycle.name}`)}
-              className="px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-[#0F2D6B] font-semibold text-xs rounded-xl transition-colors shrink-0"
+              className="px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-[#0F2D6B] font-semibold text-xs rounded-xl transition-colors shrink-0 dark:bg-blue-950/40 dark:text-blue-100"
             >
               Get Checklist for {currentLifecycle.name}
             </button>
@@ -230,13 +230,13 @@ export const HRAdministration: React.FC<HRAdministrationProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Core Admin Tasks */}
             <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 dark:text-white">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>NextSofthr Operational Responsibilities</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {currentLifecycle.tasks.map((task, i) => (
-                  <div key={i} className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 flex items-start gap-2.5">
+                  <div key={i} className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 flex items-start gap-2.5 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#0F2D6B] shrink-0 mt-1.5"></span>
                     <span>{task}</span>
                   </div>
@@ -244,18 +244,18 @@ export const HRAdministration: React.FC<HRAdministrationProps> = ({
               </div>
 
               {/* NextSofthr Value Proposition */}
-              <div className="p-4 bg-lime-50/70 border border-lime-200 rounded-xl mt-4 flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-lime-700 shrink-0 mt-0.5" />
+              <div className="p-4 bg-lime-50/70 border border-lime-200 rounded-xl mt-4 flex items-start gap-3 dark:border-lime-800/50 dark:bg-lime-950/30">
+                <Sparkles className="w-5 h-5 text-lime-700 shrink-0 mt-0.5 dark:text-lime-400" />
                 <div>
-                  <div className="text-xs font-bold text-slate-900">NextSofthr Outsourcing Advantage</div>
-                  <div className="text-xs text-slate-700 mt-0.5">{currentLifecycle.nextsoftBenefit}</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">NextSofthr Outsourcing Advantage</div>
+                  <div className="text-xs text-slate-700 mt-0.5 dark:text-slate-300">{currentLifecycle.nextsoftBenefit}</div>
                 </div>
               </div>
             </div>
 
             {/* Standard Documents & Templates Managed */}
-            <div className="bg-slate-50/80 p-5 rounded-xl border border-slate-200 space-y-3">
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <div className="bg-slate-50/80 p-5 rounded-xl border border-slate-200 space-y-3 dark:border-slate-700 dark:bg-slate-800/60">
+              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 dark:text-white">
                 <FileText className="w-4 h-4 text-blue-600" />
                 <span>Managed Documentation</span>
               </h4>
@@ -264,9 +264,9 @@ export const HRAdministration: React.FC<HRAdministrationProps> = ({
               </p>
               <div className="space-y-2 pt-2">
                 {currentLifecycle.documents.map((doc, idx) => (
-                  <div key={idx} className="p-2.5 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 flex items-center justify-between">
+                  <div key={idx} className="p-2.5 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 flex items-center justify-between dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100">
                     <span className="truncate">{doc}</span>
-                    <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-mono">Digital</span>
+                    <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-mono dark:bg-emerald-950/30 dark:text-emerald-400">Digital</span>
                   </div>
                 ))}
               </div>

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useLanguage as useGlobalLanguage } from '../../homepage/context/LanguageContext';
 
 export interface LanguageOption {
   code: string;
@@ -183,20 +184,17 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
   const [langCode, setLangCode] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('nextsofthr-language');
-      if (saved && SUPPORTED_LANGUAGES.some((l) => l.code === saved)) {
-        return saved;
-      }
-      // Check browser language
-      const browserLang = navigator.language?.slice(0, 2).toLowerCase();
-      if (browserLang && SUPPORTED_LANGUAGES.some((l) => l.code === browserLang)) {
-        return browserLang;
-      }
-    }
+    if (SUPPORTED_LANGUAGES.some((l) => l.code === globalLang)) return globalLang;
     return 'en';
   });
+
+  useEffect(() => {
+    if (SUPPORTED_LANGUAGES.some((l) => l.code === globalLang) && globalLang !== langCode) {
+      setLangCode(globalLang);
+    }
+  }, [globalLang]);
 
   const currentLanguage =
     SUPPORTED_LANGUAGES.find((l) => l.code === langCode) || SUPPORTED_LANGUAGES[0];
@@ -206,12 +204,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLanguage = (code: string) => {
     if (SUPPORTED_LANGUAGES.some((l) => l.code === code)) {
       setLangCode(code);
-      localStorage.setItem('nextsofthr-language', code);
-      // If Arabic, optionally set dir attribute or html lang
-      if (code === 'ar') {
-        document.documentElement.setAttribute('lang', 'ar');
-      } else {
-        document.documentElement.setAttribute('lang', code);
+      if (code === 'en' || code === 'fr' || code === 'pt' || code === 'es') {
+        setGlobalLang(code);
       }
     }
   };

@@ -131,9 +131,9 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
 
         <div className="mb-5 flex justify-center">
           <img
-            src="/next-soft-logo.jpeg"
+            src="/next-soft-logo.png"
             alt="NextSoftHr — Powering People. Driving Businesses"
-            className="h-12 w-auto object-contain dark:bg-white dark:rounded-lg dark:px-3 dark:py-1.5"
+            className="h-12 w-auto object-contain"
           />
         </div>
 

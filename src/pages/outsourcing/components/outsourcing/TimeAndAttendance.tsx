@@ -24,11 +24,11 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
   const [activeBranch, setActiveBranch] = useState('Lagos HQ');
 
   const attendanceWidgets = [
-    { label: 'Present', count: 142, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200' },
-    { label: 'Absent', count: 3, color: 'text-rose-600', bg: 'bg-rose-50', border: 'border-rose-200' },
-    { label: 'Late Arrival', count: 6, color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-200' },
-    { label: 'On Leave', count: 8, color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200' },
-    { label: 'Overtime Hours', count: '48.5 hrs', color: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-200' }
+    { label: 'Present', count: 142, color: 'text-emerald-600', bg: 'bg-emerald-50 dark:bg-emerald-950/30', border: 'border-emerald-200 dark:border-emerald-800/50' },
+    { label: 'Absent', count: 3, color: 'text-rose-600', bg: 'bg-rose-50 dark:bg-rose-950/30', border: 'border-rose-200' },
+    { label: 'Late Arrival', count: 6, color: 'text-amber-600', bg: 'bg-amber-50 dark:bg-amber-950/30', border: 'border-amber-200 dark:border-amber-800/50' },
+    { label: 'On Leave', count: 8, color: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-950/40', border: 'border-blue-200 dark:border-blue-800/60' },
+    { label: 'Overtime Hours', count: '48.5 hrs', color: 'text-purple-600', bg: 'bg-purple-50 dark:bg-purple-950/30', border: 'border-purple-200' }
   ];
 
   const handleToggleClock = () => {
@@ -82,8 +82,8 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 gap-4">
           <div>
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Live Workforce Monitor</span>
-            <h2 className="text-2xl font-bold text-slate-900">Today's Shift Attendance Dashboard</h2>
+            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Live Workforce Monitor</span>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Today's Shift Attendance Dashboard</h2>
           </div>
 
           <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
             <select
               value={activeBranch}
               onChange={(e) => setActiveBranch(e.target.value)}
-              className="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none"
+              className="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none dark:bg-slate-900 dark:border-slate-700"
             >
               <option value="All Locations">All Entities & Branches</option>
               <option value="Lagos HQ">Lagos HQ (Nigeria)</option>
@@ -104,7 +104,7 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {attendanceWidgets.map((w) => (
             <div key={w.label} className={`p-5 rounded-2xl border ${w.border} ${w.bg} shadow-sm space-y-1`}>
-              <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">{w.label}</span>
+              <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider dark:text-slate-400">{w.label}</span>
               <div className={`text-2xl sm:text-3xl font-black ${w.color}`}>{w.count}</div>
               <span className="text-[10px] text-slate-500">Reconciled automatically</span>
             </div>
@@ -116,13 +116,13 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Clock-In Widget Simulator */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xl space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xl space-y-6 dark:bg-slate-900 dark:border-slate-700">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700">
               <div className="flex items-center gap-2">
-                <Smartphone className="w-5 h-5 text-blue-700" />
-                <h3 className="font-bold text-slate-900 text-base">Interactive Employee Clock-In Terminal</h3>
+                <Smartphone className="w-5 h-5 text-blue-700 dark:text-blue-300" />
+                <h3 className="font-bold text-slate-900 text-base dark:text-white">Interactive Employee Clock-In Terminal</h3>
               </div>
-              <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">
+              <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold dark:bg-emerald-950/30 dark:text-emerald-400">
                 GPS Verified
               </span>
             </div>
@@ -132,7 +132,7 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
                 Current Location: <strong>Lagos Victoria Island Office (Geofence radius: 50m)</strong>
               </div>
 
-              <div className="font-mono text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
+              <div className="font-mono text-4xl sm:text-5xl font-black text-slate-900 tracking-tight dark:text-white">
                 {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </div>
 
@@ -160,7 +160,7 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
               </div>
 
               {clockedIn && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-medium animate-in fade-in">
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-medium animate-in fade-in dark:bg-emerald-950/30 dark:border-emerald-800/50 dark:text-emerald-400">
                   ✓ Clocked in at <span className="font-mono font-bold">{clockInTime}</span>. Coordinates logged to NextSofthr Time Audit ledger.
                 </div>
               )}
@@ -168,16 +168,16 @@ export const TimeAndAttendance: React.FC<TimeAndAttendanceProps> = ({ onOpenLead
           </div>
 
           {/* Biometric & System Integrations */}
-          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
-            <div className="flex items-center gap-2 pb-3 border-b border-slate-200">
-              <Fingerprint className="w-5 h-5 text-lime-700" />
-              <h3 className="font-bold text-slate-900 text-base">Multi-Channel Attendance Integrations</h3>
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5 dark:bg-slate-800/60 dark:border-slate-700">
+            <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+              <Fingerprint className="w-5 h-5 text-lime-700 dark:text-lime-400" />
+              <h3 className="font-bold text-slate-900 text-base dark:text-white">Multi-Channel Attendance Integrations</h3>
             </div>
 
             <div className="space-y-3">
               {integrations.map((item, idx) => (
-                <div key={idx} className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-1">
-                  <div className="text-xs font-bold text-slate-900 flex items-center gap-2">
+                <div key={idx} className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-1 dark:bg-slate-900 dark:border-slate-700">
+                  <div className="text-xs font-bold text-slate-900 flex items-center gap-2 dark:text-white">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
                     <span>{item.name}</span>
                   </div>

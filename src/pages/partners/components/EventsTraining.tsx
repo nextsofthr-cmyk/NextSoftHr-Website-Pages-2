@@ -117,7 +117,7 @@ export const EventsTraining: React.FC<EventsTrainingProps> = ({ onRegisterClick 
               <p className="text-xs text-slate-500 dark:text-slate-400">All sessions are free for registered and prospective NextSofthr partners.</p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {['All', 'Conference', 'Certification', 'Workshop'].map((t) => (
                 <button
                   key={t}

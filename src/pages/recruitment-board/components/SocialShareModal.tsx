@@ -41,11 +41,11 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   const shareUrl = `${origin}${pathname}?job=${job.id}`;
 
   // Pre-populated content for each channel
-  const linkedinPreText = `🚀 Opportunity Alert: ${job.title} at ${job.companyName}\n\n📍 Location: ${job.location} (${job.workArrangement})\n💼 Employment: ${job.employmentType} · Experience: ${job.experienceLevel}\n💰 Remuneration: ${job.salaryRange || 'Competitive'}\n\nVerified mandate via NextSoftHR pan-African talent network. View the role specifications and apply below:\n${shareUrl}`;
+  const linkedinPreText = `ðŸš€ Opportunity Alert: ${job.title} at ${job.companyName}\n\nðŸ“ Location: ${job.location} (${job.workArrangement})\nðŸ’¼ Employment: ${job.employmentType} Â· Experience: ${job.experienceLevel}\nðŸ’° Remuneration: ${job.salaryRange || 'Competitive'}\n\nVerified mandate via NextSoftHR pan-African talent network. View the role specifications and apply below:\n${shareUrl}`;
 
-  const twitterPreText = `💼 Hiring: ${job.title} at ${job.companyName} (${job.location} · ${job.workArrangement})!\n\n💰 Remuneration: ${job.salaryRange || 'Competitive'}\n\nExplore details and apply on @NextSoftHR 👇`;
+  const twitterPreText = `ðŸ’¼ Hiring: ${job.title} at ${job.companyName} (${job.location} Â· ${job.workArrangement})!\n\nðŸ’° Remuneration: ${job.salaryRange || 'Competitive'}\n\nExplore details and apply on @NextSoftHR ðŸ‘‡`;
 
-  const whatsappPreText = `💼 *Job Opening: ${job.title}*\n🏢 *Company:* ${job.companyName}\n📍 *Location:* ${job.location} (${job.workArrangement})\n💰 *Compensation:* ${job.salaryRange || 'Competitive'}\n📋 *Requirements:* ${job.requirements?.[0] || 'See full specifications'}\n\n👉 *View details & apply on NextSoftHR:*\n${shareUrl}`;
+  const whatsappPreText = `ðŸ’¼ *Job Opening: ${job.title}*\nðŸ¢ *Company:* ${job.companyName}\nðŸ“ *Location:* ${job.location} (${job.workArrangement})\nðŸ’° *Compensation:* ${job.salaryRange || 'Competitive'}\nðŸ“‹ *Requirements:* ${job.requirements?.[0] || 'See full specifications'}\n\nðŸ‘‰ *View details & apply on NextSoftHR:*\n${shareUrl}`;
 
   // Platform share URLs
   const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
@@ -68,7 +68,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
-      if (onToast) onToast(`📋 Job URL copied to clipboard: ${job.title}`);
+      if (onToast) onToast(`ðŸ“‹ Job URL copied to clipboard: ${job.title}`);
       setTimeout(() => setCopiedLink(false), 2500);
     }
   };
@@ -77,7 +77,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
     if (navigator.clipboard) {
       navigator.clipboard.writeText(currentPreText);
       setCopiedText(true);
-      if (onToast) onToast(`✨ Pre-populated ${selectedChannel.toUpperCase()} message copied!`);
+      if (onToast) onToast(`âœ¨ Pre-populated ${selectedChannel.toUpperCase()} message copied!`);
       setTimeout(() => setCopiedText(false), 2500);
     }
   };
@@ -148,7 +148,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                 {job.title}
               </h4>
               <p className="text-slate-500 dark:text-slate-400 text-[11px] truncate">
-                {job.companyName} · {job.location} ({job.workArrangement})
+                {job.companyName} Â· {job.location} ({job.workArrangement})
               </p>
               <span className="inline-block mt-1 font-semibold text-lime-700 dark:text-lime-400 text-[11px]">
                 {job.salaryRange || 'Competitive Pay'}
@@ -170,7 +170,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                 className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
                   selectedChannel === 'linkedin'
                     ? 'border-[#0A66C2] bg-blue-50/70 dark:bg-blue-950/60 text-[#0A66C2] dark:text-blue-400 shadow-xs ring-2 ring-[#0A66C2]/20'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="w-8 h-8 rounded-full bg-[#0A66C2] text-white flex items-center justify-center shadow-xs">
@@ -189,7 +189,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                 className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
                   selectedChannel === 'twitter'
                     ? 'border-slate-900 dark:border-white bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs ring-2 ring-slate-900/20 dark:ring-white/20'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="w-8 h-8 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center shadow-xs">
@@ -208,7 +208,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                 className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
                   selectedChannel === 'whatsapp'
                     ? 'border-[#25D366] bg-emerald-50/70 dark:bg-emerald-950/60 text-[#25D366] dark:text-emerald-400 shadow-xs ring-2 ring-[#25D366]/20'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xs">
@@ -277,7 +277,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedLink ? (
                   <>
@@ -295,7 +295,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5 text-[#2563EB] dark:text-blue-400" />
                 <span>More Options</span>

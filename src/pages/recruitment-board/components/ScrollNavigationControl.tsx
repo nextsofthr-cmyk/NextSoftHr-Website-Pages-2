@@ -55,7 +55,7 @@ export const ScrollNavigationControl: React.FC = () => {
 
   return (
     <div 
-      className="fixed left-4 sm:left-6 bottom-6 z-40 flex flex-col items-center select-none"
+      className="hidden lg:flex fixed left-6 bottom-6 z-40 flex-col items-center select-none"
       aria-label="Page scroll navigation controls"
     >
       <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 p-1 flex flex-col items-center gap-1 transition-all duration-200 hover:shadow-2xl hover:border-slate-300 dark:hover:border-slate-700">
@@ -89,7 +89,7 @@ export const ScrollNavigationControl: React.FC = () => {
 
         {/* Dynamic Scroll Progress Pill / Percentage */}
         <div 
-          className="w-8 h-8 rounded-lg flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-750/60 text-[10px] font-mono font-bold text-slate-600 dark:text-slate-300 transition-colors"
+          className="w-8 h-8 rounded-lg flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-[10px] font-mono font-bold text-slate-600 dark:text-slate-300 transition-colors"
           title={`Page scrolled: ${scrollProgress}%`}
         >
           <span className="leading-none">{scrollProgress}%</span>

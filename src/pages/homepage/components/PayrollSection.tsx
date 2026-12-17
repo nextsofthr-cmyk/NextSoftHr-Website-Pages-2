@@ -191,7 +191,7 @@ export const PayrollSection = ({ onOpenDemo, onOpenPayslip }: PayrollSectionProp
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                     Calculated Net Pay
@@ -203,7 +203,7 @@ export const PayrollSection = ({ onOpenDemo, onOpenPayslip }: PayrollSectionProp
 
                 <button
                   onClick={onOpenDemo}
-                  className="px-4 py-2.5 bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-xs rounded-xl transition-colors shadow-lg"
+                  className="whitespace-nowrap px-4 py-2.5 bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-xs rounded-xl transition-colors shadow-lg"
                 >
                   Schedule Payroll Run
                 </button>

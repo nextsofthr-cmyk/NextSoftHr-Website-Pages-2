@@ -65,7 +65,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, onBecomePartnerClick, onOp
   };
 
   return (
-    <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-b from-blue-50/50 via-slate-50/40 to-white dark:bg-[#061124] overflow-hidden border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <section className="relative pt-10 sm:pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-b from-blue-50/50 via-slate-50/40 to-white dark:bg-[#061124] overflow-hidden border-b border-slate-200 dark:border-slate-800 transition-colors">
       {/* Subtle Background Glow Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] md:w-[900px] h-[350px] bg-blue-600/5 dark:bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute -top-10 right-10 w-72 h-72 bg-[#c8f526]/10 rounded-full blur-3xl pointer-events-none"></div>

@@ -130,7 +130,7 @@ export const AIFuture: React.FC = () => {
                 </div>
 
                 <div className="bg-white/5 border border-white/15 rounded-2xl rounded-tl-sm p-5 text-xs text-slate-200 space-y-4 w-full backdrop-blur-md">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-white/10 pb-2">
                     <span className="font-bold text-white text-sm flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4 text-[#84CC16]" />
                       {liveResponse ? 'Custom Query Assessment' : activeSample.response.title}

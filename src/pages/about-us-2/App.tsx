@@ -21,7 +21,6 @@ import { VideoStory } from './components/VideoStory';
 import { CTASection } from './components/CTASection';
 import { Footer } from './components/Footer';
 import { DemoModal, ContactModal } from './components/Modals';
-import { LiveChatWidget } from './components/LiveChatWidget';
 
 export default function App() {
   return (
@@ -145,11 +144,6 @@ function AppContent() {
         onClose={() => setContactModalOpen(false)}
       />
 
-      {/* Floating Live Chat & Support Agents Help Dialog */}
-      <LiveChatWidget
-        onOpenDemo={() => handleOpenDemo('Live Chat Inquiry')}
-        onOpenContact={handleOpenContact}
-      />
     </div>
   );
 }

@@ -76,13 +76,13 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onOpenLeadModal 
 
       {/* Visual Security Controls Dashboard */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6 dark:bg-slate-900 dark:border-slate-700">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4 dark:border-slate-700">
             <div>
-              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Tenant Security Posture</span>
-              <h3 className="text-2xl font-bold text-slate-900">Configurable Security Controls</h3>
+              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider dark:text-blue-300">Tenant Security Posture</span>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Configurable Security Controls</h3>
             </div>
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+            <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800/50 dark:text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
               <span>ISO 27001 & NDPR Certified Architecture</span>
             </div>
@@ -90,9 +90,9 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onOpenLeadModal 
 
           {/* Interactive Controls Bar */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700">
               <div>
-                <div className="text-xs font-bold text-slate-900">Enforce Mandatory 2FA</div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Enforce Mandatory 2FA</div>
                 <div className="text-[11px] text-slate-500">Require TOTP authenticator</div>
               </div>
               <button
@@ -101,21 +101,21 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onOpenLeadModal 
                   twoFactorEnforced ? 'bg-[#0F2D6B]' : 'bg-slate-300'
                 }`}
               >
-                <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${
+                <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform dark:bg-slate-900 ${
                   twoFactorEnforced ? 'right-1' : 'left-1'
                 }`}></span>
               </button>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700">
               <div>
-                <div className="text-xs font-bold text-slate-900">Session Idle Timeout</div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Session Idle Timeout</div>
                 <div className="text-[11px] text-slate-500">Auto logout on inactivity</div>
               </div>
               <select
                 value={sessionTimeoutMinutes}
                 onChange={e => setSessionTimeoutMinutes(Number(e.target.value))}
-                className="text-xs font-bold bg-white border border-slate-300 rounded-lg px-2 py-1"
+                className="text-xs font-bold bg-white border border-slate-300 rounded-lg px-2 py-1 dark:bg-slate-900 dark:border-slate-700"
               >
                 <option value={15}>15 Minutes</option>
                 <option value={30}>30 Minutes</option>
@@ -123,9 +123,9 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onOpenLeadModal 
               </select>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between dark:bg-slate-800/60 dark:border-slate-700">
               <div>
-                <div className="text-xs font-bold text-slate-900">IP Whitelisting</div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">IP Whitelisting</div>
                 <div className="text-[11px] text-slate-500">Restrict payroll admin to office VPN</div>
               </div>
               <button
@@ -134,7 +134,7 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onOpenLeadModal 
                   ipRestricted ? 'bg-[#0F2D6B]' : 'bg-slate-300'
                 }`}
               >
-                <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${
+                <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform dark:bg-slate-900 ${
                   ipRestricted ? 'right-1' : 'left-1'
                 }`}></span>
               </button>
@@ -142,18 +142,18 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onOpenLeadModal 
           </div>
 
           {/* Security Matrix */}
-          <div className="space-y-3 pt-4 border-t border-slate-100">
-            <h4 className="text-xs font-bold text-slate-900 uppercase">Architecture & Threat Defenses</h4>
+          <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-700">
+            <h4 className="text-xs font-bold text-slate-900 uppercase dark:text-white">Architecture & Threat Defenses</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {securityMatrix.map((item, i) => (
-                <div key={i} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                <div key={i} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 dark:bg-slate-800/60 dark:border-slate-700">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">{item.feature}</span>
-                    <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-slate-900 dark:text-white">{item.feature}</span>
+                    <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full dark:bg-emerald-900/30 dark:text-emerald-400">
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">{item.desc}</p>
+                  <p className="text-[11px] text-slate-600 leading-relaxed dark:text-slate-400">{item.desc}</p>
                 </div>
               ))}
             </div>

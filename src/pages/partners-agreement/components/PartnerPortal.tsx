@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AcceptanceRecord, LeadRecord } from '../types/agreement';
+import { useCurrency } from '../../homepage/context/CurrencyContext';
 import { ACADEMY_COURSES, INITIAL_LEADS, PARTNER_CATEGORIES, DOCUMENT_CENTER } from '../data/partnerData';
 import {
   LayoutDashboard,
@@ -38,6 +39,7 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
   onOpenAcceptance,
   onBackToAgreement
 }) => {
+  const { formatMoney } = useCurrency();
   const [activeTab, setActiveTab] = useState<
     | 'dashboard'
     | 'leads'
@@ -172,10 +174,10 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
           <div className="pt-4 mt-4 border-t border-slate-100 dark:border-blue-900/60 text-center">
             <span className="text-[11px] text-slate-400 block mb-2">Dedicated Channel Support</span>
             <a
-              href="tel:+2349158482622"
+              href="tel:+2348152840762"
               className="text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline block"
             >
-              +2349158482622
+              +2348152840762
             </a>
           </div>
         </aside>
@@ -209,7 +211,7 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#040E1F] border border-slate-200 dark:border-blue-900/60">
                   <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Total Pipeline Value:</span>
                   <span className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums block mt-1">
-                    $85,300
+                    {formatMoney(85300)}
                   </span>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
                     3 Protected Deals
@@ -229,7 +231,7 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#040E1F] border border-slate-200 dark:border-blue-900/60">
                   <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Pending Next Payout:</span>
                   <span className="text-2xl font-extrabold text-lime-700 dark:text-lime-400 tabular-nums block mt-1">
-                    $4,280.00
+                    {formatMoney(4280, { showDecimals: true })}
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-1">
                     Disburses: 15th of next month
@@ -239,7 +241,7 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#040E1F] border border-slate-200 dark:border-blue-900/60">
                   <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">YTD Commissions Earned:</span>
                   <span className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums block mt-1">
-                    $18,450.00
+                    {formatMoney(18450, { showDecimals: true })}
                   </span>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-1">
                     100% On-Time Remittances
@@ -376,24 +378,24 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
                     <tr>
                       <td className="p-3 font-bold text-slate-900 dark:text-white">Alpha Logistics Services</td>
                       <td className="p-3 text-slate-700 dark:text-slate-300">Enterprise Suite (240 seats)</td>
-                      <td className="p-3 tabular-nums text-slate-900 dark:text-white">$960.00</td>
-                      <td className="p-3 font-bold text-lime-700 dark:text-lime-400 tabular-nums">$288.00/mo</td>
+                      <td className="p-3 tabular-nums text-slate-900 dark:text-white">{formatMoney(960, { showDecimals: true })}</td>
+                      <td className="p-3 font-bold text-lime-700 dark:text-lime-400 tabular-nums">{formatMoney(288, { showDecimals: true })}/mo</td>
                       <td className="p-3 text-slate-500 dark:text-slate-400">2027-04-15</td>
                       <td className="p-3"><span className="text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded font-semibold text-[10px]">Active</span></td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-slate-900 dark:text-white">Zenith Healthcare Clinics</td>
                       <td className="p-3 text-slate-700 dark:text-slate-300">Payroll + HRIS (180 seats)</td>
-                      <td className="p-3 tabular-nums text-slate-900 dark:text-white">$720.00</td>
-                      <td className="p-3 font-bold text-lime-700 dark:text-lime-400 tabular-nums">$216.00/mo</td>
+                      <td className="p-3 tabular-nums text-slate-900 dark:text-white">{formatMoney(720, { showDecimals: true })}</td>
+                      <td className="p-3 font-bold text-lime-700 dark:text-lime-400 tabular-nums">{formatMoney(216, { showDecimals: true })}/mo</td>
                       <td className="p-3 text-slate-500 dark:text-slate-400">2027-06-01</td>
                       <td className="p-3"><span className="text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded font-semibold text-[10px]">Active</span></td>
                     </tr>
                     <tr>
                       <td className="p-3 font-bold text-slate-900 dark:text-white">Premier Agro Processors</td>
                       <td className="p-3 text-slate-700 dark:text-slate-300">Core HR + Attendance (520 seats)</td>
-                      <td className="p-3 tabular-nums text-slate-900 dark:text-white">$1,560.00</td>
-                      <td className="p-3 font-bold text-lime-700 dark:text-lime-400 tabular-nums">$468.00/mo</td>
+                      <td className="p-3 tabular-nums text-slate-900 dark:text-white">{formatMoney(1560, { showDecimals: true })}</td>
+                      <td className="p-3 font-bold text-lime-700 dark:text-lime-400 tabular-nums">{formatMoney(468, { showDecimals: true })}/mo</td>
                       <td className="p-3 text-slate-500 dark:text-slate-400">2027-08-20</td>
                       <td className="p-3"><span className="text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded font-semibold text-[10px]">Active</span></td>
                     </tr>
@@ -416,11 +418,11 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
               <div className="grid sm:grid-cols-3 gap-4 text-xs font-mono">
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#040E1F] border border-slate-200 dark:border-blue-900/60">
                   <span className="text-slate-400 block text-[11px]">Upcoming Payout (Oct 15):</span>
-                  <span className="text-xl font-bold text-slate-900 dark:text-white block mt-1">$4,280.00</span>
+                  <span className="text-xl font-bold text-slate-900 dark:text-white block mt-1">{formatMoney(4280, { showDecimals: true })}</span>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#040E1F] border border-slate-200 dark:border-blue-900/60">
                   <span className="text-slate-400 block text-[11px]">Minimum Payout Threshold:</span>
-                  <span className="text-xl font-bold text-slate-900 dark:text-white block mt-1">$100 USD (Met)</span>
+                  <span className="text-xl font-bold text-slate-900 dark:text-white block mt-1">{formatMoney(100)} (Met)</span>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#040E1F] border border-slate-200 dark:border-blue-900/60">
                   <span className="text-slate-400 block text-[11px]">Remittance Rail:</span>
@@ -430,8 +432,8 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
 
               <div>
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3">Past Disbursement Statements</h4>
-                <div className="border border-slate-200 dark:border-blue-900/60 rounded-xl overflow-hidden text-xs">
-                  <table className="w-full text-left">
+                <div className="border border-slate-200 dark:border-blue-900/60 rounded-xl overflow-x-auto text-xs">
+                  <table className="w-full min-w-[680px] text-left">
                     <thead className="bg-slate-50 dark:bg-[#040E1F] border-b border-slate-200 dark:border-blue-900/60 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
                       <tr>
                         <th className="p-3">Cycle Date</th>
@@ -447,19 +449,19 @@ export const PartnerPortal: React.FC<PartnerPortalProps> = ({
                       <tr>
                         <td className="p-3 text-slate-700 dark:text-slate-300">2026-09-15</td>
                         <td className="p-3 font-mono text-slate-900 dark:text-white">PAY-2026-0914</td>
-                        <td className="p-3 text-slate-900 dark:text-white">$14,200.00</td>
-                        <td className="p-3 font-bold text-slate-900 dark:text-white">$4,260.00</td>
-                        <td className="p-3 text-slate-500 dark:text-slate-400">$0.00 (Self-Assessed)</td>
-                        <td className="p-3 font-bold text-lime-700 dark:text-lime-400">$4,260.00</td>
+                        <td className="p-3 text-slate-900 dark:text-white">{formatMoney(14200, { showDecimals: true })}</td>
+                        <td className="p-3 font-bold text-slate-900 dark:text-white">{formatMoney(4260, { showDecimals: true })}</td>
+                        <td className="p-3 text-slate-500 dark:text-slate-400">{formatMoney(0, { showDecimals: true })} (Self-Assessed)</td>
+                        <td className="p-3 font-bold text-lime-700 dark:text-lime-400">{formatMoney(4260, { showDecimals: true })}</td>
                         <td className="p-3"><button className="text-blue-700 dark:text-blue-400 hover:underline cursor-pointer">Download PDF</button></td>
                       </tr>
                       <tr>
                         <td className="p-3 text-slate-700 dark:text-slate-300">2026-08-15</td>
                         <td className="p-3 font-mono text-slate-900 dark:text-white">PAY-2026-0812</td>
-                        <td className="p-3 text-slate-900 dark:text-white">$13,500.00</td>
-                        <td className="p-3 font-bold text-slate-900 dark:text-white">$4,050.00</td>
-                        <td className="p-3 text-slate-500 dark:text-slate-400">$0.00</td>
-                        <td className="p-3 font-bold text-lime-700 dark:text-lime-400">$4,050.00</td>
+                        <td className="p-3 text-slate-900 dark:text-white">{formatMoney(13500, { showDecimals: true })}</td>
+                        <td className="p-3 font-bold text-slate-900 dark:text-white">{formatMoney(4050, { showDecimals: true })}</td>
+                        <td className="p-3 text-slate-500 dark:text-slate-400">{formatMoney(0, { showDecimals: true })}</td>
+                        <td className="p-3 font-bold text-lime-700 dark:text-lime-400">{formatMoney(4050, { showDecimals: true })}</td>
                         <td className="p-3"><button className="text-blue-700 dark:text-blue-400 hover:underline cursor-pointer">Download PDF</button></td>
                       </tr>
                     </tbody>

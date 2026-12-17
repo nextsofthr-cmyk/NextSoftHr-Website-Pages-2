@@ -1,52 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useTheme as useGlobalTheme } from '../../homepage/context/ThemeContext';
 
 export type Theme = 'light' | 'dark' | 'system';
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('nextsoft_theme') as Theme;
-      if (stored === 'light' || stored === 'dark' || stored === 'system') {
-        return stored;
-      }
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    }
-    return 'light';
-  });
-
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
-
-  useEffect(() => {
-    const root = document.documentElement;
-
-    const applyTheme = (isDark: boolean) => {
-      if (isDark) {
-        root.classList.add('dark');
-        setResolvedTheme('dark');
-      } else {
-        root.classList.remove('dark');
-        setResolvedTheme('light');
-      }
-    };
-
-    if (theme === 'system') {
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      applyTheme(mediaQuery.matches);
-
-      const handler = (e: MediaQueryListEvent) => applyTheme(e.matches);
-      mediaQuery.addEventListener('change', handler);
-      return () => mediaQuery.removeEventListener('change', handler);
+  const { theme, toggleTheme, setTheme: setGlobalTheme } = useGlobalTheme();
+  const setTheme = (newTheme: Theme) => {
+    if (newTheme === 'system') {
+      const prefersDark =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setGlobalTheme(prefersDark ? 'dark' : 'light');
     } else {
-      applyTheme(theme === 'dark');
-      localStorage.setItem('nextsoft_theme', theme);
+      setGlobalTheme(newTheme);
     }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
-
-  return { theme, resolvedTheme, setTheme, toggleTheme };
+  return { theme: theme as Theme, resolvedTheme: theme, setTheme, toggleTheme };
 }

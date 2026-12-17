@@ -278,14 +278,14 @@ export const FeaturedJobs: React.FC<FeaturedJobsProps> = ({
           </div>
 
           <div className="mt-4 pt-3 border-t border-white/10 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
-            <span>Free daily digest or instant alerts · Unsubscribe in one click</span>
+            <span>Free daily digest or instant alerts Â· Unsubscribe in one click</span>
             {onOpenJobAlerts && (
               <button
                 type="button"
                 onClick={() => onOpenJobAlerts({ keyword: quickKeyword, location: quickLocation, email: quickEmail })}
                 className="text-lime-400 hover:text-white font-semibold underline flex items-center gap-1 cursor-pointer"
               >
-                <span>Advanced Alert Filters & Frequencies →</span>
+                <span>Advanced Alert Filters & Frequencies â†’</span>
               </button>
             )}
           </div>
@@ -295,13 +295,13 @@ export const FeaturedJobs: React.FC<FeaturedJobsProps> = ({
         <div className="mt-12 text-center">
           <button
             onClick={() => onViewAllJobs(activeTab === 'All' ? undefined : activeTab)}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm font-semibold rounded-xl shadow-xs hover:shadow transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm font-semibold rounded-xl shadow-xs hover:shadow transition-all cursor-pointer"
           >
             <span>View All Searchable Vacancies</span>
             <ArrowRight className="w-4 h-4 text-[#2563EB] dark:text-blue-400" />
           </button>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-            Showing curated roles · Access full candidate search with multi-faceted filtering
+            Showing curated roles Â· Access full candidate search with multi-faceted filtering
           </p>
         </div>
 

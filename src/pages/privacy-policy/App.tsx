@@ -13,7 +13,6 @@ import { Footer } from './components/Footer';
 import { CookiePreferencesModal } from './components/CookiePreferencesModal';
 import { PrivacyRequestModal } from './components/PrivacyRequestForm';
 import { AdminPolicyEditorModal } from './components/AdminPolicyEditorModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 import { useTheme } from './hooks/useTheme';
 import { useLanguage } from './hooks/useLanguage';
 import { getReadingLine, usePinnedScrollPanel } from '../../utils/scrollPanel';
@@ -165,11 +164,6 @@ export default function App() {
         t={t}
       />
 
-      {/* Floating Live Chat Support Widget */}
-      <LiveChatWidget
-        t={t}
-        onOpenPrivacyModal={() => setPrivacyModalOpen(true)}
-      />
     </div>
   );
 }

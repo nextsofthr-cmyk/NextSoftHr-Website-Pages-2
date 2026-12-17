@@ -225,7 +225,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="space-y-24 pb-20">
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#061537] via-[#0A1E4A] to-[#0F2D6B] text-white pt-24 pb-28 px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#061537] via-[#0A1E4A] to-[#0F2D6B] text-white pt-10 sm:pt-24 pb-28 px-4 sm:px-6 lg:px-8">
         {/* Glow ambient meshes */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-600/20 blur-[140px] pointer-events-none rounded-full"></div>
         <div className="absolute top-1/3 right-10 w-[350px] h-[250px] bg-lime-400/15 blur-[120px] pointer-events-none rounded-full"></div>
@@ -588,11 +588,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {caseStudies.map((cs, idx) => (
-            <div key={idx} className="bg-white dark:bg-[#0B1A3D] rounded-2xl border border-slate-200 dark:border-blue-900/50 p-8 shadow-sm hover:shadow-xl dark:shadow-blue-950/40 transition-all space-y-5 flex flex-col justify-between">
+            <div key={idx} className="bg-white dark:bg-[#0B1A3D] rounded-2xl border border-slate-200 dark:border-blue-900/50 p-6 sm:p-8 shadow-sm hover:shadow-xl dark:shadow-blue-950/40 transition-all space-y-5 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3">
                   <span className="text-xs font-bold text-blue-700 dark:text-lime-400 uppercase tracking-wider">{cs.sector}</span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">{cs.country}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-mono sm:text-right">{cs.country}</span>
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">{cs.company}</h3>
                 

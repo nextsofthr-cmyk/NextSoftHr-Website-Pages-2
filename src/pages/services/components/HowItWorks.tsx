@@ -67,7 +67,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenDemo }) => {
                   <div className="flex items-center justify-between mb-4">
                     <span
                       className={`text-2xl font-mono font-black ${
-                        isSelected ? 'text-[#0256C4] dark:text-[#84CC16]' : 'text-slate-400 dark:text-blue-900'
+                        isSelected ? 'text-[#0256C4] dark:text-[#84CC16]' : 'text-slate-400 dark:text-blue-400/70'
                       }`}
                     >
                       {step.number}

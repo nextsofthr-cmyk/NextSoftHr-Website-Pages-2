@@ -208,7 +208,7 @@ export function downloadReceiptAsPdf(
   ctx.fillStyle = '#475569';
   ctx.fillText('Tax Identification Number (TIN): 24891048-0001', padX, y + 92);
   ctx.fillText('Pan-African Headquarters • MsmeBooks Tech Center', padX, y + 115);
-  ctx.fillText('Hotline: +234 915 848 2622 • billing@nextsofthr.org', padX, y + 138);
+  ctx.fillText('Hotline: +234 815 284 0762 • billing@nextsofthr.org', padX, y + 138);
 
   // Right Header: Status Badge & Document Numbers
   const badgeText = isPaid ? '✓ PAID & VERIFIED RECEIPT' : 'PRO-FORMA TAX INVOICE';

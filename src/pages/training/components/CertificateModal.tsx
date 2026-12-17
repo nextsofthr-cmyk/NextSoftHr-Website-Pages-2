@@ -49,7 +49,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
         </div>
 
         {/* Certificate Sheet Container (Always crisp classic certificate parchment for print accuracy) */}
-        <div className="p-6 sm:p-10 bg-slate-100 dark:bg-slate-950 flex items-center justify-center overflow-x-auto">
+        <div className="p-6 sm:p-10 bg-slate-100 dark:bg-slate-950 flex items-center justify-center-safe overflow-x-auto">
           <div
             id="printable-certificate"
             className="w-full max-w-2xl bg-white p-8 sm:p-10 rounded-xl shadow-lg border-8 border-slate-200 relative text-slate-900 font-sans"

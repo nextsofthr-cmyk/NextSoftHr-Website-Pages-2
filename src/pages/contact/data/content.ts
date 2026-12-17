@@ -12,9 +12,9 @@ export const BRAND = {
   name: 'NextSofthr',
   website: 'www.nextsofthr.org',
   websiteUrl: 'https://www.nextsofthr.org',
-  phone: '+2349158482622',
-  phoneRaw: '+2349158482622',
-  whatsappRaw: '2349158482622',
+  phone: '+2348152840762',
+  phoneRaw: '+2348152840762',
+  whatsappRaw: '2348152840762',
   email: 'hello@nextsofthr.org',
   salesEmail: 'sales@nextsofthr.org',
   supportEmail: 'support@nextsofthr.org',
@@ -271,7 +271,7 @@ export const NETWORK_NODES: NetworkNode[] = [
 export const FAQS = [
   {
     question: 'How can I contact NextSofthr?',
-    answer: 'Visitors can contact the NextSofthr team directly through our online contact form, by telephone at +234 915 848 2622, or via email at contact@nextsofthr.org. For urgent account support, existing clients can also access their in-app concierge support desk.',
+    answer: 'Visitors can contact the NextSofthr team directly through our online contact form, by telephone at +234 815 284 0762, or via email at contact@nextsofthr.org. For urgent account support, existing clients can also access their in-app concierge support desk.',
   },
   {
     question: 'Can I request a product demo?',

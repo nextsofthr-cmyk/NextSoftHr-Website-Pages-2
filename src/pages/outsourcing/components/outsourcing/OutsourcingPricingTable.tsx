@@ -446,7 +446,7 @@ export const OutsourcingPricingTable: React.FC<OutsourcingPricingTableProps> = (
                       id="badge-most-popular-outsourcing"
                       className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#A3E635] text-slate-950 text-xs font-extrabold tracking-wider uppercase shadow-md flex items-center gap-1.5 border border-[#84CC16]"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-slate-900 fill-slate-900" />
+                      <Sparkles className="w-3.5 h-3.5 text-slate-900 fill-slate-900 dark:text-white" />
                       <span>Most Popular</span>
                     </div>
                   )}
@@ -491,11 +491,11 @@ export const OutsourcingPricingTable: React.FC<OutsourcingPricingTableProps> = (
 
                       {/* Headcount Total Preview Pill */}
                       {!isCustom ? (
-                        <div className="mt-2.5 flex items-center justify-between p-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 text-xs">
+                        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 p-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 text-xs">
                           <span className="text-slate-600 dark:text-slate-300 font-medium">
                             {t('pricing.total_for', 'Total for')} <strong className="text-slate-900 dark:text-white">{headcount} {t('pricing.staff', 'staff')}</strong>:
                           </span>
-                          <span className="font-extrabold text-[#0265DC] dark:text-[#A3E635] font-mono">
+                          <span className="font-extrabold text-[#0265DC] dark:text-[#A3E635] font-mono whitespace-nowrap">
                             {formattedTotalMonthly} / mo
                           </span>
                         </div>

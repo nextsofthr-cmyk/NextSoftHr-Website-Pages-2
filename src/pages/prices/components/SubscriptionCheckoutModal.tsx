@@ -612,10 +612,10 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
       >
         <div className="bg-white dark:bg-[#0B132B] rounded-3xl max-w-5xl w-full my-4 shadow-2xl border border-slate-200 dark:border-slate-800 relative flex flex-col max-h-[94vh] overflow-hidden transition-colors">
           {/* Header */}
-          <div className="px-5 sm:px-8 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-[#111C38] shrink-0">
-            <div className="flex items-center gap-3">
+          <div className="px-5 sm:px-8 py-4 border-b border-slate-100 dark:border-slate-800 flex items-start sm:items-center justify-between gap-3 bg-slate-50/80 dark:bg-[#111C38] shrink-0">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
               <div
-                className={`w-10 h-10 rounded-2xl flex items-center justify-center shadow-md transition-all ${
+                className={`w-10 h-10 rounded-2xl hidden sm:flex shrink-0 items-center justify-center shadow-md transition-all ${
                   isPaymentSuccess
                     ? 'bg-gradient-to-tr from-emerald-500 to-[#A3E635] text-slate-950 shadow-emerald-500/20'
                     : 'bg-gradient-to-tr from-[#0265DC] to-[#004DB3] text-white shadow-blue-500/20'
@@ -627,15 +627,15 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                   <CreditCard className="w-5 h-5" />
                 )}
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <h3 className="font-display text-base sm:text-lg leading-tight font-bold text-slate-900 dark:text-white">
                     {isPaymentSuccess
                       ? 'Subscription Activated Successfully!'
                       : 'NextSofthr Subscription Checkout'}
                   </h3>
                   <span
-                    className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                    className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap ${
                       isPaymentSuccess
                         ? 'bg-emerald-500 text-white'
                         : 'bg-[#A3E635] text-slate-950'
@@ -652,7 +652,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               {/* Currency Picker Quick Button in Header */}
               <button
                 type="button"
@@ -975,7 +975,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                   </div>
                 </div>
 
-                <div className={`grid gap-2 ${isCustomCatalog ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`}>
+                <div className={`grid gap-2 ${isCustomCatalog ? 'grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-4'}`}>
                   {availablePlans.filter((p) => p.ctaAction === 'trial').map((plan) => {
                     const isSelected = selectedPlanId === plan.id;
                     const price =
@@ -1000,8 +1000,8 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                             : 'border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                        <div className="flex items-start justify-between gap-1">
+                          <span className="font-bold text-xs leading-snug text-slate-900 dark:text-white break-words min-w-0">
                             {plan.name}
                           </span>
                           {isSelected && <Check className="w-3.5 h-3.5 text-[#0265DC] dark:text-blue-400 shrink-0" />}
@@ -1010,7 +1010,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                           {currencyConfig.format(price)}
                           <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400">/emp/mo</span>
                         </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 break-words mt-0.5">
                           {plan.recommendedEmployeeRange}
                         </div>
                       </button>
@@ -1029,7 +1029,7 @@ export const SubscriptionCheckoutModal: React.FC<SubscriptionCheckoutModalProps>
                         htmlFor="checkout-employee-count-input"
                         className="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5"
                       >
-                        <Users className="w-4 h-4 text-[#0265DC] dark:text-blue-400" />
+                        <Users className="w-4 h-4 shrink-0 text-[#0265DC] dark:text-blue-400" />
                         <span>Number of Employees ({currentPlan.name} Plan)</span>
                       </label>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">

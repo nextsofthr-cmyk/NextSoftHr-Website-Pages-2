@@ -152,7 +152,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
       navigator.clipboard.writeText(text);
     }
     setCopiedSnippetKey(snippetKey);
-    if (onToast) onToast('📋 LinkedIn Resume JSON copied to clipboard!');
+    if (onToast) onToast('ðŸ“‹ LinkedIn Resume JSON copied to clipboard!');
     setTimeout(() => setCopiedSnippetKey(null), 2500);
   };
 
@@ -169,7 +169,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    if (onToast) onToast(`💾 Downloaded ${filename}`);
+    if (onToast) onToast(`ðŸ’¾ Downloaded ${filename}`);
   };
 
   if (!isOpen) return null;
@@ -197,7 +197,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
         }
 
         if (onToast) {
-          onToast(`⚡ NLP Engine successfully extracted ${parsed.extractedSkills.length} skills & experience from "${file.name}"!`);
+          onToast(`âš¡ NLP Engine successfully extracted ${parsed.extractedSkills.length} skills & experience from "${file.name}"!`);
         }
       } catch {
         if (onToast) onToast('Failed to parse resume document.');
@@ -686,13 +686,13 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
-                        {parsedProfile.currentRole} · {parsedProfile.yearsOfExperience}
+                        {parsedProfile.currentRole} Â· {parsedProfile.yearsOfExperience}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-slate-400 font-mono truncate max-w-[160px] hidden sm:inline">
-                        📄 {parsedProfile.fileName}
+                        ðŸ“„ {parsedProfile.fileName}
                       </span>
                       <button
                         type="button"
@@ -887,7 +887,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                   </div>
 
                   {/* Action Banner */}
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 dark:from-slate-850 dark:via-emerald-950/20 dark:to-slate-850 border border-emerald-200 dark:border-emerald-900/50 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 dark:from-slate-900 dark:via-emerald-950/20 dark:to-slate-900 border border-emerald-200 dark:border-emerald-900/50 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="p-2.5 bg-emerald-600 text-white rounded-xl shadow-xs">
                         <Zap className="w-5 h-5" />
@@ -1002,7 +1002,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
               <InterviewCalendarView
                 interviews={interviews}
                 onTriggerOneHourAlert={(inv) => {
-                  if (onToast) onToast(`⏰ Interview Alert: Session with ${inv.companyName} starts in 1 hour!`);
+                  if (onToast) onToast(`â° Interview Alert: Session with ${inv.companyName} starts in 1 hour!`);
                 }}
                 onSelectInterviewJob={(jobId) => {
                   const found = jobs.find(j => j.id === jobId);
@@ -1098,7 +1098,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                   >
                     {jobs.map((j) => (
                       <option key={j.id} value={j.id}>
-                        {j.title} · {j.companyName} ({convertAndFormatSalary(j.salaryRange, j.currency)})
+                        {j.title} Â· {j.companyName} ({convertAndFormatSalary(j.salaryRange, j.currency)})
                       </option>
                     ))}
                   </select>
@@ -1112,7 +1112,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                       </div>
                       <div>
                         <span className="font-bold text-slate-800 dark:text-white">{selectedJob.title}</span>
-                        <span className="text-slate-500 dark:text-slate-400 block text-[11px]">{selectedJob.companyName} · {selectedJob.location} ({selectedJob.workArrangement})</span>
+                        <span className="text-slate-500 dark:text-slate-400 block text-[11px]">{selectedJob.companyName} Â· {selectedJob.location} ({selectedJob.workArrangement})</span>
                       </div>
                     </div>
                     <span className="font-bold text-[#2563EB] dark:text-blue-400">{convertAndFormatSalary(selectedJob.salaryRange, selectedJob.currency)}</span>
@@ -1145,7 +1145,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                       </span>
                     </div>
                     <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700">
-                      ⚡ 100% Pre-filled
+                      âš¡ 100% Pre-filled
                     </span>
                   </div>
 
@@ -1227,7 +1227,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                             {parsedProfile?.fileName || 'Candidate_Resume_Verified.pdf'}
                           </span>
                           <span className="text-[11px] text-lime-700 dark:text-lime-400 block font-medium">
-                            ✓ Verified by NextSoft Mock NLP Parser ({parsedProfile?.fileSize || '1.4 MB'})
+                            âœ“ Verified by NextSoft Mock NLP Parser ({parsedProfile?.fileSize || '1.4 MB'})
                           </span>
                         </div>
                       </div>
@@ -1338,7 +1338,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                               {targetJob ? targetJob.title : 'Job Opening'}
                             </span>
                             <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                              Company: <strong>{targetJob?.companyName || 'Employer Partner'}</strong> · Applied: {app.appliedAt}
+                              Company: <strong>{targetJob?.companyName || 'Employer Partner'}</strong> Â· Applied: {app.appliedAt}
                             </span>
                           </div>
 
@@ -1473,7 +1473,7 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
               </div>
 
               {/* View Mode Tabs & Quick Actions */}
-              <div className="px-6 py-3 bg-slate-100/70 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <div className="px-6 py-3 bg-slate-100/70 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div className="inline-flex p-1 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                   <button
                     type="button"
@@ -1645,8 +1645,8 @@ export const CandidateDashboardModal: React.FC<CandidateDashboardModalProps> = (
                       <div className="space-y-2 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 text-xs">
                         {linkedInJson?.experience.map((pos, i) => (
                           <div key={i} className="border-b last:border-b-0 border-slate-100 dark:border-slate-800 pb-2 last:pb-0">
-                            <span className="font-bold text-slate-900 dark:text-white block">{pos.title} · {pos.company}</span>
-                            <span className="text-[11px] text-slate-500">{pos.startDate} – {pos.endDate} ({pos.location})</span>
+                            <span className="font-bold text-slate-900 dark:text-white block">{pos.title} Â· {pos.company}</span>
+                            <span className="text-[11px] text-slate-500">{pos.startDate} â€“ {pos.endDate} ({pos.location})</span>
                             <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{pos.description}</p>
                           </div>
                         ))}

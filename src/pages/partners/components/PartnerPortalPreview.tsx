@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { PartnerBadge } from './PartnerBadge';
 import { 
   PartnerBadgeOptions, 
@@ -44,6 +45,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
   const [isDownloadingPng, setIsDownloadingPng] = useState<boolean>(false);
 
   const { strings } = useLanguage();
+  const { formatFromNGN } = useCurrency();
   const p = strings.portal;
 
   const portalPartnerBadge: PartnerBadgeOptions = {
@@ -94,8 +96,8 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                 <span className="w-3 h-3 rounded-full bg-[#B8F010]" />
                 <span className="w-3 h-3 rounded-full bg-blue-400/80" />
               </div>
-              <span className="text-xs font-bold text-slate-900 dark:text-white tracking-wider flex items-center gap-1.5 ml-2">
-                <span className="text-blue-600 dark:text-[#B8F010]">NextSofthr</span> Partner Hub • app.nextsofthr.org/partners
+              <span className="text-xs font-bold text-slate-900 dark:text-white tracking-wider ml-2 min-w-0 truncate">
+                <span className="text-blue-600 dark:text-[#B8F010]">NextSofthr</span> Partner Hub<span className="hidden sm:inline"> • app.nextsofthr.org/partners</span>
               </span>
             </div>
 
@@ -121,7 +123,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
           <div className="bg-slate-50 dark:bg-[#051329] px-6 py-2.5 border-b border-slate-200 dark:border-blue-900/60 flex items-center gap-4 overflow-x-auto transition-colors">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'overview'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -131,7 +133,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('pipeline')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'pipeline'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -141,7 +143,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('payouts')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'payouts'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -151,7 +153,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('resources')}
-              className={`text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
+              className={`shrink-0 whitespace-nowrap text-xs font-bold py-1.5 px-3 rounded-md transition-all ${
                 activeTab === 'resources'
                   ? 'bg-blue-600 text-white dark:bg-blue-800 dark:text-white border border-blue-600 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -177,7 +179,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
             
             {/* Top Partner Profile Bar */}
             <div className="rounded-2xl bg-gradient-to-r from-blue-50 via-slate-50 to-blue-50 dark:from-[#071D3E] dark:via-[#0B254A] dark:to-[#071D3E] p-5 border border-slate-200 dark:border-blue-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col min-[420px]:flex-row items-start min-[420px]:items-center gap-4">
                 {/* Dynamic SVG Certification Badge Miniature */}
                 <div 
                   onClick={() => onOpenBadgeModal && onOpenBadgeModal(portalPartnerBadge)}
@@ -196,7 +198,7 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h4 className="text-base font-bold text-slate-900 dark:text-white">Pan-African HR Advisory Ltd</h4>
                     <span className="px-2 py-0.5 rounded text-[10px] font-black bg-[#B8F010] text-[#040E1F]">
                       PLATINUM PARTNER
@@ -374,7 +376,8 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                   Full audit transparency with downloadable monthly remittals and tax certificates.
                 </p>
 
-                <div className="space-y-2 text-xs">
+                <div className="overflow-x-auto">
+                <div className="space-y-2 text-xs min-w-[540px]">
                   <div className="grid grid-cols-5 p-3 rounded-lg bg-slate-200 dark:bg-blue-950 text-slate-700 dark:text-slate-400 font-bold">
                     <span>Month</span>
                     <span>Referred MRR</span>
@@ -383,21 +386,22 @@ export const PartnerPortalPreview: React.FC<PartnerPortalPreviewProps> = ({
                     <span>Status</span>
                   </div>
                   {[
-                    { month: 'March 2026', mrr: '₦6,840,000', tier: '40% (Platinum)', amt: '₦2,736,000', status: 'Disbursed (Direct Bank)' },
-                    { month: 'February 2026', mrr: '₦6,200,000', tier: '40% (Platinum)', amt: '₦2,480,000', status: 'Disbursed' },
-                    { month: 'January 2026', mrr: '₦5,400,000', tier: '40% (Platinum)', amt: '₦2,160,000', status: 'Disbursed' },
-                    { month: 'December 2025', mrr: '₦4,800,000', tier: '30% (Gold)', amt: '₦1,440,000', status: 'Disbursed' },
+                    { month: 'March 2026', mrrNGN: 6840000, tier: '40% (Platinum)', amtNGN: 2736000, status: 'Disbursed (Direct Bank)' },
+                    { month: 'February 2026', mrrNGN: 6200000, tier: '40% (Platinum)', amtNGN: 2480000, status: 'Disbursed' },
+                    { month: 'January 2026', mrrNGN: 5400000, tier: '40% (Platinum)', amtNGN: 2160000, status: 'Disbursed' },
+                    { month: 'December 2025', mrrNGN: 4800000, tier: '30% (Gold)', amtNGN: 1440000, status: 'Disbursed' },
                   ].map((row, i) => (
                     <div key={i} className="grid grid-cols-5 p-3 rounded-lg bg-white dark:bg-blue-950/60 border border-slate-200 dark:border-blue-900 text-slate-900 dark:text-white items-center">
                       <span className="font-semibold">{row.month}</span>
-                      <span className="text-slate-600 dark:text-slate-300 font-mono">{row.mrr}</span>
+                      <span className="text-slate-600 dark:text-slate-300 font-mono">{formatFromNGN(row.mrrNGN)}</span>
                       <span className="text-blue-700 dark:text-[#B8F010] font-bold">{row.tier}</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white">{row.amt}</span>
+                      <span className="font-mono font-bold text-slate-900 dark:text-white">{formatFromNGN(row.amtNGN)}</span>
                       <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5" /> {row.status}
+                        <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> {row.status}
                       </span>
                     </div>
                   ))}
+                </div>
                 </div>
               </div>
             )}

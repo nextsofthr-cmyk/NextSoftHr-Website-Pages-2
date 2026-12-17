@@ -15,7 +15,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onScrollToTiers
 }) => {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white pt-16 pb-20 lg:pt-20 lg:pb-24 border-b border-slate-800">
+    <section className="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white pt-10 sm:pt-16 pb-20 lg:pt-20 lg:pb-24 border-b border-slate-800">
       {/* Background Architectural Vector Grid & Glows */}
       <div className="absolute inset-0 pointer-events-none opacity-20">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -145,7 +145,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
                   <div className="p-3 rounded-lg bg-slate-800/60 border border-slate-700/50">
                     <span className="text-slate-400 block mb-1">Global Support Phone</span>
-                    <span className="text-white font-semibold block text-sm">+2349158482622</span>
+                    <span className="text-white font-semibold block text-sm">+2348152840762</span>
                     <span className="text-slate-400 text-[11px] block mt-0.5">24/7 Channel Desk</span>
                   </div>
                 </div>

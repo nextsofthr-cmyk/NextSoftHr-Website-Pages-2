@@ -80,7 +80,7 @@ export const EmployeePortal: React.FC = () => {
 
       {/* Inline Feedback Banner */}
       {feedbackMsg && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-xl flex items-center gap-2 animate-in fade-in shadow-xs">
+        <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-xl flex items-center gap-2 animate-in fade-in shadow-xs dark:bg-emerald-950/30 dark:border-emerald-800/50 dark:text-emerald-400">
           <Check className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{feedbackMsg}</span>
         </div>

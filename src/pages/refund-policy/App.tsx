@@ -17,10 +17,11 @@ import { PartnerSupportModal } from './components/PartnerSupportModal';
 import { LegalDocModal } from './components/LegalDocModal';
 import { POLICY_SECTIONS, POLICY_META } from './data/policyData';
 import { NextSoftLogo } from './components/NextSoftLogo';
-import { LiveSupportChat } from './components/LiveSupportChat';
 import { SupportedLanguage, TRANSLATIONS } from './data/translations';
-import { ArrowUp, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { getReadingLine, usePinnedScrollPanel } from '../../utils/scrollPanel';
+import { useTheme } from '../homepage/context/ThemeContext';
+import { useLanguage as useGlobalLanguage } from '../homepage/context/LanguageContext';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -29,52 +30,19 @@ export default function App() {
   const [refundModalOpen, setRefundModalOpen] = useState(false);
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
   const [legalDocType, setLegalDocType] = useState<'terms' | 'privacy' | null>(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
 
-  // Multi-Language state supporting English, French, Portuguese, Spanish
-  const [currentLang, setCurrentLang] = useState<SupportedLanguage>(() => {
-    if (typeof window !== 'undefined') {
-      const savedLang = localStorage.getItem('nextsoft_lang');
-      if (savedLang === 'fr' || savedLang === 'pt' || savedLang === 'es' || savedLang === 'en') {
-        return savedLang;
-      }
-      // Check browser language
-      const browserLang = navigator.language.slice(0, 2);
-      if (browserLang === 'fr' || browserLang === 'pt' || browserLang === 'es') {
-        return browserLang;
-      }
-    }
-    return 'en';
-  });
-
+  // Shared Global Language state (synced with GlobalHeader/GlobalFooter)
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
+  const currentLang = (globalLang in TRANSLATIONS ? globalLang : 'en') as SupportedLanguage;
   const handleSelectLang = (lang: SupportedLanguage) => {
-    setCurrentLang(lang);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('nextsoft_lang', lang);
-    }
+    setGlobalLang(lang);
   };
 
   const t = TRANSLATIONS[currentLang];
 
-  // Theme toggle state with system preference & localStorage sync
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDark]);
+  // Shared Global Theme state
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   // Page scrolling drives the policy panel on desktop
   usePinnedScrollPanel(POLICY_PANEL_ID);
@@ -84,8 +52,6 @@ export default function App() {
     const panel = document.getElementById(POLICY_PANEL_ID);
 
     const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-
       // Find current section in view (content panel on desktop, window on mobile)
       const readingLine = getReadingLine(POLICY_PANEL_ID, 200);
       for (const section of POLICY_SECTIONS) {
@@ -110,10 +76,6 @@ export default function App() {
 
   const handlePrint = () => {
     window.print();
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleActionClick = (actionType: string) => {
@@ -151,7 +113,7 @@ export default function App() {
           <NextSoftLogo size="lg" showTagline />
           <div className="text-right text-xs text-slate-600 space-y-0.5">
             <div className="font-bold text-slate-900 text-sm">Official Commercial Policy Document</div>
-            <div>www.nextsofthr.org | +2349158482622</div>
+            <div>www.nextsofthr.org | +2348152840762</div>
             <div>Effective: {POLICY_META.effectiveDate} | Version: {POLICY_META.version}</div>
           </div>
         </div>
@@ -164,7 +126,7 @@ export default function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         isDark={isDark}
-        onToggleTheme={() => setIsDark(!isDark)}
+        onToggleTheme={toggleTheme}
         currentLang={currentLang}
         onSelectLang={handleSelectLang}
       />
@@ -292,26 +254,6 @@ export default function App() {
       <Footer
         onOpenTermsModal={() => setLegalDocType('terms')}
         onOpenPrivacyModal={() => setLegalDocType('privacy')}
-        onOpenRefundModal={() => setRefundModalOpen(true)}
-        onOpenPartnerModal={() => setPartnerModalOpen(true)}
-        currentLang={currentLang}
-      />
-
-      {/* Floating Back to Top Button */}
-      {showScrollTop && (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="fixed bottom-22 right-6 z-30 p-2.5 bg-white dark:bg-[#1E293B] text-[#0A3B7B] dark:text-[#38BDF8] border border-slate-200 dark:border-slate-700 rounded-full shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-[#0A3B7B] dark:hover:border-slate-600 transition-all focus:outline-none focus:ring-2 focus:ring-[#84CC16]"
-          aria-label="Back to top"
-          title="Back to top"
-        >
-          <ArrowUp className="w-4 h-4 text-[#84CC16]" />
-        </button>
-      )}
-
-      {/* Floating Live Chat Support Desk */}
-      <LiveSupportChat
         onOpenRefundModal={() => setRefundModalOpen(true)}
         onOpenPartnerModal={() => setPartnerModalOpen(true)}
         currentLang={currentLang}

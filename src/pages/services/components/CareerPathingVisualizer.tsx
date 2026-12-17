@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useCurrency } from '../../homepage/context/CurrencyContext';
 import {
   Compass,
   TrendingUp,
@@ -349,7 +350,19 @@ export const CareerPathingVisualizer: React.FC<CareerPathingVisualizerProps> = (
 }) => {
   const [selectedTrackId, setSelectedTrackId] = useState<string>('hr');
   const [activeStageIndex, setActiveStageIndex] = useState<number>(1);
-  const [currency, setCurrency] = useState<'USD' | 'NGN'>('USD');
+  const { currency, setCurrency, formatMoney } = useCurrency();
+
+  const formatSalaryRange = (stage: CareerStage, includePeriod: boolean = true) => {
+    if (currency === 'USD') return includePeriod ? stage.salaryUsd : stage.salaryUsd.split(' /')[0];
+    if (currency === 'NGN') return includePeriod ? stage.salaryNgn : stage.salaryNgn.split(' /')[0];
+    const nums = stage.salaryUsd.match(/[\d,]+/g)?.map((n) => Number(n.replace(/,/g, ''))) || [];
+    if (nums.length >= 2) {
+      const hasPlus = stage.salaryUsd.includes('+');
+      const range = `${formatMoney(nums[0], { compact: true })} – ${formatMoney(nums[1], { compact: true })}${hasPlus ? '+' : ''}`;
+      return includePeriod ? `${range} / yr` : range;
+    }
+    return includePeriod ? stage.salaryUsd : stage.salaryUsd.split(' /')[0];
+  };
   const [completedSkills, setCompletedSkills] = useState<Record<string, boolean>>({
     'Quarterly OKR 90%+ target achieved': true,
     '360 Peer Review score > 4.2/5.0': true,
@@ -381,7 +394,7 @@ export const CareerPathingVisualizer: React.FC<CareerPathingVisualizerProps> = (
 
   const handleWhatsAppConsultation = () => {
     const text = `Hello NextSofthr Team, I am exploring your Career Pathing & Performance Management framework for our ${currentTrack.department} department. We want to implement objective appraisal cycles and transparent career progression across our organization.`;
-    window.open(`https://wa.me/2349158482622?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/2348152840762?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -529,7 +542,7 @@ export const CareerPathingVisualizer: React.FC<CareerPathingVisualizerProps> = (
                       {stage.experience}
                     </span>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                      {currency === 'USD' ? stage.salaryUsd.split(' /')[0] : stage.salaryNgn.split(' /')[0]}
+                      {formatSalaryRange(stage, false)}
                     </span>
                   </div>
                 </button>
@@ -563,7 +576,7 @@ export const CareerPathingVisualizer: React.FC<CareerPathingVisualizerProps> = (
                   Industry Salary Range
                 </div>
                 <div className="text-base sm:text-lg font-black text-emerald-700 dark:text-emerald-300">
-                  {currency === 'USD' ? currentStage.salaryUsd : currentStage.salaryNgn}
+                  {formatSalaryRange(currentStage, true)}
                 </div>
               </div>
             </div>

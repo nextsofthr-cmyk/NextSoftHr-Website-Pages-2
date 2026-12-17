@@ -31,7 +31,6 @@ import { DemoModal } from './components/Modals/DemoModal';
 import { GetStartedModal } from './components/Modals/GetStartedModal';
 import { ExpertModal } from './components/Modals/ExpertModal';
 import { PayslipModal } from './components/Modals/PayslipModal';
-import { LiveChatWidget } from './components/LiveChatWidget';
 
 export default function App() {
   const [demoOpen, setDemoOpen] = useState(false);
@@ -48,7 +47,7 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <CurrencyProvider>
-          <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-lime-400 selection:text-slate-900 antialiased transition-colors duration-300 w-full max-w-full overflow-x-hidden">
+          <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-lime-400 selection:text-slate-900 antialiased transition-colors duration-300 w-full max-w-full overflow-x-clip">
           {/* Sticky Primary Navigation */}
           <Navbar
             onOpenDemo={openDemo}
@@ -57,7 +56,7 @@ export default function App() {
           />
 
       {/* Main Page Sections */}
-      <main className="w-full max-w-full overflow-x-hidden">
+      <main className="w-full max-w-full overflow-x-clip">
         {/* 1. Hero Section */}
         <Hero
           onOpenDemo={openDemo}
@@ -186,8 +185,6 @@ export default function App() {
         onClose={() => setPayslipOpen(false)}
       />
 
-      {/* Floating 'Live Chat' Action Button & Support Help Dialog */}
-      <LiveChatWidget />
       </div>
         </CurrencyProvider>
       </LanguageProvider>

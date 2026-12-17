@@ -35,10 +35,10 @@ export const AnalyticsSecurityIntegrations = ({ onOpenDemo }: AnalyticsSecurityP
           <div className="bg-slate-50 dark:bg-slate-900/80 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
             
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => setReportType('payroll')}
-                  className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                  className={`whitespace-nowrap px-4 py-2 text-xs font-bold rounded-xl transition-all ${
                     reportType === 'payroll' 
                       ? 'bg-blue-600 text-white shadow-sm' 
                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
@@ -48,7 +48,7 @@ export const AnalyticsSecurityIntegrations = ({ onOpenDemo }: AnalyticsSecurityP
                 </button>
                 <button
                   onClick={() => setReportType('attendance')}
-                  className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                  className={`whitespace-nowrap px-4 py-2 text-xs font-bold rounded-xl transition-all ${
                     reportType === 'attendance' 
                       ? 'bg-blue-600 text-white shadow-sm' 
                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
@@ -58,7 +58,7 @@ export const AnalyticsSecurityIntegrations = ({ onOpenDemo }: AnalyticsSecurityP
                 </button>
                 <button
                   onClick={() => setReportType('turnover')}
-                  className={`px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                  className={`whitespace-nowrap px-4 py-2 text-xs font-bold rounded-xl transition-all ${
                     reportType === 'turnover' 
                       ? 'bg-blue-600 text-white shadow-sm' 
                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'

@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useResponsiveSlider } from '../../../hooks/useSlider';
 import { 
   AlertTriangle, FolderSync, Clock, CalendarX, UserX, 
   EyeOff, Layers, ShieldAlert, ArrowDown, CheckCircle2,
@@ -25,15 +25,13 @@ export const ProblemSection = ({ onOpenGetStarted }: ProblemSectionProps) => {
   };
 
   // Problem slider state
-  const [problemPage, setProblemPage] = useState(0);
-  const problemSliderRef = useRef<HTMLDivElement>(null);
-  const itemsPerPage = 4;
-  const totalPages = Math.ceil(PAIN_POINTS.length / itemsPerPage);
-
-  const goToPage = useCallback((page: number) => {
-    const clamped = Math.max(0, Math.min(page, totalPages - 1));
-    setProblemPage(clamped);
-  }, [totalPages]);
+  const {
+    page: problemPage,
+    totalPages,
+    goToPage,
+    shiftPercent,
+    swipeHandlers,
+  } = useResponsiveSlider(PAIN_POINTS.length);
 
   return (
     <section className="py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800/80 transition-colors relative overflow-hidden">
@@ -53,12 +51,12 @@ export const ProblemSection = ({ onOpenGetStarted }: ProblemSectionProps) => {
         </div>
 
         {/* 8 Pain Points Slider */}
-        <div className="relative">
+        <div className="relative px-9 sm:px-0">
           {/* Left Arrow */}
           <button
             onClick={() => goToPage(problemPage - 1)}
             disabled={problemPage === 0}
-            className={`absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
+            className={`absolute -left-1 sm:-left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
               problemPage === 0
                 ? 'bg-slate-200 dark:bg-slate-800/50 text-slate-400 dark:text-slate-600 cursor-not-allowed'
                 : 'bg-white dark:bg-white/10 backdrop-blur-sm text-slate-700 dark:text-white hover:bg-rose-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-rose-500'
@@ -71,7 +69,7 @@ export const ProblemSection = ({ onOpenGetStarted }: ProblemSectionProps) => {
           <button
             onClick={() => goToPage(problemPage + 1)}
             disabled={problemPage >= totalPages - 1}
-            className={`absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
+            className={`absolute -right-1 sm:-right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
               problemPage >= totalPages - 1
                 ? 'bg-slate-200 dark:bg-slate-800/50 text-slate-400 dark:text-slate-600 cursor-not-allowed'
                 : 'bg-white dark:bg-white/10 backdrop-blur-sm text-slate-700 dark:text-white hover:bg-rose-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-rose-500'
@@ -82,12 +80,12 @@ export const ProblemSection = ({ onOpenGetStarted }: ProblemSectionProps) => {
 
           {/* Scrollable Track */}
           <div
-            ref={problemSliderRef}
             className="overflow-hidden"
+            {...swipeHandlers}
           >
             <div
               className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${problemPage * 100}%)` }}
+              style={{ transform: `translateX(-${shiftPercent}%)` }}
             >
               {PAIN_POINTS.map((pain) => {
                 const IconComp = iconMap[pain.icon] || AlertTriangle;

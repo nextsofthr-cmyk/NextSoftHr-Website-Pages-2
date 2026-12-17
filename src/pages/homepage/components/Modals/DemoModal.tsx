@@ -255,7 +255,7 @@ export const DemoModal = ({ isOpen, onClose }: DemoModalProps) => {
               {/* WhatsApp Direct Link Below Confirm Product Demo */}
               <a
                 id="demo-whatsapp-direct-link"
-                href="https://wa.me/2349158482622?text=Hello%20NextSofthr%20Team%2C%20I%20would%20like%20to%20book%20a%20live%20product%20demo."
+                href="https://wa.me/2348152840762?text=Hello%20NextSofthr%20Team%2C%20I%20would%20like%20to%20book%20a%20live%20product%20demo."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3 px-4 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"

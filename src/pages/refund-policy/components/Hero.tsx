@@ -137,11 +137,11 @@ export const Hero: React.FC<HeroProps> = ({
               </a>
 
               <a
-                href="tel:+2349158482622"
+                href="tel:+2348152840762"
                 className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-[#0A3B7B] dark:hover:text-[#38BDF8]"
               >
                 <Phone className="w-4 h-4 text-[#84CC16]" />
-                <span className="font-mono tabular-nums">+2349158482622</span>
+                <span className="font-mono tabular-nums">+2348152840762</span>
               </a>
 
               <div className="flex items-center gap-1 text-slate-600 dark:text-slate-400">
@@ -179,7 +179,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
                 <div className="flex items-start justify-between py-1">
                   <span className="font-medium text-slate-500 dark:text-slate-400">{t.hero.cardHelpline}</span>
-                  <span className="font-mono font-semibold text-[#0A3B7B] dark:text-[#38BDF8] text-right tabular-nums">+2349158482622</span>
+                  <span className="font-mono font-semibold text-[#0A3B7B] dark:text-[#38BDF8] text-right tabular-nums">+2348152840762</span>
                 </div>
               </div>
 

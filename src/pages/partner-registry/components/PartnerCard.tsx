@@ -268,7 +268,7 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
             <div className="min-w-0 flex-1">
               <h3 
                 onClick={() => onViewProfile(partner)}
-                className="text-base font-bold text-[#0c2b64] dark:text-white hover:text-[#1652f0] dark:hover:text-[#c8f526] cursor-pointer line-clamp-1 transition-colors"
+                className="text-base font-bold text-[#0c2b64] dark:text-white hover:text-[#1652f0] dark:hover:text-[#c8f526] cursor-pointer leading-snug transition-colors"
                 title={partner.companyName}
               >
                 {partner.companyName}

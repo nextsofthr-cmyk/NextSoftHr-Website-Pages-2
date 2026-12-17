@@ -4,7 +4,6 @@ import BrandExperience from './components/BrandExperience';
 import SignInCard from './components/SignInCard';
 import LanguageSelector from './components/LanguageSelector';
 import ConnectionStatus from './components/ConnectionStatus';
-import LiveChatSupport from './components/LiveChatSupport';
 import ThemeToggle from './components/ThemeToggle';
 import ForgotPasswordModal from './components/ForgotPasswordModal';
 import CreateAccountModal from './components/CreateAccountModal';
@@ -17,37 +16,26 @@ import { translations, LanguageKey } from './data/translations';
 import { useDeviceIdentifier } from './hooks/useDeviceIdentifier';
 import { ToastProvider } from './components/ToastNotification';
 import { TwoStepVerification } from '../../components/TwoStepVerification';
+import { useTheme } from '../homepage/context/ThemeContext';
+import { useLanguage as useGlobalLanguage } from '../homepage/context/LanguageContext';
 
 function SignInContent() {
-  const [currentLang, setCurrentLang] = useState<LanguageKey>('en');
+  const { language: globalLang, setLanguage: setGlobalLang } = useGlobalLanguage();
+  const currentLang = (globalLang in translations ? globalLang : 'en') as LanguageKey;
+  const setCurrentLang = (lang: LanguageKey) => {
+    if (lang === 'en' || lang === 'fr' || lang === 'pt' || lang === 'es') {
+      setGlobalLang(lang);
+    }
+  };
   const [pendingAuthEmail, setPendingAuthEmail] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string | null>(null);
 
   // Hook identifying browser and device (e.g. 'Chrome on macOS') for security transparency
   const deviceInfo = useDeviceIdentifier();
 
-  // Theme State with system / persistence check
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('nextsofthr-theme');
-      if (savedTheme) return savedTheme === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      localStorage.setItem('nextsofthr-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('nextsofthr-theme', 'light');
-    }
-  }, [isDark]);
-
-  const toggleTheme = () => setIsDark((prev) => !prev);
+  // Shared Global Theme State
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   // Modal dialog states
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
@@ -104,7 +92,7 @@ function SignInContent() {
       className="min-h-screen w-full bg-slate-50 dark:bg-[#08101e] flex flex-col antialiased text-[#0b1528] dark:text-slate-100 selection:bg-[#caff33] selection:text-[#003366] relative transition-colors duration-200"
     >
       {/* Mobile Top Brand Header (Shown only on small screens < lg) */}
-      <header className="lg:hidden w-full bg-gradient-to-r from-[#002244] via-[#003366] to-[#004494] text-white px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center justify-between shadow-md animate-fade-in-down">
+      <header className="sticky top-0 z-40 lg:hidden w-full bg-gradient-to-r from-[#002244] via-[#003366] to-[#004494] text-white px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center justify-between shadow-md animate-fade-in-down">
         <NextSofthrLogo variant="light" size="sm" showTagline={true} />
         <div className="flex items-center gap-2">
           {/* Theme Toggle on mobile header */}
@@ -127,7 +115,18 @@ function SignInContent() {
         </section>
 
         {/* Right Side: Sign In Panel (50% on desktop) - Step 2 & 3 in Staggered Sequence */}
-        <section className="lg:w-1/2 flex-1 flex flex-col justify-between bg-gradient-to-b from-[#f0f7ff]/70 via-white to-slate-50 dark:from-[#0a1222] dark:via-[#0c1628] dark:to-[#08101e] p-4 sm:p-6 lg:px-8 lg:pt-0 lg:pb-6 overflow-y-auto transition-colors duration-200">
+        <section className="lg:w-1/2 flex-1 flex flex-col justify-between bg-gradient-to-b from-[#f0f7ff]/70 via-white to-slate-50 dark:from-[#0a1222] dark:via-[#0c1628] dark:to-[#08101e] p-4 sm:p-6 lg:px-8 lg:pt-5 lg:pb-6 overflow-y-auto transition-colors duration-200">
+          {/* Desktop Top Utility Bar: Theme Toggle, Connection Status & Language Switcher */}
+          <div className="hidden lg:flex items-center justify-end gap-2.5 w-full mb-3">
+            <ConnectionStatus variant="light" />
+            <LanguageSelector
+              currentLang={currentLang}
+              onLanguageChange={setCurrentLang}
+              variant="light"
+            />
+            <ThemeToggle isDark={isDark} onToggle={toggleTheme} variant="light" />
+          </div>
+
           {/* Centered Sign In Card - Step 3 in Sequence */}
           <div className="pt-0 pb-3 sm:pb-5 flex flex-col items-center justify-start animate-fade-in-up animation-delay-200">
             <SignInCard
@@ -154,8 +153,6 @@ function SignInContent() {
         </section>
       </div>
 
-      {/* Floating Live Chat Icon at Bottom-Right */}
-      <LiveChatSupport onOpenHelpCenter={() => setLegalModalType('help')} />
 
       {/* Session Inactivity Timeout Toast */}
       <SessionTimeoutToast

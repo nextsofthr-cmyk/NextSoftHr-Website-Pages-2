@@ -363,7 +363,7 @@ export const PolicyContent: React.FC<PolicyContentProps> = ({
 
         {/* Structured Retention Table */}
         <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1527] shadow-2xs">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full min-w-[820px] text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50/80 dark:bg-[#080d19] border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
                 <th className="py-3 px-4 font-bold">{t.policy.sec7.table.thCategory}</th>
@@ -739,10 +739,10 @@ export const PolicyContent: React.FC<PolicyContentProps> = ({
               <div className="space-y-1">
                 <span className="text-blue-200 block text-[11px]">{t.policy.sec16.hotlineLabel}</span>
                 <a
-                  href="tel:+2349158482622"
+                  href="tel:+2348152840762"
                   className="text-white hover:text-[#84CC16] font-semibold block"
                 >
-                  +2349158482622
+                  +2348152840762
                 </a>
               </div>
             </div>
