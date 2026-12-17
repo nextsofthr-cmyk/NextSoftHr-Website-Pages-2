@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   CheckCircle2, ArrowRight, Play, Shield, Globe2, Sparkles, 
   TrendingUp, Users, CreditCard, Clock, Calendar, Check, X,
@@ -9,12 +10,12 @@ import { useCurrency } from '../context/CurrencyContext';
 
 interface HeroProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
   onOpenExpert: () => void;
   onOpenPayslip: () => void;
 }
 
-export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip }: HeroProps) => {
+export const Hero = ({ onOpenDemo, onOpenExpert, onOpenPayslip }: HeroProps) => {
   const { dict } = useLanguage();
   const { formatMoney, currencyInfo } = useCurrency();
   const [leaveStatus, setLeaveStatus] = useState<'pending' | 'approved' | 'rejected'>('pending');
@@ -75,14 +76,14 @@ export const Hero = ({ onOpenDemo, onOpenGetStarted, onOpenExpert, onOpenPayslip
 
           {/* Conversion CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 mt-8 w-full sm:w-auto">
-            <a
+            <Link
               id="hero-get-started-cta"
-              href="/signup"
+              to="/signup"
               className="w-full sm:w-auto px-7 py-3.5 text-base font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 group hover:-translate-y-0.5 cursor-pointer"
             >
               <span>{dict.hero.ctaGetStarted}</span>
               <ArrowRight className="w-4 h-4 text-lime-400 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
 
             <button
               id="hero-book-demo-cta"

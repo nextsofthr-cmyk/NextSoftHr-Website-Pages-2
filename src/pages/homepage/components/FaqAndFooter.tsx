@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ChevronDown,
   ArrowRight,
@@ -22,13 +23,12 @@ import { GlobalFooter } from "../../../components/GlobalFooter";
 
 interface FaqAndFooterProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
   onOpenExpert: () => void;
 }
 
 export const FaqAndFooter = ({
   onOpenDemo,
-  onOpenGetStarted,
   onOpenExpert,
 }: FaqAndFooterProps) => {
   const { dict } = useLanguage();
@@ -128,14 +128,14 @@ export const FaqAndFooter = ({
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 mt-8">
-            <a
+            <Link
               id="final-get-started-cta"
-              href="/signup"
+              to="/signup"
               className="w-full sm:w-auto px-8 py-3.5 text-base font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 group hover:-translate-y-0.5 cursor-pointer"
             >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4 text-lime-400 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
 
             <button
               id="final-book-demo-cta"

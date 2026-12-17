@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Play,
   Pause,
@@ -22,7 +23,7 @@ import {
 
 interface VideoIntroSectionProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
 interface Chapter {
@@ -103,7 +104,6 @@ const TOTAL_DURATION = 195; // 3 mins 15 seconds
 
 export const VideoIntroSection: React.FC<VideoIntroSectionProps> = ({
   onOpenDemo,
-  onOpenGetStarted,
 }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -589,13 +589,12 @@ export const VideoIntroSection: React.FC<VideoIntroSectionProps> = ({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={onOpenGetStarted}
+                <Link
+                  to="/signup"
                   className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-600/20 transition-all flex items-center justify-center cursor-pointer"
                 >
                   Start Free Trial
-                </button>
+                </Link>
               </div>
 
               <a

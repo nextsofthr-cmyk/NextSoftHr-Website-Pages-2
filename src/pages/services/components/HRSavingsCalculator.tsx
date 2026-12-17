@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ResponsiveContainer,
   BarChart,
@@ -29,12 +30,11 @@ import {
 
 interface HRSavingsCalculatorProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
 export const HRSavingsCalculator: React.FC<HRSavingsCalculatorProps> = ({
   onOpenDemo,
-  onOpenGetStarted,
 }) => {
   // Input states
   const [headcount, setHeadcount] = useState<number>(85);
@@ -537,13 +537,12 @@ export const HRSavingsCalculator: React.FC<HRSavingsCalculatorProps> = ({
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={onOpenGetStarted}
-                    className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+                  <Link
+                    to="/signup"
+                    className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition-all cursor-pointer text-center"
                   >
                     Start Free Trial
-                  </button>
+                  </Link>
                 </div>
 
                 <button

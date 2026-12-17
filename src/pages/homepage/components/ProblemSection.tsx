@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useResponsiveSlider } from '../../../hooks/useSlider';
 import { 
   AlertTriangle, FolderSync, Clock, CalendarX, UserX, 
@@ -8,10 +9,10 @@ import { PAIN_POINTS } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ProblemSectionProps {
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const ProblemSection = ({ onOpenGetStarted }: ProblemSectionProps) => {
+export const ProblemSection = ({}: ProblemSectionProps) => {
   const { dict } = useLanguage();
   const iconMap: Record<string, any> = {
     AlertTriangle,
@@ -160,13 +161,13 @@ export const ProblemSection = ({ onOpenGetStarted }: ProblemSectionProps) => {
                 </p>
               </div>
 
-              <button
+              <Link
                 id="problem-bridge-cta"
-                onClick={onOpenGetStarted}
-                className="shrink-0 px-6 py-3 bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-sm rounded-xl transition-all shadow-md hover:scale-105 cursor-pointer"
+                to="/signup"
+                className="shrink-0 px-6 py-3 bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-sm rounded-xl transition-all shadow-md hover:scale-105 cursor-pointer text-center"
               >
                 {dict.problem.bridgeCta}
-              </button>
+              </Link>
             </div>
           </div>
         </div>

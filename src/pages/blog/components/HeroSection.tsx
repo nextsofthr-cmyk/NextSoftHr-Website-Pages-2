@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDown, CheckCircle2, TrendingUp, Users, DollarSign, Clock, ArrowRight, Bot, Calendar } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -66,13 +67,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span>{t('nav.bookDemo', 'Book a Demo')}</span>
               </button>
 
-              <a
-                href="/signup"
+              <Link
+                to="/signup"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md transition-all cursor-pointer"
               >
                 <span>Get Started</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
 
             {/* Key Value Indicators */}

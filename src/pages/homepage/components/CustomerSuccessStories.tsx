@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   ChevronLeft, ChevronRight, Star, TrendingUp, Building2, 
   CheckCircle2, ArrowRight, Play, Pause, Quote, ShieldCheck, 
@@ -165,12 +166,11 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 interface CustomerSuccessStoriesProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
 export const CustomerSuccessStories = ({
   onOpenDemo,
-  onOpenGetStarted
 }: CustomerSuccessStoriesProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [filter, setFilter] = useState<'all' | 'tech' | 'health' | 'hospitality' | 'fmcg'>('all');
@@ -490,12 +490,12 @@ export const CustomerSuccessStories = ({
                     <span>Simulate Similar Growth</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                  <a
-                    href="/sign-in?mode=signup"
+                  <Link
+                    to="/signup"
                     className="w-full sm:w-auto px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md shadow-blue-600/20 transition-all text-center flex items-center justify-center cursor-pointer"
                   >
                     Start Free Trial
-                  </a>
+                  </Link>
                 </div>
 
               </div>

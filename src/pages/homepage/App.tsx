@@ -28,18 +28,15 @@ import { SocialProofPricingSection } from './components/SocialProofPricingSectio
 import { FaqAndFooter } from './components/FaqAndFooter';
 
 import { DemoModal } from './components/Modals/DemoModal';
-import { GetStartedModal } from './components/Modals/GetStartedModal';
 import { ExpertModal } from './components/Modals/ExpertModal';
 import { PayslipModal } from './components/Modals/PayslipModal';
 
 export default function App() {
   const [demoOpen, setDemoOpen] = useState(false);
-  const [getStartedOpen, setGetStartedOpen] = useState(false);
   const [expertOpen, setExpertOpen] = useState(false);
   const [payslipOpen, setPayslipOpen] = useState(false);
 
   const openDemo = () => setDemoOpen(true);
-  const openGetStarted = () => setGetStartedOpen(true);
   const openExpert = () => setExpertOpen(true);
   const openPayslip = () => setPayslipOpen(true);
 
@@ -51,7 +48,6 @@ export default function App() {
           {/* Sticky Primary Navigation */}
           <Navbar
             onOpenDemo={openDemo}
-            onOpenGetStarted={openGetStarted}
             onOpenExpert={openExpert}
           />
 
@@ -60,7 +56,6 @@ export default function App() {
         {/* 1. Hero Section */}
         <Hero
           onOpenDemo={openDemo}
-          onOpenGetStarted={openGetStarted}
           onOpenExpert={openExpert}
           onOpenPayslip={openPayslip}
         />
@@ -72,14 +67,11 @@ export default function App() {
         />
 
         {/* 3. The Problem: 8 HR Challenges */}
-        <ProblemSection
-          onOpenGetStarted={openGetStarted}
-        />
+        <ProblemSection />
 
         {/* 4. Comparison: Traditional HR vs NextSofthr */}
         <ComparisonSection
           onOpenDemo={openDemo}
-          onOpenGetStarted={openGetStarted}
         />
 
         {/* 5. Core HR Module */}
@@ -133,7 +125,6 @@ export default function App() {
         {/* 14. Tailored for Business Size & Global Business Hubs */}
         <BusinessSizeGlobalSection
           onOpenDemo={openDemo}
-          onOpenGetStarted={openGetStarted}
         />
 
         {/* 15. Workforce Analytics, Bank-Grade Security & Integrations */}
@@ -144,20 +135,17 @@ export default function App() {
         {/* 15.5 Customer Success Stories (Responsive Carousel) */}
         <CustomerSuccessStories
           onOpenDemo={openDemo}
-          onOpenGetStarted={openGetStarted}
         />
 
         {/* 16. Testimonials, Demo Video & Transparent Pricing */}
         <SocialProofPricingSection
           onOpenDemo={openDemo}
-          onOpenGetStarted={openGetStarted}
           onOpenExpert={openExpert}
         />
 
         {/* 17. FAQs, Final High-Conversion CTA & Global Footer */}
         <FaqAndFooter
           onOpenDemo={openDemo}
-          onOpenGetStarted={openGetStarted}
           onOpenExpert={openExpert}
         />
       </main>
@@ -166,13 +154,6 @@ export default function App() {
       <DemoModal
         isOpen={demoOpen}
         onClose={() => setDemoOpen(false)}
-        onOpenGetStarted={openGetStarted}
-      />
-
-      <GetStartedModal
-        isOpen={getStartedOpen}
-        onClose={() => setGetStartedOpen(false)}
-        onOpenDemo={openDemo}
       />
 
       <ExpertModal

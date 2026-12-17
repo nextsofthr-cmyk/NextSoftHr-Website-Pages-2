@@ -28,7 +28,7 @@ import {
 
 interface ClientSpotlightProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
 export type IndustryCategory =

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Users,
   CreditCard,
@@ -18,7 +19,7 @@ import { ExplorerTab } from '../types';
 
 interface InteractiveExplorerProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
 const tabIcons: Record<string, React.FC<{ className?: string }>> = {
@@ -32,7 +33,7 @@ const tabIcons: Record<string, React.FC<{ className?: string }>> = {
   analytics: BarChart3,
 };
 
-export const InteractiveExplorer: React.FC<InteractiveExplorerProps> = ({ onOpenDemo, onOpenGetStarted }) => {
+export const InteractiveExplorer: React.FC<InteractiveExplorerProps> = ({ onOpenDemo }) => {
   const [activeTabId, setActiveTabId] = useState<string>('hr');
 
   const currentTab: ExplorerTab =
@@ -125,13 +126,13 @@ export const InteractiveExplorer: React.FC<InteractiveExplorerProps> = ({ onOpen
 
               {/* CTA Action */}
               <div className="flex items-center gap-3 pt-2">
-                <button
-                  onClick={onOpenGetStarted}
+                <Link
+                  to="/signup"
                   className="px-6 py-3 rounded-xl bg-[#0256C4] hover:bg-[#024bb0] text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all flex items-center gap-2 group cursor-pointer"
                 >
                   <span>Experience {currentTab.label}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </Link>
                 <button
                   onClick={onOpenDemo}
                   className="px-5 py-3 rounded-xl bg-white dark:bg-[#0D2644] hover:bg-slate-50 dark:hover:bg-blue-900/60 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-300 dark:border-blue-700 transition-colors cursor-pointer"

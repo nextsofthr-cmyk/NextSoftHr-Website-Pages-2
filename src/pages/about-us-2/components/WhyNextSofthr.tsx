@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Layers,
   TrendingUp,
@@ -16,10 +17,10 @@ import {
 import { WHY_CHOOSE_US } from '../data/contentData';
 
 interface WhyNextSofthrProps {
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const WhyNextSofthr: React.FC<WhyNextSofthrProps> = ({ onOpenGetStarted }) => {
+export const WhyNextSofthr: React.FC<WhyNextSofthrProps> = () => {
   const [itemsPerPage, setItemsPerPage] = useState<number>(4);
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -219,13 +220,13 @@ export const WhyNextSofthr: React.FC<WhyNextSofthrProps> = ({ onOpenGetStarted }
 
         {/* Bottom CTA trigger */}
         <div className="mt-14 text-center">
-          <button
-            onClick={onOpenGetStarted}
+          <Link
+            to="/signup"
             className="inline-flex items-center gap-2 bg-[#84CC16] hover:bg-[#74be12] text-[#0A2540] font-extrabold px-8 py-4 rounded-xl text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
           >
             <span>Experience the NextSofthr Difference</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

@@ -4,10 +4,10 @@ import { FAQ_ITEMS } from '../data/servicesData';
 
 interface FAQSectionProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenDemo, onOpenGetStarted }) => {
+export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenDemo }) => {
   const [openIndices, setOpenIndices] = useState<number[]>([0, 1]); // First two opened by default
   const [faqSearch, setFaqSearch] = useState<string>('');
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X, Building2, User, Mail, Globe, Phone, Sparkles, Lock, Eye, EyeOff } from 'lucide-react';
 import NextSofthrLogo from './NextSofthrLogo';
 import PasswordStrengthMeter from './PasswordStrengthMeter';
@@ -120,7 +121,7 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
           </div>
         ) : (
         <>
-        <div className="flex items-center justify-between mb-4 pr-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pr-8">
           <NextSofthrLogo size="sm" showTagline={false} />
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#caff33]/30 text-[#003366] dark:text-[#caff33] text-xs font-bold border border-[#caff33]/80">
             <Sparkles className="w-3 h-3 text-[#0056b3] dark:text-[#caff33]" />
@@ -420,7 +421,15 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
         </form>
 
         <p className="mt-3 text-[11px] text-center text-slate-400 dark:text-slate-500">
-          By signing up, you agree to the NextSofthr Terms of Service and Privacy Policy.
+          By signing up, you agree to the{' '}
+          <Link to="/terms-conditions" className="underline hover:text-[#0056b3] dark:hover:text-[#38bdf8]">
+            NextSofthr Terms of Service
+          </Link>{' '}
+          and{' '}
+          <Link to="/privacy-policy" className="underline hover:text-[#0056b3] dark:hover:text-[#38bdf8]">
+            Privacy Policy
+          </Link>
+          .
         </p>
         </>
         )}

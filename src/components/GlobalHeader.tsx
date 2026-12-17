@@ -11,7 +11,6 @@ import { ThemeToggle } from '../pages/homepage/components/ThemeToggle';
 import { LanguageSelector } from '../pages/homepage/components/LanguageSelector';
 import { CurrencySelector } from '../pages/homepage/components/CurrencySelector';
 import { useLanguage } from '../pages/homepage/context/LanguageContext';
-import { GetStartedModal } from '../pages/homepage/components/Modals/GetStartedModal';
 import { DemoModal } from '../pages/homepage/components/Modals/DemoModal';
 
 export interface GlobalHeaderProps {
@@ -66,9 +65,7 @@ const INSIGHT_GROUPS = [
 
 export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   onOpenDemo,
-  onOpenGetStarted,
   onOpenExpert,
-  onOpenTrial,
 }) => {
   const { dict } = useLanguage();
   const location = useLocation();
@@ -77,9 +74,8 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
   const [insightsDropdown, setInsightsDropdown] = useState(false);
   const [mobileInsightsExpanded, setMobileInsightsExpanded] = useState(false);
 
-  // Local fallback modals for pages that don't pass handlers
+  // Local fallback demo modal for pages that don't pass onOpenDemo
   const [localDemoOpen, setLocalDemoOpen] = useState(false);
-  const [localGetStartedOpen, setLocalGetStartedOpen] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -130,16 +126,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
       onOpenDemo();
     } else {
       setLocalDemoOpen(true);
-    }
-  };
-
-  const handleGetStartedClick = () => {
-    if (onOpenGetStarted) {
-      onOpenGetStarted();
-    } else if (onOpenTrial) {
-      onOpenTrial();
-    } else {
-      setLocalGetStartedOpen(true);
     }
   };
 
@@ -555,16 +541,15 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               Book a Demo
             </button>
 
-            {/* Get Started Button */}
-            <button
+            {/* Get Started Link */}
+            <Link
               id="global-nav-get-started-btn"
-              type="button"
-              onClick={handleGetStartedClick}
+              to="/signup"
               className="px-3 py-2 text-[12.5px] font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-1.5 group cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>Get Started</span>
+              <span>{dict.nav.getStarted}</span>
               <div className="w-1.5 h-1.5 rounded-full bg-lime-400 group-hover:scale-125 transition-transform" />
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Header Controls */}
@@ -574,14 +559,14 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               <LanguageSelector variant="dropdown" />
             </div>
             <ThemeToggle />
-            <button
+            <Link
               id="global-mobile-quick-start-btn"
-              type="button"
-              onClick={handleGetStartedClick}
+              to="/signup"
+              onClick={() => setMobileMenuOpen(false)}
               className="hidden min-[400px]:inline-flex px-3 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg cursor-pointer whitespace-nowrap"
             >
-              Get Started
-            </button>
+              {dict.nav.getStarted}
+            </Link>
             <button
               id="global-mobile-menu-toggle-btn"
               type="button"
@@ -744,13 +729,13 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
               >
                 Book a Demo
               </button>
-              <button
-                type="button"
-                onClick={() => { setMobileMenuOpen(false); handleGetStartedClick(); }}
-                className="col-span-2 py-3 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 cursor-pointer"
+              <Link
+                to="/signup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="col-span-2 py-3 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-600/20 cursor-pointer text-center"
               >
-                Get Started
-              </button>
+                {dict.nav.getStarted}
+              </Link>
             </div>
           </aside>
         </div>,
@@ -761,12 +746,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({
       <DemoModal
         isOpen={localDemoOpen}
         onClose={() => setLocalDemoOpen(false)}
-      />
-
-      {/* Built-in Fallback Get Started Modal */}
-      <GetStartedModal
-        isOpen={localGetStartedOpen}
-        onClose={() => setLocalGetStartedOpen(false)}
       />
     </>
   );

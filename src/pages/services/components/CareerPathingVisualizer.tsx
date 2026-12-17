@@ -25,7 +25,7 @@ import {
 
 interface CareerPathingVisualizerProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
 interface CareerStage {

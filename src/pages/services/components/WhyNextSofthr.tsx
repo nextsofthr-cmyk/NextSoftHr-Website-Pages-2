@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   ShieldCheck,
@@ -14,10 +15,10 @@ import { WHY_CHOOSE_ITEMS } from '../data/servicesData';
 
 interface WhyNextSofthrProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const WhyNextSofthr: React.FC<WhyNextSofthrProps> = ({ onOpenDemo, onOpenGetStarted }) => {
+export const WhyNextSofthr: React.FC<WhyNextSofthrProps> = ({ onOpenDemo }) => {
   return (
     <section id="why-us" className="py-20 bg-slate-50 dark:bg-[#07182E] relative overflow-x-clip transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -105,13 +106,13 @@ export const WhyNextSofthr: React.FC<WhyNextSofthrProps> = ({ onOpenDemo, onOpen
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center gap-4 pt-1 shrink-0">
-              <button
-                onClick={onOpenGetStarted}
+              <Link
+                to="/signup"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0256C4] hover:bg-[#024bb0] text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <span>Switch to NextSofthr</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Link>
               <button
                 onClick={onOpenDemo}
                 className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white dark:bg-[#0D2644] hover:bg-slate-100 dark:hover:bg-blue-900/60 text-[#0A2540] dark:text-white font-semibold text-sm border border-slate-300 dark:border-blue-700 transition-colors text-center cursor-pointer"

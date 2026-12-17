@@ -18,7 +18,7 @@ const AVATAR_COLORS = [
 
 interface SocialProofPricingProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
   onOpenExpert: () => void;
 }
 
@@ -138,13 +138,11 @@ export const SocialProofPricingSection = ({
         {/* Module 3: Global Impact Statistics with Animated Counters */}
         <GlobalImpactStats
           onOpenDemo={onOpenDemo}
-          onOpenGetStarted={onOpenGetStarted}
           onScrollToCalculator={handleScrollToCalculator}
         />
 
         {/* Module 4: Interactive HR Savings & ROI Calculator */}
         <HrSavingsCalculator
-          onOpenGetStarted={onOpenGetStarted}
           onOpenDemo={onOpenDemo}
         />
       </div>

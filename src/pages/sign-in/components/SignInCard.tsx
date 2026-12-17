@@ -1057,7 +1057,7 @@ export const SignInCard: React.FC<SignInCardProps> = ({
               <Sparkles className="w-3.5 h-3.5 text-[#84b800] dark:text-[#caff33]" />
               <span>{t.startFreeTrial}</span>
               <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
-                â€¢ 14 days full access
+                • 14 days full access
               </span>
             </button>
           </div>

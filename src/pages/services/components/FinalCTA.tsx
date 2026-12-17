@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Play,
@@ -11,10 +12,10 @@ import {
 
 interface FinalCTAProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenDemo, onOpenGetStarted }) => {
+export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenDemo }) => {
   return (
     <section className="py-20 bg-white dark:bg-[#0A2540] relative overflow-hidden transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,13 +44,13 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenDemo, onOpenGetStarted
 
               {/* Dual Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                <a
-                  href="/signup"
+                <Link
+                  to="/signup"
                   className="px-8 py-4 rounded-xl font-extrabold text-base text-[#0A2540] bg-[#84CC16] hover:bg-[#73b612] shadow-lg shadow-lime-500/25 transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer"
                 >
                   <span>Get Started Free</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </Link>
 
                 <button
                   type="button"

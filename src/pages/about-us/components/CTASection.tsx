@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Phone,
@@ -11,13 +12,12 @@ import {
 import { BRAND } from '../data/contentData';
 
 interface CTASectionProps {
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
   onOpenDemo: () => void;
   onOpenContact: () => void;
 }
 
 export const CTASection: React.FC<CTASectionProps> = ({
-  onOpenGetStarted,
   onOpenDemo,
   onOpenContact,
 }) => {
@@ -49,13 +49,13 @@ export const CTASection: React.FC<CTASectionProps> = ({
 
           {/* CTA Buttons */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="/signup"
+            <Link
+              to="/signup"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#84CC16] hover:bg-[#74be12] text-[#0A2540] font-extrabold px-8 py-4 rounded-xl text-base shadow-xl shadow-[#84CC16]/25 hover:shadow-2xl transition-all cursor-pointer group"
             >
               <span>Get Started</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
 
             <a
               href="https://demo.scriptmaster.store/login"

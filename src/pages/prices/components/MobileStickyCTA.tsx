@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Play } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface MobileStickyCTAProps {
-  onOpenTrial: () => void;
+  onOpenTrial?: () => void;
   onOpenDemo: () => void;
 }
 
 export const MobileStickyCTA: React.FC<MobileStickyCTAProps> = ({
-  onOpenTrial,
   onOpenDemo,
 }) => {
   const { t } = useLanguage();
@@ -38,14 +38,14 @@ export const MobileStickyCTA: React.FC<MobileStickyCTAProps> = ({
         {t.common.bookDemo}
       </button>
 
-      <button
+      <Link
         id="mobile-sticky-trial-btn"
-        onClick={onOpenTrial}
+        to="/sign-up"
         className="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-950 bg-[#A3E635] hover:bg-[#84CC16] shadow-md shadow-lime-500/20 text-center flex items-center justify-center gap-1.5"
       >
         <span>{t.common.startFreeTrial}</span>
         <ArrowRight className="w-3.5 h-3.5" />
-      </button>
+      </Link>
     </div>
   );
 };

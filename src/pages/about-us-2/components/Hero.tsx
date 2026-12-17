@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useCurrency } from '../../homepage/context/CurrencyContext';
 import {
   ArrowRight,
@@ -16,11 +17,11 @@ import {
 } from 'lucide-react';
 
 interface HeroProps {
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
   onOpenContact: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'payroll' | 'attendance' | 'leave'>('overview');
   const { formatMoney } = useCurrency();
 
@@ -63,13 +64,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenGetStarted, onOpenContact }) =
 
           {/* Action CTAs */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="/signup"
+            <Link
+              to="/signup"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#84CC16] hover:bg-[#74be12] text-[#0A2540] font-extrabold px-8 py-4 rounded-xl text-base shadow-lg shadow-[#84CC16]/25 hover:shadow-xl transition-all group cursor-pointer"
             >
               <span>Get Started</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
 
             <button
               onClick={onOpenContact}

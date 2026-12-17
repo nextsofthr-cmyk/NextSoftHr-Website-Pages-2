@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Sparkles,
   Bot,
@@ -17,10 +18,10 @@ import { AIPromptExample } from '../types';
 
 interface AISectionProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const AISection: React.FC<AISectionProps> = ({ onOpenDemo, onOpenGetStarted }) => {
+export const AISection: React.FC<AISectionProps> = ({ onOpenDemo }) => {
   const [selectedPromptIndex, setSelectedPromptIndex] = useState<number>(0);
   const [customInput, setCustomInput] = useState<string>('');
   const [activeQueryText, setActiveQueryText] = useState<string>(AI_PROMPT_EXAMPLES[0].query);
@@ -239,13 +240,13 @@ export const AISection: React.FC<AISectionProps> = ({ onOpenDemo, onOpenGetStart
             <span className="text-xs text-slate-400">
               Ready to automate repetitive workforce inquiries across your enterprise?
             </span>
-            <button
-              onClick={onOpenGetStarted}
+            <Link
+              to="/signup"
               className="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0A2540] font-extrabold text-sm shadow-md transition-all flex items-center gap-2"
             >
               <span>Explore AI HR Assistant</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

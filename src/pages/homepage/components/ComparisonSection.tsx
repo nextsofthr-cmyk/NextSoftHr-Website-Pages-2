@@ -1,13 +1,14 @@
+import { Link } from 'react-router-dom';
 import { X, Check, ArrowRight, Sparkles } from 'lucide-react';
 import { COMPARISON_DATA } from '../data/mockData';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ComparisonSectionProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const ComparisonSection = ({ onOpenDemo, onOpenGetStarted }: ComparisonSectionProps) => {
+export const ComparisonSection = ({ onOpenDemo }: ComparisonSectionProps) => {
   const { dict } = useLanguage();
   return (
     <section className="py-20 bg-white dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 transition-colors">
@@ -90,13 +91,13 @@ export const ComparisonSection = ({ onOpenDemo, onOpenGetStarted }: ComparisonSe
               >
                 {dict.comparison.liveDemo}
               </button>
-              <button
-                onClick={onOpenGetStarted}
+              <Link
+                to="/signup"
                 className="flex-1 sm:flex-initial px-5 py-2 text-xs font-bold text-slate-950 bg-lime-400 hover:bg-lime-300 rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
               >
                 <span>{dict.comparison.switchCta}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </Link>
             </div>
           </div>
 

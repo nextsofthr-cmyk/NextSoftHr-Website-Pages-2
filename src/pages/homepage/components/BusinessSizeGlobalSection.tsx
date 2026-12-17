@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Building2, Users2, Building, Landmark, Globe, CheckCircle2, 
   ArrowRight, ShieldCheck, MapPin, Compass 
@@ -8,10 +9,10 @@ import { GlobalComplianceMap } from './GlobalComplianceMap';
 
 interface BusinessSizeGlobalProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const BusinessSizeGlobalSection = ({ onOpenDemo, onOpenGetStarted }: BusinessSizeGlobalProps) => {
+export const BusinessSizeGlobalSection = ({ onOpenDemo }: BusinessSizeGlobalProps) => {
   const [selectedSegment, setSelectedSegment] = useState(BUSINESS_SEGMENTS[1]);
   const [selectedLocation, setSelectedLocation] = useState(GLOBAL_LOCATIONS[0]);
 
@@ -84,13 +85,13 @@ export const BusinessSizeGlobalSection = ({ onOpenDemo, onOpenGetStarted }: Busi
                   </div>
 
                   <div className="mt-6 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                    <a
-                      href="/sign-in?mode=signup"
+                    <Link
+                      to="/signup"
                       className="w-full py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md shadow-blue-600/20 cursor-pointer bg-blue-600 text-white hover:bg-blue-700"
                     >
                       <span>Start Free Trial</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
+                    </Link>
 
                     <a
                       href="https://demo.scriptmaster.store/login"

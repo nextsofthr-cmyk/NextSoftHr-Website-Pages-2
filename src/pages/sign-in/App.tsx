@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import NextSofthrLogo from './components/NextSofthrLogo';
 import BrandExperience from './components/BrandExperience';
 import SignInCard from './components/SignInCard';
@@ -37,21 +38,16 @@ function SignInContent() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
 
+  const location = useLocation();
+
   // Modal dialog states
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
-  const [isCreateAccountOpen, setIsCreateAccountOpen] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      return (
-        url.searchParams.get('mode') === 'signup' ||
-        url.pathname.includes('signup') ||
-        url.pathname.includes('sign-up') ||
-        url.pathname.includes('register')
-      );
-    }
-    return false;
-  });
+  const [isCreateAccountOpen, setIsCreateAccountOpen] = useState(false);
   const [legalModalType, setLegalModalType] = useState<LegalModalType>(null);
+
+  useEffect(() => {
+    setIsCreateAccountOpen(false);
+  }, [location.pathname, location.search]);
 
   const t = translations[currentLang] || translations.en;
   const isRtl = currentLang === 'ar';
@@ -93,7 +89,9 @@ function SignInContent() {
     >
       {/* Mobile Top Brand Header (Shown only on small screens < lg) */}
       <header className="sticky top-0 z-40 lg:hidden w-full bg-gradient-to-r from-[#002244] via-[#003366] to-[#004494] text-white px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center justify-between shadow-md animate-fade-in-down">
-        <NextSofthrLogo variant="light" size="sm" showTagline={true} />
+        <Link to="/" aria-label="NextSoftHr Home" className="shrink-0">
+          <NextSofthrLogo variant="light" size="sm" showTagline={true} />
+        </Link>
         <div className="flex items-center gap-2">
           {/* Theme Toggle on mobile header */}
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} variant="dark" />
@@ -116,15 +114,23 @@ function SignInContent() {
 
         {/* Right Side: Sign In Panel (50% on desktop) - Step 2 & 3 in Staggered Sequence */}
         <section className="lg:w-1/2 flex-1 flex flex-col justify-between bg-gradient-to-b from-[#f0f7ff]/70 via-white to-slate-50 dark:from-[#0a1222] dark:via-[#0c1628] dark:to-[#08101e] p-4 sm:p-6 lg:px-8 lg:pt-5 lg:pb-6 overflow-y-auto transition-colors duration-200">
-          {/* Desktop Top Utility Bar: Theme Toggle, Connection Status & Language Switcher */}
-          <div className="hidden lg:flex items-center justify-end gap-2.5 w-full mb-3">
-            <ConnectionStatus variant="light" />
-            <LanguageSelector
-              currentLang={currentLang}
-              onLanguageChange={setCurrentLang}
-              variant="light"
-            />
-            <ThemeToggle isDark={isDark} onToggle={toggleTheme} variant="light" />
+          {/* Desktop Top Utility Bar: Home Link, Connection Status, Language Switcher & Theme Toggle */}
+          <div className="hidden lg:flex items-center justify-between gap-2.5 w-full mb-3">
+            <Link
+              to="/"
+              className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0056b3] dark:hover:text-[#caff33] transition-colors"
+            >
+              ← Back to Home
+            </Link>
+            <div className="flex items-center gap-2.5">
+              <ConnectionStatus variant="light" />
+              <LanguageSelector
+                currentLang={currentLang}
+                onLanguageChange={setCurrentLang}
+                variant="light"
+              />
+              <ThemeToggle isDark={isDark} onToggle={toggleTheme} variant="light" />
+            </div>
           </div>
 
           {/* Centered Sign In Card - Step 3 in Sequence */}

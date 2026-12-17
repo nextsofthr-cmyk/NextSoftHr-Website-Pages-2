@@ -1,17 +1,17 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Sparkles, Building, Briefcase, Store, Landmark } from 'lucide-react';
 import { BUSINESS_STAGES } from '../data/servicesData';
 
 interface BusinessSizeSectionProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
 const tierIcons = [Store, Briefcase, Building, Landmark];
 
 export const BusinessSizeSection: React.FC<BusinessSizeSectionProps> = ({
   onOpenDemo,
-  onOpenGetStarted,
 }) => {
   return (
     <section id="business-stages" className="py-20 bg-white dark:bg-[#0A2540] relative transition-colors">
@@ -94,13 +94,13 @@ export const BusinessSizeSection: React.FC<BusinessSizeSectionProps> = ({
 
                 {/* Bottom CTA */}
                 <div className="p-5 sm:p-6 pt-0 mt-auto">
-                  <a
-                    href="/signup"
+                  <Link
+                    to="/signup"
                     className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#0256C4] dark:text-blue-300 group-hover:bg-[#0256C4] group-hover:text-white border border-blue-200 dark:border-blue-800 group-hover:border-transparent transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Get Started</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             );

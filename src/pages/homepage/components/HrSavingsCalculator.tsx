@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Calculator, TrendingUp, Clock, DollarSign, Users, 
   ArrowRight, Sparkles, CheckCircle2, RefreshCcw, ShieldCheck, 
@@ -8,12 +9,11 @@ import { useLanguage } from '../context/LanguageContext';
 import { useCurrency, MajorCurrency, MAJOR_CURRENCIES } from '../context/CurrencyContext';
 
 interface HrSavingsCalculatorProps {
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
   onOpenDemo: () => void;
 }
 
 export const HrSavingsCalculator = ({
-  onOpenGetStarted,
   onOpenDemo,
 }: HrSavingsCalculatorProps) => {
   const { dict } = useLanguage();
@@ -657,13 +657,13 @@ Calculated via NextSofthr.com`;
 
             {/* CTAs & Copy Summary Button */}
             <div className="pt-6 border-t border-slate-800 space-y-2.5">
-              <button
-                onClick={onOpenGetStarted}
+              <Link
+                to="/signup"
                 className="w-full py-3.5 px-4 rounded-xl font-bold text-xs bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 group"
               >
                 <span>Lock in These Savings — Start Free</span>
                 <ArrowRight className="w-4 h-4 text-lime-400 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Link>
 
               <div className="grid grid-cols-2 gap-2">
                 <button

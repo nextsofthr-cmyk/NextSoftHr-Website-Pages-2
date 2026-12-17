@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Sparkles,
   ArrowRight,
@@ -17,10 +18,10 @@ import {
 
 interface HeroProps {
   onOpenDemo: () => void;
-  onOpenGetStarted: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenDemo, onOpenGetStarted }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenDemo }) => {
   const [activeWidgetTab, setActiveWidgetTab] = useState<'payroll' | 'attendance' | 'headcount'>('payroll');
 
   return (
@@ -56,15 +57,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDemo, onOpenGetStarted }) => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-4">
-            <a
-              href="/signup"
+            <Link
+              to="/signup"
               id="hero-get-started-cta"
               className="w-full sm:w-auto px-8 py-4 rounded-xl font-extrabold text-base text-white bg-[#0256C4] hover:bg-[#024bb0] shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 transition-all duration-200 flex items-center justify-center gap-3 group border border-blue-500 cursor-pointer"
             >
               <span>Get Started Free</span>
               <span className="w-2.5 h-2.5 rounded-full bg-[#84CC16] group-hover:scale-125 transition-transform" />
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
 
             <a
               href="https://demo.scriptmaster.store/login"

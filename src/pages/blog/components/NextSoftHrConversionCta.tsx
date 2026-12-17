@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Users, CreditCard, Clock, Calendar, Briefcase, Award, CheckSquare, BarChart3, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -40,13 +41,13 @@ export const NextSoftHrConversionCta: React.FC<NextSoftHrConversionCtaProps> = (
 
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <a
-              href="/signup"
+            <Link
+              to="/signup"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-slate-950 bg-[#8EE000] hover:bg-[#9EF01A] shadow-lg transition-all active:scale-[0.98] border border-[#7BC500] cursor-pointer"
             >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
 
             <button
               type="button"

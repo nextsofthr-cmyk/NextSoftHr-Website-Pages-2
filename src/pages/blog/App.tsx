@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MOCK_ARTICLES } from './data/mockArticles';
 import { Article, IndustryInsightItem } from './types/blog';
 import { Navbar } from './components/Navbar';
@@ -17,7 +18,6 @@ import { NextSoftHrConversionCta } from './components/NextSoftHrConversionCta';
 import { BlogDetailsPage } from './components/BlogDetailsPage';
 import { Footer } from './components/Footer';
 import { BookDemoModal } from './components/BookDemoModal';
-import { GetStartedModal } from './components/GetStartedModal';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
 import { CmsAdminModal } from './components/CmsAdminModal';
 import { SeoSitemapModal } from './components/SeoSitemapModal';
@@ -25,6 +25,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { useTheme } from '../homepage/context/ThemeContext';
 
 function BlogContent() {
+  const navigate = useNavigate();
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES);
   const [currentRoute, setCurrentRoute] = useState<string>('/blog');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -48,7 +49,6 @@ function BlogContent() {
 
   // Modals state
   const [isBookDemoOpen, setIsBookDemoOpen] = useState(false);
-  const [isGetStartedOpen, setIsGetStartedOpen] = useState(false);
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
   const [isCmsAdminOpen, setIsCmsAdminOpen] = useState(false);
   const [isSitemapOpen, setIsSitemapOpen] = useState(false);
@@ -221,7 +221,7 @@ function BlogContent() {
   };
 
   const handleOpenGetStarted = () => {
-    window.location.href = '/signup';
+    navigate('/signup');
   };
 
   return (
@@ -355,7 +355,6 @@ function BlogContent() {
 
       {/* Interactive Modals & Drawers */}
       {isBookDemoOpen && <BookDemoModal onClose={() => setIsBookDemoOpen(false)} />}
-      {isGetStartedOpen && <GetStartedModal onClose={() => setIsGetStartedOpen(false)} />}
       {isBookmarksOpen && (
         <BookmarksDrawer
           isOpen={isBookmarksOpen}

@@ -46,12 +46,6 @@ function AppContent() {
     setContactModalOpen(true);
   };
 
-  const handleOpenGetStarted = () => {
-    // Scrolls to CTA or opens quick demo booking
-    setPrefilledIndustry('General Onboarding');
-    setDemoModalOpen(true);
-  };
-
   const handleSelectModuleFromIntro = (moduleTitle: string) => {
     const platformEl = document.getElementById('platform');
     if (platformEl) {
@@ -65,14 +59,12 @@ function AppContent() {
       <Header
         onOpenDemo={() => handleOpenDemo()}
         onOpenContact={handleOpenContact}
-        onOpenGetStarted={handleOpenGetStarted}
       />
 
       {/* Main Content Sections 2 through 18 */}
       <main className="flex-1">
         {/* 2. Hero Section */}
         <Hero
-          onOpenGetStarted={handleOpenGetStarted}
           onOpenContact={handleOpenContact}
         />
 
@@ -116,14 +108,13 @@ function AppContent() {
         <GlobalImpact onOpenDemo={() => handleOpenDemo('Global Enterprise')} />
 
         {/* 16. Why NextSofthr */}
-        <WhyNextSofthr onOpenGetStarted={handleOpenGetStarted} />
+        <WhyNextSofthr />
 
         {/* 17. Video Story Showcase (Meet NextSofthr) */}
         <VideoStory />
 
         {/* 18. Conversion CTA Section */}
         <CTASection
-          onOpenGetStarted={handleOpenGetStarted}
           onOpenDemo={() => handleOpenDemo()}
           onOpenContact={handleOpenContact}
         />
