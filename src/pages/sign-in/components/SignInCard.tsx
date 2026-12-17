@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Mail,
   Lock,
@@ -8,6 +9,7 @@ import {
   ShieldCheck,
   AlertCircle,
   CheckCircle2,
+  ArrowLeft,
   ArrowRight,
   UserCheck,
   Check,
@@ -291,6 +293,17 @@ export const SignInCard: React.FC<SignInCardProps> = ({
       <div className="relative bg-white dark:bg-[#0f1c33] rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-black/50 border border-slate-200/90 dark:border-white/10 p-5 sm:p-7 pt-4 sm:pt-6 transition-colors">
         {/* Lemon green top accent indicator */}
         <div className="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-[#0056b3] via-[#004494] to-[#caff33] rounded-t-full" />
+
+        {/* Back to Home at top-left edge */}
+        <div className="flex items-center justify-start mb-2">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0056b3] dark:hover:text-[#caff33] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </Link>
+        </div>
 
         {/* Card Header */}
         <div className="mb-3 text-center">

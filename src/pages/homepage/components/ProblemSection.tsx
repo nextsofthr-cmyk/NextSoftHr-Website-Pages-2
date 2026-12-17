@@ -52,33 +52,7 @@ export const ProblemSection = ({}: ProblemSectionProps) => {
         </div>
 
         {/* 8 Pain Points Slider */}
-        <div className="relative px-9 sm:px-0">
-          {/* Left Arrow */}
-          <button
-            onClick={() => goToPage(problemPage - 1)}
-            disabled={problemPage === 0}
-            className={`absolute -left-1 sm:-left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
-              problemPage === 0
-                ? 'bg-slate-200 dark:bg-slate-800/50 text-slate-400 dark:text-slate-600 cursor-not-allowed'
-                : 'bg-white dark:bg-white/10 backdrop-blur-sm text-slate-700 dark:text-white hover:bg-rose-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-rose-500'
-            }`}
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          {/* Right Arrow */}
-          <button
-            onClick={() => goToPage(problemPage + 1)}
-            disabled={problemPage >= totalPages - 1}
-            className={`absolute -right-1 sm:-right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
-              problemPage >= totalPages - 1
-                ? 'bg-slate-200 dark:bg-slate-800/50 text-slate-400 dark:text-slate-600 cursor-not-allowed'
-                : 'bg-white dark:bg-white/10 backdrop-blur-sm text-slate-700 dark:text-white hover:bg-rose-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-rose-500'
-            }`}
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-
+        <div className="relative">
           {/* Scrollable Track */}
           <div
             className="overflow-hidden"
@@ -126,19 +100,51 @@ export const ProblemSection = ({}: ProblemSectionProps) => {
           </div>
         </div>
 
-        {/* Pagination Dots */}
-        <div className="flex items-center justify-center gap-2 mt-8">
-          {Array.from({ length: totalPages }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goToPage(i)}
-              className={`rounded-full transition-all duration-300 ${
-                i === problemPage
-                  ? 'w-8 h-3 bg-rose-500'
-                  : 'w-3 h-3 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-500'
-              }`}
-            />
-          ))}
+        {/* Pagination & Navigation Controls */}
+        <div className="flex items-center justify-center gap-2 sm:gap-4 mt-8">
+          <button
+            type="button"
+            onClick={() => goToPage(problemPage - 1)}
+            disabled={problemPage === 0}
+            aria-label="Previous pain points"
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all shadow-lg ${
+              problemPage === 0
+                ? 'bg-slate-200 dark:bg-slate-800/50 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                : 'bg-white dark:bg-white/10 backdrop-blur-sm text-slate-700 dark:text-white hover:bg-rose-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-rose-500 cursor-pointer'
+            }`}
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <button
+                type="button"
+                key={i}
+                onClick={() => goToPage(i)}
+                aria-label={`Go to page ${i + 1}`}
+                className={`rounded-full transition-all duration-300 cursor-pointer ${
+                  i === problemPage
+                    ? 'w-6 sm:w-8 h-2.5 sm:h-3 bg-rose-500'
+                    : 'w-2.5 h-2.5 sm:w-3 sm:h-3 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-500'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => goToPage(problemPage + 1)}
+            disabled={problemPage >= totalPages - 1}
+            aria-label="Next pain points"
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all shadow-lg ${
+              problemPage >= totalPages - 1
+                ? 'bg-slate-200 dark:bg-slate-800/50 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                : 'bg-white dark:bg-white/10 backdrop-blur-sm text-slate-700 dark:text-white hover:bg-rose-500 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-rose-500 cursor-pointer'
+            }`}
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
 
         {/* The Transition Bridge: NextSofthr brings everything together */}

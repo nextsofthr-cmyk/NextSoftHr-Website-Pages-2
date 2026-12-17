@@ -392,33 +392,7 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
           </div>
 
           {/* Slider Container */}
-          <div className="relative px-9 sm:px-0">
-            {/* Left Arrow */}
-            <button
-              onClick={() => goToAiPage(aiSliderPage - 1)}
-              disabled={aiSliderPage === 0}
-              className={`absolute -left-1 sm:-left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
-                aiSliderPage === 0
-                  ? 'bg-slate-800/50 text-slate-600 cursor-not-allowed'
-                  : 'bg-white/10 backdrop-blur-sm text-white hover:bg-lime-400 hover:text-slate-950 border border-slate-700 hover:border-lime-400'
-              }`}
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            {/* Right Arrow */}
-            <button
-              onClick={() => goToAiPage(aiSliderPage + 1)}
-              disabled={aiSliderPage >= aiTotalPages - 1}
-              className={`absolute -right-1 sm:-right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-lg ${
-                aiSliderPage >= aiTotalPages - 1
-                  ? 'bg-slate-800/50 text-slate-600 cursor-not-allowed'
-                  : 'bg-white/10 backdrop-blur-sm text-white hover:bg-lime-400 hover:text-slate-950 border border-slate-700 hover:border-lime-400'
-              }`}
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
+          <div className="relative">
             {/* Scrollable Track */}
             <div className="overflow-hidden" {...aiSwipeHandlers}>
               <div
@@ -450,19 +424,51 @@ export const AiAssistantSection = ({ onOpenDemo, onOpenPayslip }: AiAssistantSec
             </div>
           </div>
 
-          {/* Pagination Dots */}
-          <div className="flex items-center justify-center gap-2 mt-8">
-            {Array.from({ length: aiTotalPages }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goToAiPage(i)}
-                className={`rounded-full transition-all duration-300 ${
-                  i === aiSliderPage
-                    ? 'w-8 h-3 bg-lime-400'
-                    : 'w-3 h-3 bg-slate-700 hover:bg-slate-500'
-                }`}
-              />
-            ))}
+          {/* Pagination & Navigation Controls */}
+          <div className="flex items-center justify-center gap-2 sm:gap-4 mt-8">
+            <button
+              type="button"
+              onClick={() => goToAiPage(aiSliderPage - 1)}
+              disabled={aiSliderPage === 0}
+              aria-label="Previous AI capabilities"
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all shadow-lg ${
+                aiSliderPage === 0
+                  ? 'bg-slate-800/50 text-slate-600 cursor-not-allowed'
+                  : 'bg-white/10 backdrop-blur-sm text-white hover:bg-lime-400 hover:text-slate-950 border border-slate-700 hover:border-lime-400 cursor-pointer'
+              }`}
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+              {Array.from({ length: aiTotalPages }).map((_, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  onClick={() => goToAiPage(i)}
+                  aria-label={`Go to page ${i + 1}`}
+                  className={`rounded-full transition-all duration-300 cursor-pointer ${
+                    i === aiSliderPage
+                      ? 'w-6 sm:w-8 h-2.5 sm:h-3 bg-lime-400'
+                      : 'w-2.5 h-2.5 sm:w-3 sm:h-3 bg-slate-700 hover:bg-slate-500'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => goToAiPage(aiSliderPage + 1)}
+              disabled={aiSliderPage >= aiTotalPages - 1}
+              aria-label="Next AI capabilities"
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all shadow-lg ${
+                aiSliderPage >= aiTotalPages - 1
+                  ? 'bg-slate-800/50 text-slate-600 cursor-not-allowed'
+                  : 'bg-white/10 backdrop-blur-sm text-white hover:bg-lime-400 hover:text-slate-950 border border-slate-700 hover:border-lime-400 cursor-pointer'
+              }`}
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
 
           {/* AI Call to action banner */}
